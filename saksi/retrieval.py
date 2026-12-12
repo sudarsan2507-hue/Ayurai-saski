@@ -7,6 +7,7 @@ tokens, top 3–5 verses.
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,7 +17,7 @@ import numpy as np
 from . import kg
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ROOT / "models"
+MODELS = Path(os.environ.get("SAKSI_MODELS_DIR", ROOT / "models"))
 GLOSS = ROOT / "data" / "corpus" / "gloss.jsonl"
 EMB = ROOT / "data" / "corpus" / "emb.npy"
 EMB_IDS = ROOT / "data" / "corpus" / "emb_ids.json"
@@ -36,9 +37,11 @@ def iast_tokens(s: str) -> list[str]:
 def load_gloss() -> dict[str, str]:
     g = {}
     if GLOSS.exists():
-        for line in GLOSS.open(encoding="utf-8"):
-            r = json.loads(line)
-            g[r["id"]] = r["en"]
+        with GLOSS.open(encoding="utf-8") as stream:
+            for line in stream:
+                r = json.loads(line)
+                g[r["id"]] = r["en"]
+    g.update({i: v["en"] for i, v in kg.load_verses().items() if v.get("en")})
     return g
 
 
@@ -51,6 +54,8 @@ class Hit:
     gloss: str | None
     source: str
     via: str
+    source_review_status: str | None = None
+    source_page: int | None = None
 
 
 class Retriever:
@@ -75,9 +80,18 @@ class Retriever:
         return self.verses[vid]["iast"] + (f" || {g}" if g else "")
 
     def _load_or_build_emb(self):
-        if EMB.exists() and EMB_IDS.exists() and json.loads(EMB_IDS.read_text()) == self.ids:
-            self.emb = np.load(EMB)
-            return
+        if EMB.exists() and EMB_IDS.exists():
+            cached_ids = json.loads(EMB_IDS.read_text())
+            cached = np.load(EMB)
+            if cached_ids == self.ids and cached.shape[0] == len(cached_ids):
+                self.emb = cached
+                return
+            if cached_ids and self.ids[:len(cached_ids)] == cached_ids and cached.shape[0] == len(cached_ids):
+                extra = self.enc.encode(["passage: " + self.doc_text(i) for i in self.ids[len(cached_ids):]], normalize_embeddings=True, show_progress_bar=False)
+                self.emb = np.concatenate([cached, extra])
+                np.save(EMB, self.emb)
+                EMB_IDS.write_text(json.dumps(self.ids))
+                return
         docs = ["passage: " + self.doc_text(i) for i in self.ids]
         self.emb = self.enc.encode(docs, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
         np.save(EMB, self.emb)
@@ -114,7 +128,7 @@ class Retriever:
         out = []
         for vid in order[:k]:
             r = self.verses[vid]
-            out.append(Hit(vid, round(scores[vid], 4), r["iast"], r["devanagari"], self.gloss.get(vid), r["source"], via))
+            out.append(Hit(vid, round(scores[vid], 4), r["iast"], r["devanagari"], self.gloss.get(vid), r["source"], via, r.get("source_review_status"), r.get("source_page")))
         return out
 
     def for_vyadhi(self, vyadhi: str, features: list[str], k: int = 5) -> list[Hit]:
