@@ -86,17 +86,18 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the story or [http://127
 
 ### Windows
 
-Use a Python environment with the packages in `requirements.txt` and `llama-cpp-python`. The Windows downloader fetches the core model files into `models/`. Run `scripts/fetch_assets.sh` in Git Bash to fetch and build the corpus.
+Use a Python environment with the packages in `requirements.txt` and `llama-cpp-python`. On the tested workstation, the checkout is on `D:` and the weights are in `D:\Ayurai-models`; another machine can use any path through `-ModelsRoot`. Run `scripts/fetch_assets.sh` in Git Bash to fetch and build the corpus; it respects `SAKSI_MODELS_DIR`.
 
 ```powershell
 python -m pip install -r requirements.txt llama-cpp-python
-powershell -ExecutionPolicy Bypass -File scripts\download_models_windows.ps1
+$env:SAKSI_MODELS_DIR = 'D:\Ayurai-models'
+powershell -ExecutionPolicy Bypass -File scripts\download_models_windows.ps1 -ModelsRoot $env:SAKSI_MODELS_DIR
 bash scripts/fetch_assets.sh
 python scripts/prepare_space.py
 powershell -ExecutionPolicy Bypass -File scripts\start_windows.ps1 -Port 8000
 ```
 
-The optional VisionPsy2-850M image-description model is read from `SAKSI_VISIONPSY_DIR`; `start_windows.ps1` currently points to `D:\Ayurai-models\VisionPsy2-850M`. Its weights are not fetched by the core model downloader. Docker and Hugging Face Space entry points are in [docker-compose.yml](docker-compose.yml) and [space/](space/).
+The Windows launcher uses `SAKSI_MODELS_DIR` when set, then the existing `D:\Ayurai-models` directory, then a local `models/` directory. It detects `VisionPsy2-850M` under the selected model root unless `SAKSI_VISIONPSY_DIR` is set. The 850M weights are not fetched by the core model downloader. Docker and Hugging Face Space entry points are in [docker-compose.yml](docker-compose.yml) and [space/](space/).
 
 ### Check the installation
 

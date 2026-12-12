@@ -2,7 +2,15 @@ param([int]$Port = 8001, [string]$ModelsRoot = '')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
-if (!$ModelsRoot) { $ModelsRoot = Join-Path $projectRoot 'models' }
+if (!$ModelsRoot) {
+    if ($env:SAKSI_MODELS_DIR) {
+        $ModelsRoot = $env:SAKSI_MODELS_DIR
+    } elseif (Test-Path -LiteralPath 'D:\Ayurai-models\AyurParam-Q4_K_M.gguf') {
+        $ModelsRoot = 'D:\Ayurai-models'
+    } else {
+        $ModelsRoot = Join-Path $projectRoot 'models'
+    }
+}
 $required = @('AyurParam-Q4_K_M.gguf', 'multilingual-e5-small\config.json', 'bge-reranker-base\config.json', 'MiniCheck-Flan-T5-Large\config.json', 'sam2.1-hiera-tiny\config.json')
 foreach ($file in $required) {
     if (!(Test-Path -LiteralPath (Join-Path $ModelsRoot $file))) {
@@ -11,7 +19,10 @@ foreach ($file in $required) {
 }
 $env:SAKSI_MODELS_DIR = [System.IO.Path]::GetFullPath($ModelsRoot)
 $env:SAKSI_THREADS = '4'
-$env:SAKSI_VISIONPSY_DIR = 'D:\Ayurai-models\VisionPsy2-850M'
+$visionPsy = Join-Path $ModelsRoot 'VisionPsy2-850M'
+if (!$env:SAKSI_VISIONPSY_DIR -and (Test-Path -LiteralPath $visionPsy)) {
+    $env:SAKSI_VISIONPSY_DIR = [System.IO.Path]::GetFullPath($visionPsy)
+}
 $env:AYURPARAM_GPU_LAYERS = '0'
 Write-Host "Starting AyurAI at http://127.0.0.1:$Port"
 $gpuPython = 'D:\Ayurai-torch-gpu\Scripts\python.exe'
