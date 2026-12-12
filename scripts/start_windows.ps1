@@ -1,0 +1,22 @@
+param([int]$Port = 8001, [string]$ModelsRoot = '')
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $projectRoot
+if (!$ModelsRoot) { $ModelsRoot = Join-Path $projectRoot 'models' }
+$required = @('AyurParam-Q4_K_M.gguf', 'multilingual-e5-small\config.json', 'bge-reranker-base\config.json', 'MiniCheck-Flan-T5-Large\config.json', 'sam2.1-hiera-tiny\config.json')
+foreach ($file in $required) {
+    if (!(Test-Path -LiteralPath (Join-Path $ModelsRoot $file))) {
+        throw "Missing model: $file. Run scripts\download_models_windows.ps1 first."
+    }
+}
+$env:SAKSI_MODELS_DIR = [System.IO.Path]::GetFullPath($ModelsRoot)
+$env:SAKSI_THREADS = '4'
+$env:SAKSI_VISIONPSY_DIR = 'D:\Ayurai-models\VisionPsy2-850M'
+$env:AYURPARAM_GPU_LAYERS = '0'
+Write-Host "Starting AyurAI at http://127.0.0.1:$Port"
+$gpuPython = 'D:\Ayurai-torch-gpu\Scripts\python.exe'
+if (Test-Path -LiteralPath $gpuPython) {
+    & $gpuPython -m uvicorn saksi.api:app --host 127.0.0.1 --port $Port
+} else {
+    python -m uvicorn saksi.api:app --host 127.0.0.1 --port $Port
+}
