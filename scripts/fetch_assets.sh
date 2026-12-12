@@ -4,15 +4,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 HF=https://huggingface.co
+MODELS_DIR=${SAKSI_MODELS_DIR:-models}
 dl() { # repo file...
-  local repo=$1; shift; local dir=models/$(basename "$repo")
+  local repo=$1; shift; local dir=$MODELS_DIR/$(basename "$repo")
   for f in "$@"; do
     mkdir -p "$dir/$(dirname "$f")"
     [ -s "$dir/$f" ] || curl -fsSL --retry 5 -C - -o "$dir/$f" "$HF/$repo/resolve/main/$f"
   done
 }
-mkdir -p models data/corpus/raw
-[ -s models/AyurParam-Q4_K_M.gguf ] || curl -fsSL --retry 5 -C - -o models/AyurParam-Q4_K_M.gguf \
+mkdir -p "$MODELS_DIR" data/corpus/raw
+[ -s "$MODELS_DIR/AyurParam-Q4_K_M.gguf" ] || curl -fsSL --retry 5 -C - -o "$MODELS_DIR/AyurParam-Q4_K_M.gguf" \
   "$HF/arunmcops/AyurParam-GGUF/resolve/main/AyurParam-Q4_K_M.gguf"
 dl lytang/MiniCheck-Flan-T5-Large config.json generation_config.json pytorch_model.bin spiece.model tokenizer.json tokenizer_config.json special_tokens_map.json added_tokens.json
 dl intfloat/multilingual-e5-small config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model modules.json sentence_bert_config.json 1_Pooling/config.json
