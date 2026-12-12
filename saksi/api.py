@@ -24,16 +24,22 @@ RESULTS = ROOT / "bench" / "results"
 app = FastAPI(title="AyurAI-Sākṣī", version="0.1")
 
 _engine = None
+_load_error = None
 _lock = threading.Lock()
 CASES: dict[str, dict] = {}
 
 
 def engine():
-    global _engine
+    global _engine, _load_error
     with _lock:
         if _engine is None:
             from .pipeline import Saksi
-            _engine = Saksi(load_llm=os.environ.get("SAKSI_NO_LLM") != "1")
+            try:
+                _engine = Saksi(load_llm=os.environ.get("SAKSI_NO_LLM") != "1")
+                _load_error = None
+            except Exception as exc:
+                _load_error = str(exc)
+                raise
     return _engine
 
 
@@ -44,15 +50,33 @@ def _warm():
 
 
 @app.get("/")
+def landing():
+    return FileResponse(WEB / "landing.html")
+
+
+@app.get("/app")
 def index():
     return FileResponse(WEB / "index.html")
+
+
+@app.get("/assets/saksi-logo-original.png")
+@app.get("/assets/saksi-logo.png")
+def logo_asset():
+    return FileResponse(WEB / "assets" / "saksi-logo-original.png", media_type="image/png")
 
 
 @app.get("/api/health")
 def health():
     return {"engine_loaded": _engine is not None,
+            "load_error": _load_error,
+            "models": {"reasoning": _engine.llm is not None,
+                       "retrieval": _engine.ret.enc is not None,
+                       "reranker": _engine.ret.rr is not None,
+                       "verifier": _engine.mc is not None} if _engine else {},
             "load_s": getattr(_engine, "load_s", None),
             "verses": len(kg.load_verses()),
+            "supplemental_sections": sum(bool(v.get("source_review_status")) for v in kg.load_verses().values()),
+            "source_review_pending": sum(v.get("source_review_status") == "pending" for v in kg.load_verses().values()),
             "glossed": len(_engine.gloss) if _engine else None,
             "firewall_version": _engine.fw.version if _engine else None}
 
@@ -81,6 +105,31 @@ def prakriti_score(body: PrakritiIn):
     return {"triage": asdict(t), "result": asdict(r)}
 
 
+class FusionPreviewIn(BaseModel):
+    subject_id: str
+    age_years: int
+    biological_sex: str
+    q180_probs: dict[str, float]
+    photo_probs: dict[str, float]
+    voice_probs: dict[str, float]
+    jihva_ama_index: float
+    trait_duration_years: float
+    confounders: dict = {}
+
+
+@app.post("/api/prakriti/fusion-preview")
+def prakriti_fusion_preview(body: FusionPreviewIn):
+    from .prakriti.fusion import CaptureConfounders, MultimodalSensorInput, compute_multimodal_prakriti
+    try:
+        c = CaptureConfounders(**body.confounders)
+        data = MultimodalSensorInput(body.subject_id, body.age_years, body.biological_sex,
+                                     body.q180_probs, body.photo_probs, body.voice_probs,
+                                     body.jihva_ama_index, body.trait_duration_years, c)
+        return compute_multimodal_prakriti(data)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 # ---------------------------------------------------------------- capture
 @app.get("/api/darsana/checklist")
 def darsana_checklist():
@@ -94,12 +143,24 @@ async def darsana_quality(file: UploadFile = File(...)):
 
 @app.post("/api/darsana/analyse")
 async def darsana_analyse(file: UploadFile = File(...), site: str = "tongue"):
+    if site != "tongue":
+        raise HTTPException(400, "Automated measurement is available only for tongue photos; use quality check and clinician checklist for other sites.")
     from . import vision
     data = await file.read()
     try:
         return vision.analyse(data, site).to_dict()
     except Exception as e:
         raise HTTPException(400, f"could not analyse image: {e}")
+
+
+@app.post("/api/darsana/describe")
+async def darsana_describe(file: UploadFile = File(...)):
+    from starlette.concurrency import run_in_threadpool
+    from .vision_language import describe
+    try:
+        return await run_in_threadpool(describe, await file.read())
+    except Exception as exc:
+        raise HTTPException(503, f"Image description unavailable: {exc}")
 
 
 @app.get("/api/darsana/samples")
@@ -188,13 +249,21 @@ def demo_cases():
     return json.loads((ROOT / "data" / "demo_cases.json").read_text(encoding="utf-8"))
 
 
+@app.get("/api/reference/amlapitta-madhava-51")
+def amlapitta_reference():
+    path = ROOT / "data" / "references" / "amlapitta_madhava_nidana_51.pdf"
+    if not path.exists():
+        raise HTTPException(404, "Reference PDF not installed")
+    return FileResponse(path, media_type="application/pdf")
+
+
 @app.get("/api/verse/{vid}")
 def verse(vid: str):
     v = kg.load_verses().get(vid)
     if not v:
         raise HTTPException(404, "verse ID not in corpus")
     g = engine().gloss.get(vid) if _engine else None
-    return {**v, "gloss": g, "gloss_method": "machine (NLLB-200), pending BAMS review" if g else None}
+    return {**v, "gloss": g, "gloss_method": v.get("gloss_method", "draft English gloss, pending BAMS review") if g else None}
 
 
 class ReviewIn(BaseModel):
