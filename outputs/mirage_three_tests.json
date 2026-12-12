@@ -1,0 +1,1129 @@
+[
+  {
+    "image": "warm_raw.jpg",
+    "seconds": 2.68,
+    "result": {
+      "objects": [
+        {
+          "id": 1,
+          "name": "square",
+          "bbox": [
+            785,
+            51,
+            971,
+            225
+          ],
+          "score": 0.527,
+          "mask": [
+            793,
+            55,
+            790,
+            59,
+            789,
+            66,
+            789,
+            223,
+            793,
+            226,
+            801,
+            227,
+            957,
+            227,
+            965,
+            225,
+            967,
+            223,
+            967,
+            215,
+            968,
+            66,
+            967,
+            59,
+            965,
+            56,
+            949,
+            55
+          ],
+          "position": "top right",
+          "description": {
+            "color": "white",
+            "shape": "square"
+          }
+        },
+        {
+          "id": 2,
+          "name": "gemstone",
+          "bbox": [
+            346,
+            248,
+            576,
+            556
+          ],
+          "score": 0.84,
+          "mask": [
+            371,
+            250,
+            363,
+            255,
+            359,
+            262,
+            355,
+            277,
+            356,
+            332,
+            354,
+            355,
+            360,
+            441,
+            367,
+            449,
+            368,
+            465,
+            374,
+            473,
+            376,
+            488,
+            382,
+            496,
+            384,
+            504,
+            404,
+            527,
+            418,
+            539,
+            434,
+            545,
+            457,
+            547,
+            496,
+            544,
+            512,
+            536,
+            527,
+            524,
+            539,
+            512,
+            553,
+            488,
+            557,
+            465,
+            562,
+            449,
+            563,
+            426,
+            569,
+            418,
+            570,
+            410,
+            570,
+            387,
+            563,
+            371,
+            562,
+            324,
+            557,
+            301,
+            561,
+            270,
+            561,
+            262,
+            556,
+            254,
+            551,
+            250
+          ],
+          "position": "center",
+          "description": {
+            "color": "pinkish-red",
+            "shape": "oval",
+            "state": "smooth"
+          }
+        },
+        {
+          "id": 3,
+          "name": "background pattern",
+          "bbox": [
+            13,
+            9,
+            986,
+            991
+          ],
+          "score": 0.331,
+          "mask": [
+            20,
+            8,
+            16,
+            12,
+            16,
+            988,
+            20,
+            992,
+            980,
+            992,
+            984,
+            988,
+            984,
+            980,
+            984,
+            12,
+            980,
+            8
+          ],
+          "position": "background",
+          "description": {
+            "color": "orange",
+            "shape": "square"
+          }
+        }
+      ],
+      "text": [
+        {
+          "string": "-",
+          "bbox": [
+            773,
+            45,
+            982,
+            241
+          ],
+          "score": 0.305
+        }
+      ]
+    }
+  },
+  {
+    "image": "t10_raw.jpg",
+    "seconds": 1.91,
+    "result": {
+      "objects": [
+        {
+          "id": 1,
+          "name": "gemstone",
+          "bbox": [
+            266,
+            40,
+            613,
+            502
+          ],
+          "score": 0.85,
+          "mask": [
+            293,
+            39,
+            281,
+            51,
+            275,
+            66,
+            275,
+            74,
+            276,
+            98,
+            273,
+            129,
+            273,
+            324,
+            273,
+            332,
+            288,
+            348,
+            290,
+            363,
+            296,
+            379,
+            297,
+            387,
+            305,
+            402,
+            306,
+            410,
+            312,
+            418,
+            313,
+            426,
+            326,
+            441,
+            329,
+            449,
+            355,
+            477,
+            363,
+            483,
+            371,
+            485,
+            379,
+            491,
+            387,
+            493,
+            395,
+            499,
+            402,
+            500,
+            488,
+            500,
+            496,
+            497,
+            512,
+            485,
+            520,
+            484,
+            551,
+            453,
+            570,
+            434,
+            571,
+            426,
+            578,
+            418,
+            578,
+            410,
+            583,
+            402,
+            593,
+            371,
+            594,
+            332,
+            601,
+            316,
+            601,
+            309,
+            607,
+            301,
+            609,
+            293,
+            608,
+            246,
+            602,
+            230,
+            597,
+            199,
+            593,
+            145,
+            586,
+            121,
+            587,
+            98,
+            593,
+            74,
+            593,
+            51,
+            591,
+            43,
+            582,
+            39
+          ],
+          "position": "center",
+          "description": {
+            "color": "pink",
+            "shape": "oval",
+            "state": "faceted",
+            "pattern": "white inclusions"
+          }
+        }
+      ],
+      "text": []
+    }
+  },
+  {
+    "image": "sheet.png",
+    "seconds": 2.43,
+    "result": {
+      "objects": [
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            18,
+            19,
+            33,
+            53
+          ],
+          "score": 0.363,
+          "mask": [
+            20,
+            27,
+            17,
+            31,
+            17,
+            44,
+            20,
+            48,
+            27,
+            50,
+            31,
+            44,
+            31,
+            31,
+            27,
+            25
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            46,
+            12,
+            87,
+            54
+          ],
+          "score": 0.304,
+          "mask": [
+            51,
+            14,
+            48,
+            19,
+            47,
+            31,
+            49,
+            44,
+            51,
+            47,
+            82,
+            49,
+            85,
+            44,
+            85,
+            31,
+            85,
+            19,
+            82,
+            14
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            655,
+            12,
+            730,
+            65
+          ],
+          "score": 0.382,
+          "mask": [
+            668,
+            13,
+            660,
+            19,
+            659,
+            44,
+            660,
+            58,
+            676,
+            61,
+            715,
+            62,
+            723,
+            60,
+            725,
+            56,
+            725,
+            19,
+            723,
+            15,
+            715,
+            13,
+            699,
+            15
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            730,
+            12,
+            761,
+            60
+          ],
+          "score": 0.337,
+          "mask": [
+            738,
+            15,
+            733,
+            19,
+            730,
+            28,
+            730,
+            56,
+            738,
+            59,
+            746,
+            61,
+            754,
+            58,
+            757,
+            44,
+            757,
+            31,
+            754,
+            21,
+            746,
+            16
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            773,
+            16,
+            804,
+            57
+          ],
+          "score": 0.307,
+          "mask": [
+            785,
+            18,
+            777,
+            25,
+            775,
+            31,
+            774,
+            44,
+            777,
+            58,
+            793,
+            60,
+            799,
+            56,
+            803,
+            44,
+            799,
+            31,
+            793,
+            22
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            833,
+            19,
+            990,
+            49
+          ],
+          "score": 0.375,
+          "mask": [
+            840,
+            31,
+            837,
+            44,
+            840,
+            49,
+            988,
+            47,
+            990,
+            44,
+            989,
+            31,
+            980,
+            29,
+            902,
+            27,
+            887,
+            30,
+            871,
+            28
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            520,
+            580,
+            594,
+            602
+          ],
+          "score": 0.431,
+          "mask": [
+            527,
+            577,
+            525,
+            581,
+            523,
+            594,
+            527,
+            600,
+            590,
+            600,
+            594,
+            594,
+            590,
+            581,
+            559,
+            583
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            547,
+            502,
+            621,
+            537
+          ],
+          "score": 0.405,
+          "mask": [
+            551,
+            501,
+            548,
+            506,
+            547,
+            531,
+            551,
+            537,
+            613,
+            537,
+            617,
+            531,
+            617,
+            519,
+            613,
+            510,
+            566,
+            509
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 1,
+          "name": "text label",
+          "bbox": [
+            757,
+            617,
+            955,
+            646
+          ],
+          "score": 0.306,
+          "mask": [
+            809,
+            617,
+            777,
+            622,
+            762,
+            620,
+            758,
+            631,
+            759,
+            644,
+            762,
+            649,
+            777,
+            643,
+            801,
+            648,
+            840,
+            650,
+            910,
+            647,
+            949,
+            648,
+            952,
+            644,
+            953,
+            631,
+            949,
+            618,
+            918,
+            621,
+            895,
+            620,
+            879,
+            615
+          ],
+          "position": "throughout",
+          "description": {
+            "color": "black"
+          }
+        },
+        {
+          "id": 2,
+          "name": "window",
+          "bbox": [
+            2,
+            2,
+            994,
+            986
+          ],
+          "score": 0.744,
+          "mask": [
+            4,
+            4,
+            2,
+            19,
+            4,
+            25,
+            9,
+            31,
+            8,
+            44,
+            3,
+            56,
+            1,
+            94,
+            1,
+            981,
+            4,
+            986,
+            285,
+            987,
+            340,
+            984,
+            441,
+            984,
+            465,
+            981,
+            488,
+            986,
+            512,
+            987,
+            973,
+            986,
+            989,
+            981,
+            990,
+            944,
+            992,
+            56,
+            991,
+            6,
+            988,
+            1,
+            910,
+            6,
+            832,
+            6,
+            809,
+            2,
+            762,
+            1,
+            684,
+            4,
+            613,
+            1,
+            145,
+            3,
+            98,
+            1
+          ],
+          "position": "center",
+          "description": {
+            "color": "white"
+          }
+        },
+        {
+          "id": 3,
+          "name": "sidebar",
+          "bbox": [
+            501,
+            60,
+            988,
+            966
+          ],
+          "score": 0.355,
+          "mask": [
+            520,
+            68,
+            512,
+            70,
+            504,
+            78,
+            502,
+            94,
+            501,
+            144,
+            504,
+            181,
+            501,
+            231,
+            501,
+            469,
+            502,
+            519,
+            500,
+            594,
+            500,
+            956,
+            504,
+            962,
+            512,
+            962,
+            965,
+            962,
+            980,
+            961,
+            983,
+            956,
+            984,
+            69,
+            980,
+            63,
+            949,
+            63,
+            582,
+            63
+          ],
+          "position": "right",
+          "description": {
+            "color": "gray"
+          }
+        }
+      ],
+      "text": [
+        {
+          "string": "eft",
+          "bbox": [
+            42,
+            4,
+            88,
+            43
+          ],
+          "score": 0.605
+        },
+        {
+          "string": "ngine ready9025 versEs · 111 glossed",
+          "bbox": [
+            829,
+            19,
+            993,
+            51
+          ],
+          "score": 0.579
+        },
+        {
+          "string": "FINDINGS",
+          "bbox": [
+            24,
+            165,
+            74,
+            197
+          ],
+          "score": 0.66
+        },
+        {
+          "string": "MEDICINES",
+          "bbox": [
+            24,
+            92,
+            79,
+            123
+          ],
+          "score": 0.718
+        },
+        {
+          "string": "Vata-Pitta",
+          "bbox": [
+            97,
+            130,
+            147,
+            160
+          ],
+          "score": 0.578
+        },
+        {
+          "string": "entzy\":L",
+          "bbox": [
+            529,
+            169,
+            581,
+            198
+          ],
+          "score": 0.569
+        },
+        {
+          "string": "wYADHI",
+          "bbox": [
+            24,
+            227,
+            66,
+            259
+          ],
+          "score": 0.634
+        },
+        {
+          "string": "Prameha Vaidya agzeed",
+          "bbox": [
+            102,
+            228,
+            212,
+            257
+          ],
+          "score": 0.662
+        },
+        {
+          "string": "1Uxl\", *Urn:uuid:c79bessc-1069-4634-8082-e68a2bA",
+          "bbox": [
+            559,
+            200,
+            804,
+            230
+          ],
+          "score": 0.59
+        },
+        {
+          "string": "ICD-11 TM2",
+          "bbox": [
+            23,
+            300,
+            83,
+            330
+          ],
+          "score": 0.67
+        },
+        {
+          "string": "Samprapti (as reviewed)",
+          "bbox": [
+            25,
+            383,
+            135,
+            414
+          ],
+          "score": 0.587
+        },
+        {
+          "string": "Bysten's uzn: saks1*",
+          "bbox": [
+            555,
+            318,
+            681,
+            350
+          ],
+          "score": 0.696
+        },
+        {
+          "string": "Heavy. sweet and cold foods causes Prameha. BBzBO",
+          "bbox": [
+            31,
+            429,
+            269,
+            458
+          ],
+          "score": 0.632
+        },
+        {
+          "string": "identLEiex*:",
+          "bbox": [
+            540,
+            398,
+            619,
+            432
+          ],
+          "score": 0.668
+        },
+        {
+          "string": "Over-sleeping causes Prameha. LAHNi_10.221.BgzOD",
+          "bbox": [
+            35,
+            541,
+            289,
+            570
+          ],
+          "score": 0.619
+        },
+        {
+          "string": "ADR report draft",
+          "bbox": [
+            515,
+            574,
+            598,
+            607
+          ],
+          "score": 0.714
+        },
+        {
+          "string": "Eendesee naler",
+          "bbox": [
+            539,
+            499,
+            628,
+            537
+          ],
+          "score": 0.731
+        },
+        {
+          "string": "Prameha involves Vata. LAHNi_10_5agree",
+          "bbox": [
+            30,
+            652,
+            232,
+            680
+          ],
+          "score": 0.594
+        },
+        {
+          "string": "Suppression ot natural urges causes Prameha",
+          "bbox": [
+            33,
+            597,
+            233,
+            625
+          ],
+          "score": 0.566
+        },
+        {
+          "string": "Drait ADR",
+          "bbox": [
+            514,
+            661,
+            572,
+            694
+          ],
+          "score": 0.603
+        },
+        {
+          "string": "Gudmar churna",
+          "bbox": [
+            520,
+            617,
+            598,
+            648
+          ],
+          "score": 0.705
+        },
+        {
+          "string": "dizziness, sweating (suspected hypoglycaemia",
+          "bbox": [
+            754,
+            618,
+            957,
+            647
+          ],
+          "score": 0.638
+        },
+        {
+          "string": "Prameha involves Pita. CAHNS_19.51BErCE",
+          "bbox": [
+            28,
+            704,
+            234,
+            736
+          ],
+          "score": 0.697
+        },
+        {
+          "string": "Prameha involves Kapha. (AMN1.10.4AETC",
+          "bbox": [
+            30,
+            761,
+            237,
+            792
+          ],
+          "score": 0.592
+        },
+        {
+          "string": "initial: or id\": D02\",",
+          "bbox": [
+            528,
+            775,
+            654,
+            806
+          ],
+          "score": 0.602
+        },
+        {
+          "string": "toxn': *ADR repozt (dratt) - fox Ayush Suraksha / National Phazmacovigi1ance Progranme",
+          "bbox": [
+            532,
+            728,
+            976,
+            757
+          ],
+          "score": 0.571
+        },
+        {
+          "string": "In Prameha, Rakta (blood) is involved. JAHNL_10.51.(agree",
+          "bbox": [
+            33,
+            872,
+            296,
+            902
+          ],
+          "score": 0.701
+        },
+        {
+          "string": "In Prameha, Rasa (plasma) is involved. CALLNE_10.5l(age",
+          "bbox": [
+            32,
+            815,
+            297,
+            847
+          ],
+          "score": 0.603
+        },
+        {
+          "string": "pregnant*: false",
+          "bbox": [
+            537,
+            826,
+            621,
+            856
+          ],
+          "score": 0.578
+        },
+        {
+          "string": "Eeactiepe.Peddzeinee.CUoHeating CoUopected hypoElycaenta)\"",
+          "bbox": [
+            534,
+            871,
+            829,
+            908
+          ],
+          "score": 0.589
+        },
+        {
+          "string": "n Prameha, Medas (fat) is involved. LAHN1.10.41agzee",
+          "bbox": [
+            35,
+            927,
+            288,
+            957
+          ],
+          "score": 0.669
+        },
+        {
+          "string": "concomi tant Redicines*:",
+          "bbox": [
+            527,
+            925,
+            656,
+            957
+          ],
+          "score": 0.692
+        }
+      ]
+    }
+  }
+]

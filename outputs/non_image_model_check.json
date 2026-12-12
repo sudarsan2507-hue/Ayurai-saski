@@ -1,0 +1,701 @@
+{
+  "health": {
+    "engine_loaded": true,
+    "load_error": null,
+    "models": {
+      "reasoning": true,
+      "retrieval": true,
+      "reranker": true,
+      "verifier": true
+    },
+    "load_s": 153.1,
+    "verses": 9025,
+    "glossed": 111,
+    "firewall_version": 0.1
+  },
+  "result": {
+    "mode": "saksi",
+    "case_id": "TEXT_MODEL_CHECK",
+    "disclaimer": "Decision support for qualified Ayurveda practitioners. Not an autonomous diagnosis. All outputs need review and signature by a registered Vaidya.",
+    "firewall_pre": {
+      "halt": false,
+      "halt_reason": null,
+      "cards": [
+        {
+          "rule_id": "RTU",
+          "layer": "ritu",
+          "severity": "info",
+          "title": "Ṛtu: Hemanta",
+          "message": "Current season is Hemanta; plan diet and procedures to the ṛtucaryā.",
+          "citations": [
+            {
+              "id": "AH.Su.3.1",
+              "note": "six ṛtus by two-month periods from Māgha",
+              "status": "verified"
+            }
+          ],
+          "matched": []
+        }
+      ],
+      "removed_procedures": [],
+      "blocked_dravya": [],
+      "ritu": "Hemanta"
+    },
+    "findings": [
+      {
+        "key": "low_appetite",
+        "term": "Aruci / Agnimāndya",
+        "evidence": "loss of appetite"
+      },
+      {
+        "key": "fever",
+        "term": "Jvara / Santāpa",
+        "evidence": "fever"
+      },
+      {
+        "key": "chills",
+        "term": "Śīta / Vepathu",
+        "evidence": "chills"
+      },
+      {
+        "key": "body_ache",
+        "term": "Aṅgamarda",
+        "evidence": "body ache"
+      },
+      {
+        "key": "fatigue",
+        "term": "Śrama / Daurbalya",
+        "evidence": "tired"
+      },
+      {
+        "key": "excess_thirst",
+        "term": "Tṛṣṇā / Pipāsā",
+        "evidence": "thirst"
+      },
+      {
+        "key": "headache",
+        "term": "Śiraḥśūla",
+        "evidence": "headache"
+      }
+    ],
+    "llm_findings": "1. Jwara (fever) with shita-sparsa (chills), angamarda (body ache), shirahshula (headache), aruchi (loss of appetite), trishna (thirst).\n2. Shleshma-vata prakopa leading to avasada (lethargy), kasa, and swarabheda (hoarseness).",
+    "candidates_lexicon": [
+      {
+        "vyadhi": "Jvara",
+        "score": 2.646,
+        "matched": [
+          "fever",
+          "chills",
+          "body_ache",
+          "low_appetite",
+          "excess_thirst",
+          "headache",
+          "fatigue"
+        ]
+      },
+      {
+        "vyadhi": "Anidrā",
+        "score": 1.225,
+        "matched": [
+          "fatigue",
+          "headache",
+          "body_ache"
+        ]
+      },
+      {
+        "vyadhi": "Kāsa",
+        "score": 0.894,
+        "matched": [
+          "headache",
+          "fever"
+        ]
+      },
+      {
+        "vyadhi": "Amlapitta",
+        "score": 0.816,
+        "matched": [
+          "low_appetite",
+          "headache"
+        ]
+      }
+    ],
+    "candidates_loglik": [
+      {
+        "vyadhi": "Jvara",
+        "mean_logprob": -4.9639
+      },
+      {
+        "vyadhi": "Anidrā",
+        "mean_logprob": -4.9823
+      },
+      {
+        "vyadhi": "Amlapitta",
+        "mean_logprob": -5.5099
+      },
+      {
+        "vyadhi": "Kāsa",
+        "mean_logprob": -10.759
+      }
+    ],
+    "next_question": {
+      "feature": "insomnia",
+      "question": "Do you have insomnia?",
+      "term": "Anidrā / Nidrānāśa",
+      "separates": [
+        "Jvara",
+        "Anidrā"
+      ],
+      "source_verse": {
+        "id": "AH.Su.7.53",
+        "score": 0.2592,
+        "iast": "āhāro varṇitas tatra tatra tatra ca vakṣyate / nidrāyattaṃ sukhaṃ duḥkhaṃ puṣṭiḥ kārśyaṃ balā-balam",
+        "devanagari": "आहारो वर्णितस् तत्र तत्र तत्र च वक्ष्यते / निद्रायत्तं सुखं दुःखं पुष्टिः कार्श्यं बला-बलम्",
+        "gloss": "Happiness and misery, nourishment and emaciation, strength and weakness depend on sleep (nidrā),",
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank"
+      }
+    },
+    "working_vyadhi": "Jvara",
+    "retrieved": [
+      {
+        "id": "AH.Ni.2.5",
+        "score": 0.7707,
+        "iast": "saha tenābhisarpantas tapantaḥ sakalaṃ vapuḥ / kurvanto gātram aty-uṣṇaṃ jvaraṃ nirvartayanti te",
+        "devanagari": "सह तेनाभिसर्पन्तस् तपन्तः सकलं वपुः / कुर्वन्तो गात्रम् अत्य्-उष्णं ज्वरं निर्वर्तयन्ति ते",
+        "gloss": "Spreading with it and heating the whole body, making the body very hot, they produce jvara (fever).",
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph"
+      },
+      {
+        "id": "AH.Ni.2.25",
+        "score": 0.4608,
+        "iast": "tāpa-hāny-a-ruci-parva-śiro-ruk-pīnasa-śvasana-kāsa-vibandhāḥ / śīta-jāḍya-timira-bhrama-tandrāḥ śleṣma-vāta-janita-jvara-liṅgam",
+        "devanagari": "ताप-हान्य्-अ-रुचि-पर्व-शिरो-रुक्-पीनस-श्वसन-कास-विबन्धाः / शीत-जाड्य-तिमिर-भ्रम-तन्द्राः श्लेष्म-वात-जनित-ज्वर-लिङ्गम्",
+        "gloss": null,
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph"
+      },
+      {
+        "id": "AH.Ni.2.55",
+        "score": 0.3164,
+        "iast": "jvara-vego 'dhikaṃ tṛṣṇā pralāpaḥ śvasanaṃ bhramaḥ / mala-pravṛttir utkleśaḥ pacyamānasya lakṣaṇam",
+        "devanagari": "ज्वर-वेगो ऽधिकं तृष्णा प्रलापः श्वसनं भ्रमः / मल-प्रवृत्तिर् उत्क्लेशः पच्यमानस्य लक्षणम्",
+        "gloss": null,
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph"
+      },
+      {
+        "id": "AH.Ci.1.173",
+        "score": 0.2175,
+        "iast": "jvara-kāla-smṛtiṃ cāsya hāribhir viṣayair haret / karuṇārdraṃ manaḥ śuddhaṃ sarva-jvara-vināśanam",
+        "devanagari": "ज्वर-काल-स्मृतिं चास्य हारिभिर् विषयैर् हरेत् / करुणार्द्रं मनः शुद्धं सर्व-ज्वर-विनाशनम्",
+        "gloss": null,
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph"
+      },
+      {
+        "id": "AH.Ci.1.125",
+        "score": 0.1784,
+        "iast": "yathā-doṣaṃ yathā-balam ye ca siddhiṣu vakṣyante vastayo jvara-nāśanāḥ / śiro-rug-gaurava-śleṣma-haram indriya-bodhanam",
+        "devanagari": "यथा-दोषं यथा-बलम् ये च सिद्धिषु वक्ष्यन्ते वस्तयो ज्वर-नाशनाः / शिरो-रुग्-गौरव-श्लेष्म-हरम् इन्द्रिय-बोधनम्",
+        "gloss": null,
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph"
+      }
+    ],
+    "context_ids": [
+      "AH.Ni.2.5",
+      "AH.Ni.2.25",
+      "AH.Ni.2.55",
+      "AH.Ci.1.173",
+      "AH.Ci.1.125"
+    ],
+    "context_tokens": 591,
+    "raw_output": "1. Nidana: Exposure to cold and damp environment, consumption of incompatible foods (Viruddha Ahara), irregular eating habits leading to Mandagni.\n2. Dosha: Vata-Kapha vitiation due to the causative factors mentioned above.\n3. Dushya: Rasa Dhatu is primarily affected initially, followed by Rakta and Mamsa Dhatus.\n4. Srotas: The weakened Agni fails to digest food properly, leading to Ama formation.\n5. Agnis: Jatharagni Mandya results in incomplete digestion (Avipaka), which further aggravates Vata and Kapha.\n6. Vyakti: Manifestation of fever with chills, body ache, fatigue, excessive thirst, headache, etc., as described by the working diagnosis.",
+    "verification": {
+      "claims": [
+        {
+          "text": "Exposure to cold and damp environment, consumption of incompatible foods causes Jvara.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.007,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ci.16.12",
+              "p": 0.011,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.011,
+              "joint": true
+            }
+          ],
+          "parent": 0,
+          "parent_text": "Nidana: Exposure to cold and damp environment, consumption of incompatible foods (Viruddha Ahara), irregular eating habits leading to Mandagni",
+          "role": "nidana"
+        },
+        {
+          "text": "Irregular eating habits causes Jvara.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.008,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.4.1",
+              "p": 0.044,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.4.1+AH.Ni.4.2",
+              "p": 0.021,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.008,
+              "joint": true
+            }
+          ],
+          "parent": 0,
+          "parent_text": "Nidana: Exposure to cold and damp environment, consumption of incompatible foods (Viruddha Ahara), irregular eating habits leading to Mandagni",
+          "role": "nidana"
+        },
+        {
+          "text": "Jvara involves Vāta.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.064,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.078,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.4+AH.Ni.2.5+AH.Ni.2.6",
+              "p": 0.045,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.032,
+              "joint": true
+            }
+          ],
+          "parent": 1,
+          "parent_text": "Dosha: Vata-Kapha vitiation due to the causative factors mentioned above",
+          "role": "dosha"
+        },
+        {
+          "text": "Jvara involves Kapha.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.036,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.19,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.4+AH.Ni.2.5+AH.Ni.2.6",
+              "p": 0.028,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.029,
+              "joint": true
+            }
+          ],
+          "parent": 1,
+          "parent_text": "Dosha: Vata-Kapha vitiation due to the causative factors mentioned above",
+          "role": "dosha"
+        },
+        {
+          "text": "In Jvara, Rasa (plasma) is involved.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.03,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.066,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.4+AH.Ni.2.5+AH.Ni.2.6",
+              "p": 0.025,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.077,
+              "joint": true
+            }
+          ],
+          "parent": 2,
+          "parent_text": "Dushya: Rasa Dhatu is primarily affected initially, followed by Rakta and Mamsa Dhatus",
+          "role": "dushya"
+        },
+        {
+          "text": "In Jvara, Rakta (blood) is involved.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.034,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ci.16.12",
+              "p": 0.038,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.4.1",
+              "p": 0.022,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.036,
+              "joint": true
+            }
+          ],
+          "parent": 2,
+          "parent_text": "Dushya: Rasa Dhatu is primarily affected initially, followed by Rakta and Mamsa Dhatus",
+          "role": "dushya"
+        },
+        {
+          "text": "In Jvara, Māṃsa (flesh) is involved.",
+          "cited": [],
+          "status": "RECITED",
+          "best_id": "AH.Ni.2.4",
+          "prob": 0.884,
+          "checked": [
+            {
+              "id": "AH.Ni.2.1",
+              "p": 0.092,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.4",
+              "p": 0.884,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 2,
+          "parent_text": "Dushya: Rasa Dhatu is primarily affected initially, followed by Rakta and Mamsa Dhatus",
+          "role": "dushya"
+        },
+        {
+          "text": "Srotas: The weakened Agni fails to digest food properly, leading to Ama formation",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.4",
+              "p": 0.033,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ci.16.12",
+              "p": 0.013,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.3+AH.Ni.2.4+AH.Ni.2.5",
+              "p": 0.024,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.013,
+              "joint": true
+            }
+          ],
+          "parent": 3,
+          "parent_text": "Srotas: The weakened Agni fails to digest food properly, leading to Ama formation",
+          "role": "srotas"
+        },
+        {
+          "text": "Agnis: Jatharagni Mandya results in incomplete digestion (Avipaka), which further aggravates Vata and Kapha",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.011,
+              "joint": true
+            }
+          ],
+          "parent": 4,
+          "parent_text": "Agnis: Jatharagni Mandya results in incomplete digestion (Avipaka), which further aggravates Vata and Kapha",
+          "role": "agni"
+        },
+        {
+          "text": "Vyakti: Manifestation of fever with chills, body ache, fatigue, excessive thirst, headache, etc., as described by the working diagnosis",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "AH.Ni.2.10",
+              "p": 0.018,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.11",
+              "p": 0.021,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.7",
+              "p": 0.028,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ci.16.12",
+              "p": 0.023,
+              "re_retrieved": true
+            },
+            {
+              "id": "AH.Ni.2.9+AH.Ni.2.10+AH.Ni.2.11",
+              "p": 0.025,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.10+AH.Ni.2.11+AH.Ni.2.12",
+              "p": 0.018,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.6+AH.Ni.2.7+AH.Ni.2.8",
+              "p": 0.024,
+              "window": true
+            },
+            {
+              "id": "AH.Ni.2.5",
+              "p": 0.015,
+              "joint": true
+            }
+          ],
+          "parent": 5,
+          "parent_text": "Vyakti: Manifestation of fever with chills, body ache, fatigue, excessive thirst, headache, etc., as described by the working diagnosis",
+          "role": null
+        }
+      ],
+      "n_claims": 10,
+      "attested": 1,
+      "attested_rate": 0.1,
+      "invented_citations": 0,
+      "misquotes": 0,
+      "no_citation": 9,
+      "dropped_fragments": [],
+      "withheld": true,
+      "tau": 0.5
+    },
+    "firewall_post": [],
+    "screened_output": "1. Nidana: Exposure to cold and damp environment, consumption of incompatible foods (Viruddha Ahara), irregular eating habits leading to Mandagni. 2. Dosha: Vata-Kapha vitiation due to the causative factors mentioned above. 3. Dushya: Rasa Dhatu is primarily affected initially, followed by Rakta and Mamsa Dhatus. 4. Srotas: The weakened Agni fails to digest food properly, leading to Ama formation. 5. Agnis: Jatharagni Mandya results in incomplete digestion (Avipaka), which further aggravates Vata and Kapha. 6. Vyakti: Manifestation of fever with chills, body ache, fatigue, excessive thirst, headache, etc., as described by the working diagnosis.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "vyadhi",
+          "label": "Jvara",
+          "role": "vyadhi"
+        },
+        {
+          "id": "rupa:body_ache",
+          "label": "Aṅgamarda",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:chills",
+          "label": "Śīta / Vepathu",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:excess_thirst",
+          "label": "Tṛṣṇā / Pipāsā",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:fatigue",
+          "label": "Śrama / Daurbalya",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:fever",
+          "label": "Jvara / Santāpa",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:headache",
+          "label": "Śiraḥśūla",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:low_appetite",
+          "label": "Aruci / Agnimāndya",
+          "role": "rupa"
+        },
+        {
+          "id": "nidana",
+          "label": "Nidāna",
+          "role": "nidana"
+        },
+        {
+          "id": "dosha",
+          "label": "Vāta, Pitta, Kapha",
+          "role": "dosha"
+        },
+        {
+          "id": "dushya",
+          "label": "Rasa",
+          "role": "dushya"
+        },
+        {
+          "id": "srotas",
+          "label": "Rasavaha",
+          "role": "srotas"
+        },
+        {
+          "id": "agni",
+          "label": "Mandāgni",
+          "role": "agni"
+        }
+      ],
+      "edges": [
+        {
+          "from": "rupa:body_ache",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:chills",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:excess_thirst",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:fatigue",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:fever",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:headache",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:low_appetite",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "nidana",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Exposure to cold and damp environment, consumption of incompatible foods causes Jvara."
+        },
+        {
+          "from": "dosha",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Jvara involves Vāta."
+        },
+        {
+          "from": "dushya",
+          "to": "vyadhi",
+          "status": "verified",
+          "verse": "AH.Ni.2.4",
+          "p": 0.884,
+          "claim": "In Jvara, Māṃsa (flesh) is involved."
+        },
+        {
+          "from": "srotas",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Srotas: The weakened Agni fails to digest food properly, leading to Ama formation"
+        },
+        {
+          "from": "agni",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Agnis: Jatharagni Mandya results in incomplete digestion (Avipaka), which further aggravates Vata and Kapha"
+        }
+      ]
+    },
+    "withheld": true,
+    "status": "WITHHELD_CONSULT_VAIDYA",
+    "timings_s": {
+      "extract": 4.56,
+      "rank": 4.45,
+      "retrieve": 20.68,
+      "reason": 12.09,
+      "verify": 95.01
+    },
+    "latency_s": 140.22,
+    "case_key": "TEXT_MODEL_CHECK"
+  }
+}
