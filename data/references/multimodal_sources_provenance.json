@@ -1,0 +1,22 @@
+{
+  "dictionary": {
+    "file": "ayurvedic_dictionary_reference.pdf",
+    "pages": 101,
+    "role": "terminology reference only; not verse evidence",
+    "text_extraction": "corrupted characters in Devanagari and Roman transliteration; do not auto-ingest",
+    "source_edition": "not established",
+    "redistribution_rights": "not established",
+    "sha256": "65e1c6a272c69769361ee9f1520a0e88249ad46af69d5f332a1ad9493d845940"
+  },
+  "voice_photo_proposal": {
+    "file": "voice_photo_integration_proposal.docx",
+    "role": "user-supplied implementation proposal, not a clinically validated specification",
+    "implemented_now": "capture guidance and exclusion of poor quality visual findings from auto-confirmation",
+    "not_validated": "proposed 0.65/0.25/0.10 fusion, doṣa inference from voice/photos, 40 dB gate, demographics Z scores, and longitudinal thresholds",
+    "sha256": "484127e3ee84379f4e5dea9097beb02c86efdcea46e839e7f390c32073c6679e"
+  },
+  "literature_site": {
+    "url": "https://vedicreserve.miu.edu/",
+    "role": "external index of literature PDFs; individual editions and rights must be assessed before corpus use"
+  }
+}

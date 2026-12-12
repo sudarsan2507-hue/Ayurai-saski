@@ -1,0 +1,8 @@
+{
+  "file": "data/references/ayudoc_180_item_battery.pdf",
+  "sha256": "dcde0161c34867f97e6515450bf481d0e9c8ddb462c767e967bf864f84be3932",
+  "pages": 23,
+  "role": "user-supplied research instrument",
+  "review_status": "clinical and psychometric validation not established",
+  "implementation_note": "The app current Vata questionnaire uses a different scale; it is not automatically fed to the experimental fusion preview."
+}
