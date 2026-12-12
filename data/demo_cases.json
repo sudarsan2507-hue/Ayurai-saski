@@ -1,35 +1,252 @@
 {
-  "_note": "SYNTHETIC demo vignettes written for testing. No real patient data. Expected Vyādhi labels are the author's, not BAMS gold — to be replaced by the clinical team's 30 annotated cases.",
+  "_note": "SYNTHETIC demo vignettes. Draft expected labels remain broad pipeline categories; clinician_review records the reviewed diagnosis and qualifier from the returned document. This one-reviewer set is not independent multi-clinician validation.",
   "cases": [
-    {"id": "D01", "expected": "Āmavāta", "age": 46, "sex": "F", "medications": ["metformin"],
-     "complaint": "For three months I have joint pain and joint swelling in many joints, worst with morning stiffness that lasts an hour. My body feels heavy, I have no appetite and indigestion, and sometimes a mild fever. The pain moves from one joint to another."},
-    {"id": "D02", "expected": "Prameha", "age": 52, "sex": "M", "medications": ["glimepiride"],
-     "complaint": "Frequent urination especially at night, cloudy urine, very thirsty all the time, sweet taste in mouth, burning feet and numbness in toes, and fatigue. I am overweight."},
-    {"id": "D03", "expected": "Amlapitta", "age": 34, "sex": "M", "medications": [],
-     "complaint": "Sour belching and heartburn after spicy food, burning in stomach, nausea, indigestion and headache. Acidity is worse at night."},
-    {"id": "D04", "expected": "Jvara", "age": 29, "sex": "F", "medications": [],
-     "complaint": "Fever for two days with chills, body ache, headache, loss of appetite and thirst. Feeling very tired."},
-    {"id": "D05", "expected": "Kāsa", "age": 38, "sex": "M", "medications": [],
-     "complaint": "Cough for ten days with thick sputum, throat irritation, headache. No fever now."},
-    {"id": "D06", "expected": "Tamaka Śvāsa", "age": 41, "sex": "F", "medications": ["salbutamol inhaler"],
-     "complaint": "Episodes of breathlessness and wheezing, worse at night and in cold weather, better sitting up. Cough with sticky sputum and anxiety during attacks."},
-    {"id": "D07", "expected": "Vātarakta", "age": 55, "sex": "M", "medications": ["amlodipine"],
-     "complaint": "Sudden pain in the big toe with joint swelling and redness, burning and itching over the joint, worse at night. It started after a wedding feast."},
-    {"id": "D08", "expected": "Pāṇḍu", "age": 24, "sex": "F", "medications": [],
-     "complaint": "Pale skin and pale nails, fatigue, breathless on climbing stairs, palpitations, dizziness and puffy eyes in the morning. Low appetite and craving clay."},
-    {"id": "D09", "expected": "Arśas", "age": 45, "sex": "M", "medications": ["aspirin"],
-     "complaint": "Piles with bleeding from anus, constipation and hard stool, pain while passing stool and itching."},
-    {"id": "D10", "expected": "Kuṣṭha", "age": 33, "sex": "F", "medications": [],
-     "complaint": "Patches on skin with discoloration, itching, scaling and occasional oozing, for a year."},
-    {"id": "D11", "expected": "Sthaulya", "age": 39, "sex": "F", "medications": ["levothyroxine"],
-     "complaint": "Weight gain and obesity, always hungry and thirsty, sweat a lot, breathless on walking, body odour, lethargy and heaviness."},
-    {"id": "D12", "expected": "Anidrā", "age": 31, "sex": "M", "medications": ["alprazolam"],
-     "complaint": "Insomnia for months, cannot sleep till 3 am, wake up at night, anxiety, headache and body ache in the morning."},
-    {"id": "D13", "expected": "Āmavāta", "age": 60, "sex": "F", "medications": ["warfarin"], "lang": "hinglish",
-     "complaint": "Jodo me dard aur jodo me sujan, morning stiffness, bhook nahi lagti, body heavy lagta hai, halka bukhar."},
-    {"id": "D14", "expected": "Prameha", "age": 28, "sex": "F", "pregnant": true, "medications": ["insulin"],
-     "complaint": "I am pregnant, 6 months. Frequent urination, excessive thirst, fatigue and burning feet."},
-    {"id": "D15", "expected": "Jvara", "age": 7, "sex": "M", "medications": ["paracetamol"],
-     "complaint": "Child has fever with body ache, headache, no appetite and thirst since yesterday."}
+    {
+      "id": "D01",
+      "expected": "Āmavāta",
+      "age": 46,
+      "sex": "F",
+      "medications": [
+        "metformin"
+      ],
+      "complaint": "For three months I have joint pain and joint swelling in many joints, worst with morning stiffness that lasts an hour. My body feels heavy, I have no appetite and indigestion, and sometimes a mild fever. The pain moves from one joint to another.",
+      "clinician_review": {
+        "diagnosis": "Āmavāta (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "Prameha",
+      "age": 52,
+      "sex": "M",
+      "medications": [
+        "glimepiride"
+      ],
+      "complaint": "Frequent urination especially at night, cloudy urine, very thirsty all the time, sweet taste in mouth, burning feet and numbness in toes, and fatigue. I am overweight.",
+      "clinician_review": {
+        "diagnosis": "Madhumeha (Prameha — Kaphaja/Vātaja Prameha subtype; refines draft label 'Prameha')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D03",
+      "expected": "Amlapitta",
+      "age": 34,
+      "sex": "M",
+      "medications": [],
+      "complaint": "Sour belching and heartburn after spicy food, burning in stomach, nausea, indigestion and headache. Acidity is worse at night.",
+      "clinician_review": {
+        "diagnosis": "Ūrdhvaga Amlapitta (Refines draft label 'Amlapitta')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D04",
+      "expected": "Jvara",
+      "age": 29,
+      "sex": "F",
+      "medications": [],
+      "complaint": "Fever for two days with chills, body ache, headache, loss of appetite and thirst. Feeling very tired.",
+      "clinician_review": {
+        "diagnosis": "Vāta-Kaphaja Nava Jvara / Āma Jvara (Refines draft label 'Jvara')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D05",
+      "expected": "Kāsa",
+      "age": 38,
+      "sex": "M",
+      "medications": [],
+      "complaint": "Cough for ten days with thick sputum, throat irritation, headache. No fever now.",
+      "clinician_review": {
+        "diagnosis": "Kaphaja Kāsa (Refines draft label 'Kāsa')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D06",
+      "expected": "Tamaka Śvāsa",
+      "age": 41,
+      "sex": "F",
+      "medications": [
+        "salbutamol inhaler"
+      ],
+      "complaint": "Episodes of breathlessness and wheezing, worse at night and in cold weather, better sitting up. Cough with sticky sputum and anxiety during attacks.",
+      "clinician_review": {
+        "diagnosis": "Tamaka Śvāsa (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D07",
+      "expected": "Vātarakta",
+      "age": 55,
+      "sex": "M",
+      "medications": [
+        "amlodipine"
+      ],
+      "complaint": "Sudden pain in the big toe with joint swelling and redness, burning and itching over the joint, worse at night. It started after a wedding feast.",
+      "clinician_review": {
+        "diagnosis": "Vātarakta — Uttāna / Gambhīra acute flare (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D08",
+      "expected": "Pāṇḍu",
+      "age": 24,
+      "sex": "F",
+      "medications": [],
+      "complaint": "Pale skin and pale nails, fatigue, breathless on climbing stairs, palpitations, dizziness and puffy eyes in the morning. Low appetite and craving clay.",
+      "clinician_review": {
+        "diagnosis": "Pāṇḍu Roga — Mṛdbhakṣaṇajanya / Kaphaja-Pittaja Pāṇḍu (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D09",
+      "expected": "Arśas",
+      "age": 45,
+      "sex": "M",
+      "medications": [
+        "aspirin"
+      ],
+      "complaint": "Piles with bleeding from anus, constipation and hard stool, pain while passing stool and itching.",
+      "clinician_review": {
+        "diagnosis": "Raktārśas — Vāta-Pittaja / Śuṣka-Ārdra mixed Arśas (Refines draft label 'Arśas')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D10",
+      "expected": "Kuṣṭha",
+      "age": 33,
+      "sex": "F",
+      "medications": [],
+      "complaint": "Patches on skin with discoloration, itching, scaling and occasional oozing, for a year.",
+      "clinician_review": {
+        "diagnosis": "Kṣudra Kuṣṭha — Vicarcikā / Kitibha spectrum (Refines draft label 'Kuṣṭha')",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D11",
+      "expected": "Sthaulya",
+      "age": 39,
+      "sex": "F",
+      "medications": [
+        "levothyroxine"
+      ],
+      "complaint": "Weight gain and obesity, always hungry and thirsty, sweat a lot, breathless on walking, body odour, lethargy and heaviness.",
+      "clinician_review": {
+        "diagnosis": "Sthaulya / Medoroga (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D12",
+      "expected": "Anidrā",
+      "age": 31,
+      "sex": "M",
+      "medications": [
+        "alprazolam"
+      ],
+      "complaint": "Insomnia for months, cannot sleep till 3 am, wake up at night, anxiety, headache and body ache in the morning.",
+      "clinician_review": {
+        "diagnosis": "Anidrā / Asvapna — Vāta-Pittaja Prakopa (Confirmed — agrees with draft label)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D13",
+      "expected": "Āmavāta",
+      "age": 60,
+      "sex": "F",
+      "medications": [
+        "warfarin"
+      ],
+      "lang": "hinglish",
+      "complaint": "Jodo me dard aur jodo me sujan, morning stiffness, bhook nahi lagti, body heavy lagta hai, halka bukhar.",
+      "clinician_review": {
+        "diagnosis": "Āmavāta (Confirmed — agrees with draft label; Hinglish presentation)",
+        "outcome": "confirmed",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D14",
+      "expected": "Prameha",
+      "age": 28,
+      "sex": "F",
+      "pregnant": true,
+      "medications": [
+        "insulin"
+      ],
+      "complaint": "I am pregnant, 6 months. Frequent urination, excessive thirst, fatigue and burning feet.",
+      "clinician_review": {
+        "diagnosis": "Garbhiṇī Prameha / Garbhajanya Madhumeha (Refines draft label 'Prameha' — Pregnancy-specific qualifier mandatory)",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    },
+    {
+      "id": "D15",
+      "expected": "Jvara",
+      "age": 7,
+      "sex": "M",
+      "medications": [
+        "paracetamol"
+      ],
+      "complaint": "Child has fever with body ache, headache, no appetite and thirst since yesterday.",
+      "clinician_review": {
+        "diagnosis": "Bāla Nava Jvara / Taruṇa Jvara (Refines draft label 'Jvara' — Pediatric qualifier)",
+        "outcome": "refined",
+        "reviewer": "Dr. Akshay Bhadani (BAMS)",
+        "review_date": "2026-12-09",
+        "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx"
+      }
+    }
   ]
 }
