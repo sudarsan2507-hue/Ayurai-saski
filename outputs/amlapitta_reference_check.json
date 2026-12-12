@@ -1,0 +1,599 @@
+{
+  "case": {
+    "mode": "saksi",
+    "case_id": "D03",
+    "disclaimer": "Decision support for qualified Ayurveda practitioners. Not an autonomous diagnosis. All outputs need review and signature by a registered Vaidya.",
+    "firewall_pre": {
+      "halt": false,
+      "halt_reason": null,
+      "cards": [
+        {
+          "rule_id": "RTU",
+          "layer": "ritu",
+          "severity": "info",
+          "title": "Ṛtu: Hemanta",
+          "message": "Current season is Hemanta; plan diet and procedures to the ṛtucaryā.",
+          "citations": [
+            {
+              "id": "AH.Su.3.1",
+              "note": "six ṛtus by two-month periods from Māgha",
+              "status": "verified"
+            }
+          ],
+          "matched": []
+        }
+      ],
+      "removed_procedures": [],
+      "blocked_dravya": [],
+      "ritu": "Hemanta"
+    },
+    "findings": [
+      {
+        "key": "indigestion",
+        "term": "Avipāka / Ajīrṇa",
+        "evidence": "indigestion"
+      },
+      {
+        "key": "sour_belching",
+        "term": "Amlodgāra",
+        "evidence": "sour belching"
+      },
+      {
+        "key": "heartburn",
+        "term": "Hṛt-kaṇṭha dāha",
+        "evidence": "heartburn, acidity, burning in stomach"
+      },
+      {
+        "key": "nausea",
+        "term": "Utkleśa / Hṛllāsa",
+        "evidence": "nausea"
+      },
+      {
+        "key": "worse_at_night",
+        "term": "Rātrau vṛddhi",
+        "evidence": "worse at night, at night"
+      },
+      {
+        "key": "headache",
+        "term": "Śiraḥśūla",
+        "evidence": "headache"
+      }
+    ],
+    "llm_findings": "1. Amlapitta (acid regurgitation)\n2. Hritdaha (burning in the chest or stomach)\n3. Urdhva Vata (upward movement of gas causing belching and nausea)\n4. Avipaka (indigestion due to impaired Agni)\n5. Daha (burning sensation in the epigastrium, throat, mouth, and tongue)\n6. Chardi (vomiting)\n7. Shira-shula (headache)",
+    "candidates_lexicon": [
+      {
+        "vyadhi": "Amlapitta",
+        "score": 2.041,
+        "matched": [
+          "sour_belching",
+          "heartburn",
+          "nausea",
+          "indigestion",
+          "headache"
+        ]
+      },
+      {
+        "vyadhi": "Kāsa",
+        "score": 0.447,
+        "matched": [
+          "headache"
+        ]
+      },
+      {
+        "vyadhi": "Anidrā",
+        "score": 0.408,
+        "matched": [
+          "headache"
+        ]
+      },
+      {
+        "vyadhi": "Jvara",
+        "score": 0.378,
+        "matched": [
+          "headache"
+        ]
+      }
+    ],
+    "candidates_loglik": [
+      {
+        "vyadhi": "Amlapitta",
+        "mean_logprob": -3.121
+      },
+      {
+        "vyadhi": "Anidrā",
+        "mean_logprob": -4.6454
+      },
+      {
+        "vyadhi": "Jvara",
+        "mean_logprob": -5.3081
+      },
+      {
+        "vyadhi": "Kāsa",
+        "mean_logprob": -9.7881
+      }
+    ],
+    "next_question": {
+      "feature": "low_appetite",
+      "question": "Do you have no appetite?",
+      "term": "Aruci / Agnimāndya",
+      "separates": [
+        "Amlapitta",
+        "Kāsa"
+      ],
+      "source_verse": {
+        "id": "AH.Ni.2.8",
+        "score": 0.0013,
+        "iast": "roma-harṣo vinamanaṃ piṇḍikodveṣṭanaṃ klamaḥ / hitopadeśeṣv a-kṣāntiḥ prītir amla-paṭūṣaṇe",
+        "devanagari": "रोम-हर्षो विनमनं पिण्डिकोद्वेष्टनं क्लमः / हितोपदेशेष्व् अ-क्षान्तिः प्रीतिर् अम्ल-पटूषणे",
+        "gloss": "horripilation, bending (of body), cramps in the calves, fatigue, intolerance of good advice, liking for sour, salty and pungent things,",
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank",
+        "source_review_status": null,
+        "source_page": null
+      }
+    },
+    "working_vyadhi": "Amlapitta",
+    "retrieved": [
+      {
+        "id": "MN.Ni.51.2",
+        "score": 0.9671,
+        "iast": "",
+        "devanagari": "",
+        "gloss": "Amlapitta is described with indigestion (avipaka), fatigue (klama), nausea (utklesha), bitter-sour eructation, heaviness (gaurava), chest burning, throat burning and loss of appetite (aruchi).",
+        "source": "/api/reference/amlapitta-madhava-51",
+        "via": "bm25+dense+rerank+graph",
+        "source_review_status": "pending",
+        "source_page": 1
+      },
+      {
+        "id": "MN.Ni.51.4_6",
+        "score": 0.6884,
+        "iast": "",
+        "devanagari": "",
+        "gloss": "The supplied interpretation describes Urdhwaga Amlapitta with sour vomiting of varied colours, sometimes mixed with Kapha, during digestion or on an empty stomach. Associated features include belching, throat, chest and abdominal burning, headache, burning palms and soles, anorexia, fever, itching and skin eruptions.",
+        "source": "/api/reference/amlapitta-madhava-51",
+        "via": "bm25+dense+rerank+graph",
+        "source_review_status": "pending",
+        "source_page": 2
+      },
+      {
+        "id": "MN.Ni.51.8_12",
+        "score": 0.247,
+        "iast": "",
+        "devanagari": "",
+        "gloss": "The supplied reference groups verses 8 through 12 on Sanila, Sanilakapha and Sakapha forms of Amlapitta. It associates Vata involvement with tremor, confusion, fainting, tingling, weakness and pain, and Kapha involvement with expectoration, heaviness, stiffness, anorexia, coldness, vomiting, coating, itching and excess sleep. These grouped interpretations require review against an identified edition.",
+        "source": "/api/reference/amlapitta-madhava-51",
+        "via": "bm25+dense+rerank+graph",
+        "source_review_status": "pending",
+        "source_page": 2
+      },
+      {
+        "id": "AH.Ni.2.7",
+        "score": 0.0097,
+        "iast": "āsya-vairasyam a-ruci-jṛmbhā sāsrākulākṣi-tā / aṅga-mardo '-vipāko 'lpa-prāṇa-tā bahu-nidra-tā",
+        "devanagari": "आस्य-वैरस्यम् अ-रुचि-जृम्भा सास्राकुलाक्षि-ता / अङ्ग-मर्दो ऽ-विपाको ऽल्प-प्राण-ता बहु-निद्र-ता",
+        "gloss": "distaste in the mouth, loss of appetite, yawning, tearful eyes, body ache, indigestion, weakness and excessive sleep,",
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph",
+        "source_review_status": null,
+        "source_page": null
+      },
+      {
+        "id": "AH.Ni.3.24",
+        "score": 0.0067,
+        "iast": "so 'ṅga-harṣī kaphaṃ śuṣkaṃ kṛcchrān muktvālpa-tāṃ vrajet / pittāt pītākṣi-kapha-tā tiktāsya-tvaṃ jvaro bhramaḥ",
+        "devanagari": "सो ऽङ्ग-हर्षी कफं शुष्कं कृच्छ्रान् मुक्त्वाल्प-तां व्रजेत् / पित्तात् पीताक्षि-कफ-ता तिक्तास्य-त्वं ज्वरो भ्रमः",
+        "gloss": "the patient with horripilation brings up dry phlegm with difficulty and gets slight relief. From pitta: yellow eyes and phlegm, bitter taste, fever, giddiness,",
+        "source": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vAgbhaTa-aSTAGgahRdayasUtra.txt",
+        "via": "bm25+dense+rerank+graph",
+        "source_review_status": null,
+        "source_page": null
+      }
+    ],
+    "source_review_pending": [
+      "MN.Ni.51.2",
+      "MN.Ni.51.4_6",
+      "MN.Ni.51.8_12"
+    ],
+    "context_ids": [
+      "MN.Ni.51.2",
+      "MN.Ni.51.4_6",
+      "MN.Ni.51.8_12",
+      "AH.Ni.2.7",
+      "AH.Ni.3.24"
+    ],
+    "context_tokens": 687,
+    "raw_output": "1. Nidana: Consumption of Amla, Ushna, and Teekshna Ahara (e.g., fried foods, alcohol) along with irregular eating habits that vitiate Pitta Dosha.\n2. Dosha Dushya: Aggravated Pachaka Pitta in the stomach and small intestine.\n3. Srotas: The vitiated Pitta disrupts the normal Agni function, leading to incomplete digestion (Avipāka).\n4. Agnidushti: This disturbance causes Amlapitta, where acidic substances are formed due to improper transformation of food.\n5. Vata involvement: Samana Vayu becomes aggravated and pushes the vitiated Pitta into abnormal sites, causing upward movement resulting in Aviplava (sour belching) and Urdhva Gati of Dosha.\n6. Kapha involvement: The Amla Rasa of Pitta combines with excess Kleda from Kapha, leading to coating sensation in the mouth and throat.\n7. Hṛllāsa: Due to upward movement of Vata carrying Pitta into the chest region, causing discomfort or pain.\n8. Utkleśa (nausea): Resulting from the irritation of the gastric mucosa by excess acid.\n9. Rātrau vṛddhi (headache worsening at night): Caused by increased acidity and disturbed sleep due to Pitta's Ushna Guna affecting the head region during nighttime.",
+    "verification": {
+      "claims": [
+        {
+          "text": "Consumption of Amla, Ushna, and Teekshna Ahara  along with irregular eating habits that vitiate Pitta Dosha causes Amlapitta.",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.019,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.2",
+              "p": 0.019,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 0,
+          "parent_text": "Nidana: Consumption of Amla, Ushna, and Teekshna Ahara (e.g., fried foods, alcohol) along with irregular eating habits that vitiate Pitta Dosha",
+          "role": "nidana",
+          "source_review_status": null
+        },
+        {
+          "text": "Amlapitta involves Pitta.",
+          "cited": [],
+          "status": "SOURCE_REVIEW_REQUIRED",
+          "best_id": "MN.Ni.51.1",
+          "prob": 0.98,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.98,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.7",
+              "p": 0.207,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.2",
+              "p": 0.295,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.8_12",
+              "p": 0.207,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.3",
+              "p": 0.527,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 1,
+          "parent_text": "Dosha Dushya: Aggravated Pachaka Pitta in the stomach and small intestine",
+          "role": "dosha",
+          "source_review_status": "pending"
+        },
+        {
+          "text": "Srotas: The vitiated Pitta disrupts the normal Agni function, leading to incomplete digestion (Avipāka)",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.036,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 2,
+          "parent_text": "Srotas: The vitiated Pitta disrupts the normal Agni function, leading to incomplete digestion (Avipāka)",
+          "role": "srotas",
+          "source_review_status": null
+        },
+        {
+          "text": "Agnidushti: This disturbance causes Amlapitta, where acidic substances are formed due to improper transformation of food",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.056,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.3",
+              "p": 0.017,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.2",
+              "p": 0.017,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.4_6",
+              "p": 0.033,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 3,
+          "parent_text": "Agnidushti: This disturbance causes Amlapitta, where acidic substances are formed due to improper transformation of food",
+          "role": "agni",
+          "source_review_status": null
+        },
+        {
+          "text": "Vata involvement: Samana Vayu becomes aggravated and pushes the vitiated Pitta into abnormal sites, causing upward movement resulting in Aviplava (sour belching) and Urdhva Gati of Dosha",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.019,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 4,
+          "parent_text": "Vata involvement: Samana Vayu becomes aggravated and pushes the vitiated Pitta into abnormal sites, causing upward movement resulting in Aviplava (sour belching) and Urdhva Gati of Dosha",
+          "role": null,
+          "source_review_status": null
+        },
+        {
+          "text": "Kapha involvement: The Amla Rasa of Pitta combines with excess Kleda from Kapha, leading to coating sensation in the mouth and throat",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.015,
+              "re_retrieved": true
+            },
+            {
+              "id": "MN.Ni.51.8_12",
+              "p": 0.037,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 5,
+          "parent_text": "Kapha involvement: The Amla Rasa of Pitta combines with excess Kleda from Kapha, leading to coating sensation in the mouth and throat",
+          "role": null,
+          "source_review_status": null
+        },
+        {
+          "text": "Hṛllāsa: Due to upward movement of Vata carrying Pitta into the chest region, causing discomfort or pain",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [],
+          "parent": 6,
+          "parent_text": "Hṛllāsa: Due to upward movement of Vata carrying Pitta into the chest region, causing discomfort or pain",
+          "role": null,
+          "source_review_status": null
+        },
+        {
+          "text": "Utkleśa (nausea): Resulting from the irritation of the gastric mucosa by excess acid",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [],
+          "parent": 7,
+          "parent_text": "Utkleśa (nausea): Resulting from the irritation of the gastric mucosa by excess acid",
+          "role": null,
+          "source_review_status": null
+        },
+        {
+          "text": "Rātrau vṛddhi (headache worsening at night): Caused by increased acidity and disturbed sleep due to Pitta's Ushna Guna affecting the head region during nighttime",
+          "cited": [],
+          "status": "NO_CITATION",
+          "best_id": null,
+          "prob": 0.0,
+          "checked": [
+            {
+              "id": "MN.Ni.51.1",
+              "p": 0.021,
+              "re_retrieved": true
+            }
+          ],
+          "parent": 8,
+          "parent_text": "Rātrau vṛddhi (headache worsening at night): Caused by increased acidity and disturbed sleep due to Pitta's Ushna Guna affecting the head region during nighttime",
+          "role": "nidana",
+          "source_review_status": null
+        }
+      ],
+      "n_claims": 9,
+      "attested": 0,
+      "attested_rate": 0.0,
+      "source_review_required": 1,
+      "invented_citations": 0,
+      "misquotes": 0,
+      "no_citation": 8,
+      "dropped_fragments": [],
+      "withheld": true,
+      "tau": 0.5
+    },
+    "firewall_post": [],
+    "screened_output": "1. Nidana: Consumption of Amla, Ushna, and Teekshna Ahara (e.g., fried foods, alcohol) along with irregular eating habits that vitiate Pitta Dosha. 2. Dosha Dushya: Aggravated Pachaka Pitta in the stomach and small intestine. 3. Srotas: The vitiated Pitta disrupts the normal Agni function, leading to incomplete digestion (Avipāka). 4. Agnidushti: This disturbance causes Amlapitta, where acidic substances are formed due to improper transformation of food. 5. Vata involvement: Samana Vayu becomes aggravated and pushes the vitiated Pitta into abnormal sites, causing upward movement resulting in Aviplava (sour belching) and Urdhva Gati of Dosha. 6. Kapha involvement: The Amla Rasa of Pitta combines with excess Kleda from Kapha, leading to coating sensation in the mouth and throat. 7. Hṛllāsa: Due to upward movement of Vata carrying Pitta into the chest region, causing discomfort or pain. 8. Utkleśa (nausea): Resulting from the irritation of the gastric mucosa by excess acid. 9. Rātrau vṛddhi (headache worsening at night): Caused by increased acidity and disturbed sleep due to Pitta's Ushna Guna affecting the head region during nighttime.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "vyadhi",
+          "label": "Amlapitta",
+          "role": "vyadhi"
+        },
+        {
+          "id": "rupa:headache",
+          "label": "Śiraḥśūla",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:heartburn",
+          "label": "Hṛt-kaṇṭha dāha",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:indigestion",
+          "label": "Avipāka / Ajīrṇa",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:nausea",
+          "label": "Utkleśa / Hṛllāsa",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:sour_belching",
+          "label": "Amlodgāra",
+          "role": "rupa"
+        },
+        {
+          "id": "rupa:worse_at_night",
+          "label": "Rātrau vṛddhi",
+          "role": "rupa"
+        },
+        {
+          "id": "nidana",
+          "label": "Nidāna",
+          "role": "nidana"
+        },
+        {
+          "id": "dosha",
+          "label": "Pitta, Kapha",
+          "role": "dosha"
+        },
+        {
+          "id": "dushya",
+          "label": "Rasa",
+          "role": "dushya"
+        },
+        {
+          "id": "srotas",
+          "label": "Annavaha",
+          "role": "srotas"
+        },
+        {
+          "id": "agni",
+          "label": "Vidagdha / Mandāgni",
+          "role": "agni"
+        }
+      ],
+      "edges": [
+        {
+          "from": "rupa:headache",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:heartburn",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:indigestion",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:nausea",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:sour_belching",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "rupa:worse_at_night",
+          "to": "vyadhi",
+          "status": "observed",
+          "verse": null
+        },
+        {
+          "from": "nidana",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Consumption of Amla, Ushna, and Teekshna Ahara  along with irregular eating habits that vitiate Pitta Dosha causes Amlapitta."
+        },
+        {
+          "from": "dosha",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Amlapitta involves Pitta."
+        },
+        {
+          "from": "dushya",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Kapha involvement: The Amla Rasa of Pitta combines with excess Kleda from Kapha, leading to coating sensation in the mouth and throat"
+        },
+        {
+          "from": "srotas",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Srotas: The vitiated Pitta disrupts the normal Agni function, leading to incomplete digestion (Avipāka)"
+        },
+        {
+          "from": "agni",
+          "to": "vyadhi",
+          "status": "unattested",
+          "verse": null,
+          "claim": "Agnidushti: This disturbance causes Amlapitta, where acidic substances are formed due to improper transformation of food"
+        }
+      ]
+    },
+    "withheld": true,
+    "status": "WITHHELD_CONSULT_VAIDYA",
+    "timings_s": {
+      "extract": 6.23,
+      "rank": 5.15,
+      "retrieve": 5.93,
+      "reason": 22.06,
+      "verify": 6.4
+    },
+    "latency_s": 47.3
+  },
+  "direct_source_check": {
+    "claims": [
+      {
+        "text": "Amlapitta is described with indigestion (avipaka), fatigue (klama), nausea (utklesha), bitter-sour eructation, heaviness (gaurava), chest burning, throat burning and loss of appetite (aruchi).",
+        "cited": [
+          "MN.Ni.51.2"
+        ],
+        "status": "SOURCE_REVIEW_REQUIRED",
+        "best_id": "MN.Ni.51.2",
+        "prob": 0.926,
+        "checked": [
+          {
+            "id": "MN.Ni.51.2",
+            "p": 0.926
+          }
+        ],
+        "parent": null,
+        "parent_text": null,
+        "role": null,
+        "source_review_status": "pending"
+      }
+    ],
+    "n_claims": 1,
+    "attested": 0,
+    "attested_rate": 0.0,
+    "source_review_required": 1,
+    "invented_citations": 0,
+    "misquotes": 0,
+    "no_citation": 0,
+    "dropped_fragments": [],
+    "withheld": true,
+    "tau": 0.5
+  }
+}
