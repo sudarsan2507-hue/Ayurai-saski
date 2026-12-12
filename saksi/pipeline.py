@@ -147,6 +147,7 @@ class Saksi:
         hits = self.ret.for_vyadhi(dx, list(feats), k=5) if mode != "alone" else []
         timings["retrieve"] = round(time.time() - t, 2)
         out["retrieved"] = [asdict(h) for h in hits]
+        out["source_review_pending"] = [h.id for h in hits if h.source_review_status == "pending"]
 
         t = time.time()
         findings_terms = [kg.FEATURES[f][1] + f" ({kg.FEATURES[f][0][0]})" for f in feats]
