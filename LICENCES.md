@@ -22,3 +22,9 @@ every model and text is fetched at build time by `scripts/fetch_assets.sh`.
 **Patient data:** the demo uses only synthetic vignettes (`data/demo_cases.json`).
 Cases are held in memory and never written to disk. Real deployments need consent
 capture, de-identification and encryption at rest before any patient data enters.
+
+## Supplied Amlapitta reference
+
+`data/references/amlapitta_madhava_nidana_51.pdf` is a user-supplied secondary compilation. Source edition, reviewer and redistribution rights are not established. The PDF is kept local and excluded from GitHub. Six diagnostic source sections are indexed with `source_review_status=pending`; they cannot independently establish attestation. The modern management sections and treatment doses are excluded. Provenance and SHA-256 are recorded in `data/references/amlapitta_madhava_51_provenance.json`.
+
+The user-supplied AYUDOC battery PDF, Ayurvedic dictionary PDF, and voice/photo proposal DOCX are also kept local because redistribution rights are not established. Their provenance records remain in the repository.
