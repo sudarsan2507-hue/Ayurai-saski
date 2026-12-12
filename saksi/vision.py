@@ -17,6 +17,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
 import pickle
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
@@ -26,7 +27,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SAM_DIR = ROOT / "models" / "sam2.1-hiera-tiny"
+MODELS = Path(os.environ.get("SAKSI_MODELS_DIR", ROOT / "models"))
+SAM_DIR = MODELS / "sam2.1-hiera-tiny"
 CLF_PATH = ROOT / "data" / "vision" / "tongue_colour_clf.pkl"
 
 # palette for overlays (BGR)
@@ -120,7 +122,7 @@ def _sam_load():
         import torch
         from transformers import Sam2Model, Sam2Processor
         torch.set_num_threads(int(__import__("os").environ.get("SAKSI_THREADS", 4)))
-        _sam = (Sam2Processor.from_pretrained(str(SAM_DIR)), Sam2Model.from_pretrained(str(SAM_DIR)).eval(), torch)
+        _sam = (Sam2Processor.from_pretrained(str(SAM_DIR)), Sam2Model.from_pretrained(str(SAM_DIR)).to("cuda" if torch.cuda.is_available() else "cpu").eval(), torch)
     return _sam
 
 
@@ -152,9 +154,9 @@ def segment(img: np.ndarray, point: tuple[int, int] | None = None) -> tuple[np.n
         inp = proc(images=pil, input_points=[[[list(p)] for p in pts]], input_labels=[[[1] for _ in pts]],
                    return_tensors="pt")
         with torch.no_grad():
-            out = model(**inp, multimask_output=True)
-        masks = proc.post_process_masks(out.pred_masks, inp["original_sizes"])[0]  # (objects, 3, H, W)
-        scores = out.iou_scores[0]
+            out = model(**inp.to(model.device), multimask_output=True)
+        masks = proc.post_process_masks(out.pred_masks.cpu(), inp["original_sizes"].cpu())[0]  # (objects, 3, H, W)
+        scores = out.iou_scores[0].cpu()
         a_ch = lab_of(img)[..., 1]
         best = None
         # cascade: trust the primary (centre) prompt when its best mask is confident and tongue-like
