@@ -10,11 +10,13 @@ A section with < 60% attested claims is withheld ("consult Vaidya").
 from __future__ import annotations
 
 import re
+import os
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MC = ROOT / "models" / "MiniCheck-Flan-T5-Large"
+MODELS = Path(os.environ.get("SAKSI_MODELS_DIR", ROOT / "models"))
+MC = MODELS / "MiniCheck-Flan-T5-Large"
 TAU = 0.5
 SECTION_MIN = 0.60
 
@@ -30,6 +32,7 @@ class ClaimResult:
     parent: int | None = None
     parent_text: str | None = None
     role: str | None = None
+    source_review_status: str | None = None
 
 
 class MiniCheck:
@@ -39,16 +42,17 @@ class MiniCheck:
         torch.set_num_threads(int(__import__("os").environ.get("SAKSI_THREADS", 4)))
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(str(MC))
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(str(MC)).eval()
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(str(MC), dtype=torch.bfloat16 if self.device == "cuda" else torch.float32).to(self.device).eval()
         # official MiniCheck-FT5 label tokens: index 3 -> "unsupported", 209 ("▁1") -> "supported"
         self.label_ids = [3, 209]
 
     def prob(self, document: str, claim: str) -> float:
         # official format (minicheck_web/inference.py): "predict: " + doc + </s> + claim
         x = self.tok("predict: " + document + self.tok.eos_token + claim, return_tensors="pt",
-                     truncation=True, max_length=512)
+                     truncation=True, max_length=512).to(self.device)
         with self.torch.no_grad():
-            out = self.model(**x, decoder_input_ids=self.torch.zeros((1, 1), dtype=self.torch.long))
+            out = self.model(**x, decoder_input_ids=self.torch.zeros((1, 1), dtype=self.torch.long, device=self.device))
         logits = out.logits[0, -1, self.label_ids]
         return float(self.torch.softmax(logits, -1)[1])
 
@@ -57,6 +61,7 @@ class MiniCheck:
 # read in this corpus. A verse's meaning depends on its chapter: AH.Ni.13.1 says
 # "the doṣas, with pitta predominant…" — it is about Pāṇḍu only because of where it sits.
 CHAPTER_TOPIC = {
+    "MN.Ni.51": "Amlapitta",
     "AH.Ni.2": "Jvara (fever)", "AH.Ni.4": "Śvāsa (dyspnoea, incl. Tamaka Śvāsa) and hiccup",
     "AH.Ni.7": "Arśas (haemorrhoids)", "AH.Ni.10": "Prameha", "AH.Ni.13": "Pāṇḍu (anaemia), śopha and visarpa",
     "AH.Ni.14": "Kuṣṭha (skin disease), śvitra and worms", "AH.Ni.16": "Vātaśoṇita (Vātarakta)",
@@ -162,6 +167,9 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
             known = [i for i in cited if i in verses]
             checked, best, p = [], None, 0.0
             for vid in known:
+                if not chapter_gate(vid, vyadhi, verses):
+                    checked.append({"id": vid, "p": 0.0, "wrong_chapter": True})
+                    continue
                 mq = misquote(c.get("raw", ""), verses[vid])
                 if mq:
                     checked.append({"id": vid, "p": 0.0, "misquote": mq[:80]})
@@ -196,7 +204,7 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
                 pre, num = vid.rsplit(".", 1)
                 if not num.isdigit():
                     continue
-                win = [w for w in (f"{pre}.{int(num) - 1}", vid, f"{pre}.{int(num) + 1}") if w in gloss]
+                win = [w for w in (f"{pre}.{int(num) - 1}", vid, f"{pre}.{int(num) + 1}") if w in gloss and verses.get(w, {}).get("source_review_status") != "pending"]
                 if len(win) < 2:
                     continue
                 pr = mc.prob(gloss_doc(win[0], gloss).split("] ")[0] + "] " + " ".join(gloss[w] for w in win)
@@ -207,7 +215,7 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
                     break
         # (b) joint support: the claim may need several context verses together
         if status in bad and context_ids:
-            ctx = [i for i in context_ids if i in verses and gloss.get(i) and chapter_gate(i, vyadhi, verses)]
+            ctx = [i for i in context_ids if i in verses and gloss.get(i) and chapter_gate(i, vyadhi, verses) and verses[i].get("source_review_status") != "pending"]
             if ctx:
                 doc = " ".join(f"[{i}] {gloss_doc(i, gloss)}" for i in ctx)
                 pr = mc.prob(doc, c["text"])
@@ -216,8 +224,11 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
                     singles = [x for x in checked if x.get("id") in ctx and x.get("p") is not None]
                     best = max(singles, key=lambda x: x["p"])["id"] if singles else ctx[0]
                     p, status = pr, tag(status, "JOINT")
+        source_review = "pending" if best and verses.get(best, {}).get("source_review_status") == "pending" else None
+        if source_review and (status == "ATTESTED" or status.endswith(("RECITED", "JOINT"))):
+            status = "SOURCE_REVIEW_REQUIRED"
         results.append(ClaimResult(c["text"], cited, status, best, round(p, 3), checked,
-                                   c.get("parent"), c.get("parent_text"), c.get("role")))
+                                   c.get("parent"), c.get("parent_text"), c.get("role"), source_review))
     n = len(results)
     ok = sum(r.status == "ATTESTED" or r.status.endswith(("RECITED", "JOINT")) for r in results)
     rate = ok / n if n else 0.0
@@ -226,6 +237,7 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
         "n_claims": n,
         "attested": ok,
         "attested_rate": round(rate, 3),
+        "source_review_required": sum(r.status == "SOURCE_REVIEW_REQUIRED" for r in results),
         "invented_citations": sum("INVENTED" in r.status for r in results),
         "misquotes": sum("MISQUOTED" in r.status for r in results),
         "no_citation": sum(r.status.startswith("NO_CITATION") for r in results),
