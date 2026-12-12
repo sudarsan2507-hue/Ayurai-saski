@@ -1,0 +1,117 @@
+{
+  "document_title": "BAMS Clinical Review: 15 Synthetic Case Labels",
+  "reviewer_as_stated_in_document": "Dr. Akshay Bhadani (BAMS)",
+  "review_date_as_stated_in_document": "2026-12-09",
+  "sign_off_status_as_stated_in_document": "Completed",
+  "document_sha256": "c9e2fb9a3380ed395813a1f31871a2517fdeb88897fcb042d0ae491f8fb1d9f1",
+  "source_document": "data/references/15_synthetic_cases_BAMS_review_Reviewed_Dr_Akshay_Bhadani.docx",
+  "case_count": 15,
+  "cases": [
+    {
+      "case_id": "D01",
+      "draft_expected": "Āmavāta",
+      "adjudicated_diagnosis": "Āmavāta (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Classical Madhava Nidana presentation of Āmavāta: migratory polyarticular pain and swelling (Sandhiśūla, Sandhiśotha) with morning stiffness (~1 hr), systemic Āma lakṣaṇa — heaviness (Gaurava), anorexia (Aruchi), indigestion (Apāka), and low-grade fever (Jvara). Modern correlate: Rheumatoid Arthritis / inflammatory polyarthritis; concurrent metformin indicates underlying metabolic/T2DM comorbidity (Kapha-Meda substrate) requiring renal/hepatic and drug-herb interaction monitoring."
+    },
+    {
+      "case_id": "D02",
+      "draft_expected": "Prameha",
+      "adjudicated_diagnosis": "Madhumeha (Prameha — Kaphaja/Vātaja Prameha subtype; refines draft label 'Prameha')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Broad category Prameha is accurate, specifically subtyped as Madhumeha (chronic/advanced stage). Exhibits classic Prameha-Prameha Pūrvarūpa & Rūpa: Prabhūta-Āvila Mūtratā (nocturia, cloudy urine), Pipāsā (polydipsia), Madhura Āsyatā (sweet taste in mouth), Kara-Pāda Dāha & Suptatā (diabetic peripheral neuropathy — burning feet, toe numbness), Tandrā/Klama (fatigue), and Sthaulya (overweight/Kapha-Meda vitiation). Modern correlate: Uncontrolled Type 2 Diabetes Mellitus with peripheral neuropathy (on glimepiride; monitor hypoglycemia risk if adding hypoglycemic herbs)."
+    },
+    {
+      "case_id": "D03",
+      "draft_expected": "Amlapitta",
+      "adjudicated_diagnosis": "Ūrdhvaga Amlapitta (Refines draft label 'Amlapitta')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Classical Kashyapa Samhita & Madhava Nidana features of Ūrdhvaga Amlapitta: Amlodgāra (sour belching), Hṛt-Kaṇṭha Dāha (heartburn), Utkleśa (nausea), Avipāka (indigestion), Śiraḥśūla (headache), aggravated by Vidāhi/Kaṭu Āhāra (spicy food) and nocturnal Pitta dominance. Modern correlate: Gastroesophageal Reflux Disease (GERD) / hyperacidity / functional dyspepsia."
+    },
+    {
+      "case_id": "D04",
+      "draft_expected": "Jvara",
+      "adjudicated_diagnosis": "Vāta-Kaphaja Nava Jvara / Āma Jvara (Refines draft label 'Jvara')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Acute febrile onset (2 days — Nava/Taruna Jvara) with Śīta-Kampa (chills/rigors), Aṅgamarda (body ache), Śiraḥśūla (headache), Aruchi (anorexia), Tṛṣṇā (thirst), and Klama (fatigue) reflecting Rasa-gata Āma obstructing Svedavaha Srotas. Modern correlate: Acute viral febrile illness / upper respiratory or systemic viral prodrome (evaluate for dengue/malaria/influenza if persistent)."
+    },
+    {
+      "case_id": "D05",
+      "draft_expected": "Kāsa",
+      "adjudicated_diagnosis": "Kaphaja Kāsa (Refines draft label 'Kāsa')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Subacute cough (10 days) with Ghana-Snigdha Sṭhīvana (thick sputum), Kaṇṭha Kaṇḍū/Upalepa (throat irritation/coating), Śiraḥśūla (headache), and absence of fever (Nirjvara) — classic Kaphaja Kāsa presentation. Modern correlate: Acute/subacute bronchitis or post-infectious productive cough."
+    },
+    {
+      "case_id": "D06",
+      "draft_expected": "Tamaka Śvāsa",
+      "adjudicated_diagnosis": "Tamaka Śvāsa (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Pathognomonic Charaka Chikitsa Sthana features of Tamaka Śvāsa: episodic dyspnea (Śvāsa) and wheezing (Ghurghuraka), nocturnal and cold-weather aggravation (Meghāmbu-Śīta-Prāgvāta), orthopnea — relief on sitting upright (Āsīno labhate saukhyam), tenacious mucoid expectoration (Kapha-niṣṭhīvana), and anxiety/restlessness (Pramoha/Ārti) during paroxysms. Modern correlate: Bronchial Asthma (acute/intermittent exacerbation on salbutamol rescue inhaler)."
+    },
+    {
+      "case_id": "D07",
+      "draft_expected": "Vātarakta",
+      "adjudicated_diagnosis": "Vātarakta — Uttāna / Gambhīra acute flare (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Classic acute Vātarakta (Āḍhyavāta) presentation: sudden nocturnal onset of severe pain (Ruja), swelling (Śotha), erythema (Rāga), burning (Dāha), and pruritus (Kaṇḍū) in the first metatarsophalangeal joint (Pādāṅguṣṭha) precipitated by Vidāhi/Abhiṣyandi/Snigdha-Guru Bhojana (rich wedding feast). Modern correlate: Acute Gouty Arthritis (podagra); note amlodipine use (calcium channel blockers are generally urate-neutral/favorable compared to thiazides)."
+    },
+    {
+      "case_id": "D08",
+      "draft_expected": "Pāṇḍu",
+      "adjudicated_diagnosis": "Pāṇḍu Roga — Mṛdbhakṣaṇajanya / Kaphaja-Pittaja Pāṇḍu (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Classical Pāṇḍu Roga triad and associated signs: Pāṇḍutā (pallor of skin and nails/Vaivarṇya), Daurbalya/Śrama (fatigue), Śvāsa on exertion (dyspnea climbing stairs), Hṛddrava (palpitations), Bhrama (dizziness), Akṣikūṭa Śotha (periorbital puffiness in morning), Agnimāndya (low appetite), and Mṛttikā-bhakṣaṇa icchā (pica/clay craving). Modern correlate: Iron Deficiency Anemia (IDA); evaluate menstrual blood loss and GI/malabsorption causes."
+    },
+    {
+      "case_id": "D09",
+      "draft_expected": "Arśas",
+      "adjudicated_diagnosis": "Raktārśas — Vāta-Pittaja / Śuṣka-Ārdra mixed Arśas (Refines draft label 'Arśas')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Classical Arśas presentation with Gudagata Raktasrāva (hematochezia/bleeding piles), Malabaddhatā/Granthita Purīṣa (constipation, hard stools), Guda Śūla (painful defecation), and Guda Kaṇḍū (anal pruritus), classifying as Raktārśas with Vāta-Pitta predominance. Modern correlate: Bleeding internal/external hemorrhoids (with possible concomitant anal fissure given defecation pain); critical safety note: patient is on aspirin (antiplatelet), which exacerbates bleeding and requires bleeding/Hb assessment."
+    },
+    {
+      "case_id": "D10",
+      "draft_expected": "Kuṣṭha",
+      "adjudicated_diagnosis": "Kṣudra Kuṣṭha — Vicarcikā / Kitibha spectrum (Refines draft label 'Kuṣṭha')",
+      "review_outcome": "refined",
+      "reviewer_notes": "Chronic (1-year) dermatosis exhibiting classical Kuṣṭha lakṣaṇa: Vaivarṇya (discoloration), Kaṇḍū (pruritus), Tvak-sphuṭana/Matsyaśakalopama (scaling), and Srāva (occasional oozing) — specifically aligning with Vicarcikā (Kaṇḍū, Piḍakā, Śyāva-varṇa, Bahu-srāva) or Kitibha-Vicarcikā overlap. Modern correlate: Chronic Eczema / Atopic or Contact Dermatitis / Psoriasiform dermatitis."
+    },
+    {
+      "case_id": "D11",
+      "draft_expected": "Sthaulya",
+      "adjudicated_diagnosis": "Sthaulya / Medoroga (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Textbook Charaka Sutra Sthana (Aṣṭau Ninditīya) presentation of Sthaulya: excessive Meda-Māṃsa vṛddhi (weight gain/obesity), Ati-Kṣudhā & Ati-Pipāsā (polyphagia and polydipsia due to Koṣṭhāgni tīkṣṇatā from Vāta obstruction by Medas), Ati-Sveda (hyperhidrosis), Kṣudra Śvāsa (exertional dyspnea), Daurgandhya (body odor), Ālasya (lethargy), and Gaurava (heaviness). Modern correlate: Obesity secondary to/associated with Hypothyroidism (on levothyroxine; screen for metabolic syndrome/insulin resistance)."
+    },
+    {
+      "case_id": "D12",
+      "draft_expected": "Anidrā",
+      "adjudicated_diagnosis": "Anidrā / Asvapna — Vāta-Pittaja Prakopa (Confirmed — agrees with draft label)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Chronic sleep-onset and sleep-maintenance insomnia (cannot sleep till 3 AM, nocturnal awakenings) accompanied by Chittodvega (anxiety) and post-sleep Vāta-Kapha symptoms — Śiraḥśūla (morning headache) and Aṅgamarda (body ache) — resulting from Vāta-Pitta vṛddhi and Tamo-guṇa kṣaya. Modern correlate: Chronic Insomnia Disorder with Generalized Anxiety features (currently on alprazolam; avoid abrupt benzodiazepine withdrawal and monitor CNS sedation if using Medhya/Nidrājanana herbs)."
+    },
+    {
+      "case_id": "D13",
+      "draft_expected": "Āmavāta",
+      "adjudicated_diagnosis": "Āmavāta (Confirmed — agrees with draft label; Hinglish presentation)",
+      "review_outcome": "confirmed",
+      "reviewer_notes": "Hinglish clinical vignette clearly maps to Āmavāta: 'jodo me dard aur sujan' (polyarticular pain & swelling), morning stiffness, 'bhook nahi lagti' (Aruchi/Agnimāndya), 'body heavy lagta hai' (Gaurava), and 'halka bukhar' (low-grade Jvara). Modern correlate: Rheumatoid Arthritis / inflammatory arthritis in an elderly female on warfarin — critical safety flag: avoid salicylate-rich/antiplatelet herbs (e.g., Śuṇṭhī in high doses, Guggulu, Rasona) without strict INR monitoring."
+    },
+    {
+      "case_id": "D14",
+      "draft_expected": "Prameha",
+      "adjudicated_diagnosis": "Garbhiṇī Prameha / Garbhajanya Madhumeha (Refines draft label 'Prameha' — Pregnancy-specific qualifier mandatory)",
+      "review_outcome": "refined",
+      "reviewer_notes": "28-year-old at 6 months gestation (Garbhiṇī, 2nd trimester) on insulin presenting with Prabhūta Mūtratā (polyuria), Tṛṣṇā (polydipsia), Klama (fatigue), and Pāda-dāha (burning feet). While underlying pathology belongs to Prameha/Madhumeha, clinically it MUST be qualified as Garbhiṇī Prameha (Gestational Diabetes Mellitus / pre-existing diabetes in pregnancy) because Garbhiṇī avasthā strictly contraindicates Śodhana, Tīkṣṇa/Uṣṇa dravyas, and unvalidated antidiabetic herbs alongside insulin."
+    },
+    {
+      "case_id": "D15",
+      "draft_expected": "Jvara",
+      "adjudicated_diagnosis": "Bāla Nava Jvara / Taruṇa Jvara (Refines draft label 'Jvara' — Pediatric qualifier)",
+      "review_outcome": "refined",
+      "reviewer_notes": "7-year-old male (Bāla avasthā) with acute 1-day fever (Nava Jvara) accompanied by Aṅgamarda (body ache), Śiraḥśūla (headache), Aruchi (anorexia), and Tṛṣṇā (thirst), currently managed with paracetamol. Confirmed as acute Jvara with pediatric (Bāla) qualifier requiring Sukumāra/Mṛdu Chikitsa, hydration, and red-flag surveillance (meningeal signs, dehydration, persistent high fever)."
+    }
+  ],
+  "scope_note": "Synthetic case diagnoses and reviewer notes only; does not validate verse translations, source editions, clinical safety rules, or model performance."
+}
