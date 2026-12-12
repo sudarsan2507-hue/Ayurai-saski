@@ -1,0 +1,6 @@
+{
+  "model": "VisionPsy2-850M",
+  "description": "The image displays a pinkish tissue structure with a smooth surface against a black background. The main object appears to be a tongue-like form, exhibiting shades of pink and light pink tones. When clarity is unclear, the texture and color are described as pink and smooth.",
+  "latency_s": 91.14,
+  "review_required": true
+}

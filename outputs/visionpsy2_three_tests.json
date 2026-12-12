@@ -1,0 +1,23 @@
+[
+  {
+    "image": "warm_raw.jpg",
+    "model": "VisionPsy2-490M",
+    "description": "The image features a visible tongue with pinkish-red tones and a light beige square in the top right corner. The main object is a tongue, and its visible colors include pinkish-red and light beige.",
+    "latency_s": 17.65,
+    "review_required": true
+  },
+  {
+    "image": "t10_raw.jpg",
+    "model": "VisionPsy2-490M",
+    "description": "The image shows a single tongue with visible pinkish-red coloration and a smooth texture. The main object is a tongue, and its visible colors include pink and red.",
+    "latency_s": 12.0,
+    "review_required": true
+  },
+  {
+    "image": "sheet.png",
+    "model": "VisionPsy2-490M",
+    "description": "The image shows a case sheet with visible text in both English and Hindi, featuring bullet points and detailed data. The main object is the case sheet, with visible colors including white text on a light background and dark borders for readability. English text is clear and legible, while Hindi text is also present but not transcribed here.",
+    "latency_s": 14.64,
+    "review_required": true
+  }
+]
