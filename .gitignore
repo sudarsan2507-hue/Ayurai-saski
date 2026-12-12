@@ -1,5 +1,6 @@
 # virtualenv and caches
 .venv/
+.venv-gpu/
 __pycache__/
 *.pyc
 *.log
@@ -21,3 +22,9 @@ data/vision/feats.npz
 demo/out/
 demo/mob*/
 space/stage/
+
+# User-supplied references: provenance is committed, source files stay local
+data/references/amlapitta_madhava_nidana_51.pdf
+data/references/ayudoc_180_item_battery.pdf
+data/references/ayurvedic_dictionary_reference.pdf
+data/references/voice_photo_integration_proposal.docx
