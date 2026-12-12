@@ -153,6 +153,13 @@ def load_verses() -> dict[str, dict]:
         for line in fh:
             r = json.loads(line)
             out[r["id"]] = r
+    supplement = ROOT / "data" / "corpus" / "supplemental_references.jsonl"
+    if supplement.exists():
+        for line in supplement.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if r["id"] in out:
+                raise ValueError(f"Duplicate source ID: {r['id']}")
+            out[r["id"]] = r
     return out
 
 
@@ -165,6 +172,8 @@ def vyadhi_chapters() -> dict[str, list[tuple[str, int]]]:
         if r["sthana"] not in ("Su", "Ni", "Ci"):
             continue
         chap = ".".join(vid.split(".")[:3])
+        if r.get("topic") in VYADHI:
+            per[r["topic"]][chap] += 1
         txt = r["iast"]
         for name, v in VYADHI.items():
             n = sum(len(re.findall(s, txt)) for s in v["stems"])
