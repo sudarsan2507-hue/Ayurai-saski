@@ -27,6 +27,8 @@ TRIAGE_CONFOUNDERS = {
     "chemotherapy": "Chemotherapy",
     "pregnancy": "Pregnancy",
     "diet_shift": "Major recent change in diet",
+    "new_medication": "New or changed medication recently",
+    "location_change": "Recent move or major change in climate/location",
 }
 
 
@@ -90,21 +92,23 @@ def score(answers: dict[str, float], triage_result: TriageResult | None = None) 
     vd, vn = _module(VATA, answers, VATA_SCALE)
     pd, pn = _module(PITTA, answers, PK_SCALE)
     kd, kn = _module(KAPHA, answers, PK_SCALE)
-    raw = {"V": sum(vd.values()) * 2, "P": sum(pd.values()), "K": sum(kd.values())}
+    raw = {"V": sum(vd.values()) * 2 * (60 / vn) if vn else 0.0,
+           "P": sum(pd.values()) * (60 / pn) if pn else 0.0,
+           "K": sum(kd.values()) * (60 / kn) if kn else 0.0}
     flags.append("Vata module is 0–2 / 7 domains in the annex; rescaled ×2 to /240. "
                  "Per-domain comparison with Pitta/Kapha is not valid until Vata is reissued on 0–4 / 6×10.")
     answered = vn + pn + kn
     if answered < 180:
-        flags.append(f"{180 - answered} of 180 items unanswered; scores computed on answered items only.")
+        flags.append(f"{180 - answered} of 180 items unanswered; module scores extrapolated from answered items. Partial results are provisional.")
     raw_max = {"V": 240.0, "P": 240.0, "K": 240.0}
     intensity = {k: round(100 * raw[k] / raw_max[k], 1) for k in raw}
     tot = sum(raw.values()) or 1.0
     share = {k: round(100 * raw[k] / tot, 1) for k in raw}
     cls, label = classify(share)
-    if answered < 90:
-        cls, label = "Insufficient", f"Only {answered}/180 items answered; need ≥ 90 to classify"
-    provisional = bool(triage_result and not triage_result.cleared)
-    if provisional:
+    if answered < 90 or min(vn, pn, kn) < 20 or min(len(vd), len(pd), len(kd)) < 4:
+        cls, label = "Insufficient", f"{answered}/180 answered; need ≥ 90, at least 20 per doṣa and 4 domains each for a provisional classification"
+    provisional = answered < 180 or bool(triage_result and not triage_result.cleared)
+    if triage_result and not triage_result.cleared:
         flags.append("Triage not cleared (" + ", ".join(triage_result.confounders) + "): Prakṛti is provisional.")
     return PrakritiResult(raw, raw_max, intensity, share, {"V": vd, "P": pd, "K": kd},
                           cls, label, answered, flags, provisional)
