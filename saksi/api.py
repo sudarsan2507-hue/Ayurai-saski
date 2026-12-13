@@ -72,7 +72,8 @@ def health():
             "models": {"reasoning": _engine.llm is not None,
                        "retrieval": _engine.ret.enc is not None,
                        "reranker": _engine.ret.rr is not None,
-                       "verifier": _engine.mc is not None} if _engine else {},
+                       "verifier": (_engine.mc is not None and
+                                    (not hasattr(_engine.mc, "ready") or _engine.mc.ready()))} if _engine else {},
             "load_s": getattr(_engine, "load_s", None),
             "verses": len(kg.load_verses()),
             "supplemental_sections": sum(bool(v.get("source_review_status")) for v in kg.load_verses().values()),

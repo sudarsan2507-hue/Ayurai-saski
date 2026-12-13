@@ -18,12 +18,12 @@ foreach ($file in $required) {
     }
 }
 $env:SAKSI_MODELS_DIR = [System.IO.Path]::GetFullPath($ModelsRoot)
-$env:SAKSI_THREADS = '4'
+if (!$env:SAKSI_THREADS) { $env:SAKSI_THREADS = '1' }
 $visionPsy = Join-Path $ModelsRoot 'VisionPsy2-850M'
 if (!$env:SAKSI_VISIONPSY_DIR -and (Test-Path -LiteralPath $visionPsy)) {
     $env:SAKSI_VISIONPSY_DIR = [System.IO.Path]::GetFullPath($visionPsy)
 }
-$env:AYURPARAM_GPU_LAYERS = '0'
+if (!$env:AYURPARAM_GPU_LAYERS) { $env:AYURPARAM_GPU_LAYERS = '0' }
 Write-Host "Starting AyurAI at http://127.0.0.1:$Port"
 $gpuPython = 'D:\Ayurai-torch-gpu\Scripts\python.exe'
 if (Test-Path -LiteralPath $gpuPython) {
