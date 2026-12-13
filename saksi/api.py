@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 from . import capture, documentation, kg
-from .prakriti import battery, scoring
+from .prakriti import adaptive, battery, scoring
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -91,6 +91,17 @@ def get_battery():
             "vata": pack(battery.VATA, battery.VATA_SCALE), "pitta": pack(battery.PITTA, battery.PK_SCALE),
             "kapha": pack(battery.KAPHA, battery.PK_SCALE),
             "domains": {"vata": battery.VATA_DOMAINS, "pk": battery.PK_DOMAINS}}
+
+
+class AdaptiveQuestionIn(BaseModel):
+    answers: dict[str, float] = {}
+    skipped: list[str] = []
+    language: str = "English"
+
+
+@app.post("/api/prakriti/next")
+def prakriti_next(body: AdaptiveQuestionIn):
+    return adaptive.next_question(body.answers, body.skipped, body.language)
 
 
 class PrakritiIn(BaseModel):
