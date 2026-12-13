@@ -59,16 +59,16 @@ def _nvidia_question(candidates: list[tuple], answers: dict[str, float], languag
                                     for i, _, q, _ in candidates], ensure_ascii=False) +
         ". Recent answer IDs and scores: " + json.dumps(recent)
     )
-    payload = {"model": os.environ.get("NVIDIA_QUESTION_MODEL", "moonshotai/kimi-k3.1-pro"),
+    payload = {"model": os.environ.get("NVIDIA_QUESTION_MODEL", "minimaxai/minimax-m3.1-flash"),
                "messages": [{"role": "user", "content": prompt}],
-               "max_tokens": 180, "temperature": 0, "reasoning_effort": "low", "stream": False}
+               "max_tokens": 512, "temperature": 0, "reasoning_effort": "low", "stream": False}
     request = Request("https://integrate.api.nvidia.com/v1/chat/completions",
                       data=json.dumps(payload).encode("utf-8"),
                       headers={"Authorization": "Bearer " + key,
                                "Content-Type": "application/json", "Accept": "application/json"})
     try:
-        with urlopen(request, timeout=30) as response:
-            content = json.load(response)["choices"][0]["message"]["content"].strip()
+        with urlopen(request, timeout=20) as response:
+            content = (json.load(response)["choices"][0]["message"].get("content") or "").strip()
         if content.startswith("```"):
             content = content.strip("`").removeprefix("json").strip()
         data = json.loads(content)
@@ -79,7 +79,7 @@ def _nvidia_question(candidates: list[tuple], answers: dict[str, float], languag
         if not 12 <= len(wording) <= 300 or any(x in wording.lower() for x in ("diagnos", "treatment", "medicine")):
             return None
         return iid, wording
-    except (OSError, ValueError, KeyError, IndexError, TypeError):
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
         return None
 
 

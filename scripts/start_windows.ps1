@@ -18,6 +18,9 @@ foreach ($file in $required) {
     }
 }
 $env:SAKSI_MODELS_DIR = [System.IO.Path]::GetFullPath($ModelsRoot)
+if (!$env:NVIDIA_API_KEY) {
+    $env:NVIDIA_API_KEY = [Environment]::GetEnvironmentVariable('NVIDIA_API_KEY', 'User')
+}
 if (!$env:SAKSI_THREADS) { $env:SAKSI_THREADS = '1' }
 $visionPsy = Join-Path $ModelsRoot 'VisionPsy2-850M'
 if (!$env:SAKSI_VISIONPSY_DIR -and (Test-Path -LiteralPath $visionPsy)) {
