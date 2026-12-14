@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 from . import capture, documentation, kg
-from .prakriti import battery, scoring
+from .prakriti import adaptive, battery, scoring
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -67,12 +67,17 @@ def logo_asset():
 
 @app.get("/api/health")
 def health():
+    from .vision_language import remote_status
+    vision = remote_status()
     return {"engine_loaded": _engine is not None,
             "load_error": _load_error,
             "models": {"reasoning": _engine.llm is not None,
                        "retrieval": _engine.ret.enc is not None,
                        "reranker": _engine.ret.rr is not None,
-                       "verifier": _engine.mc is not None} if _engine else {},
+                       "verifier": (_engine.mc is not None and
+                                    (not hasattr(_engine.mc, "ready") or _engine.mc.ready())),
+                       "vision": bool(vision.get("model_loaded"))} if _engine else {},
+            "vision_service_ready": bool(vision.get("ready")),
             "load_s": getattr(_engine, "load_s", None),
             "verses": len(kg.load_verses()),
             "supplemental_sections": sum(bool(v.get("source_review_status")) for v in kg.load_verses().values()),
@@ -90,6 +95,17 @@ def get_battery():
             "vata": pack(battery.VATA, battery.VATA_SCALE), "pitta": pack(battery.PITTA, battery.PK_SCALE),
             "kapha": pack(battery.KAPHA, battery.PK_SCALE),
             "domains": {"vata": battery.VATA_DOMAINS, "pk": battery.PK_DOMAINS}}
+
+
+class AdaptiveQuestionIn(BaseModel):
+    answers: dict[str, float] = {}
+    skipped: list[str] = []
+    language: str = "English"
+
+
+@app.post("/api/prakriti/next")
+def prakriti_next(body: AdaptiveQuestionIn):
+    return adaptive.next_question(body.answers, body.skipped, body.language)
 
 
 class PrakritiIn(BaseModel):
@@ -156,9 +172,10 @@ async def darsana_analyse(file: UploadFile = File(...), site: str = "tongue"):
 @app.post("/api/darsana/describe")
 async def darsana_describe(file: UploadFile = File(...)):
     from starlette.concurrency import run_in_threadpool
-    from .vision_language import describe
+    from .vision_language import describe, describe_remote
     try:
-        return await run_in_threadpool(describe, await file.read())
+        fn = describe_remote if os.environ.get("SAKSI_VISION_URL") else describe
+        return await run_in_threadpool(fn, await file.read())
     except Exception as exc:
         raise HTTPException(503, f"Image description unavailable: {exc}")
 

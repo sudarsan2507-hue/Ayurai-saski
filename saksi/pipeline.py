@@ -18,7 +18,7 @@ from . import kg
 from .firewall.engine import Firewall
 from .atomize import atomize_claims
 from .llm import AyurParam, split_claims
-from .verifier import GlossIndex, MiniCheck, verify
+from .verifier import GlossIndex, MiniCheck, MiniCheckProxy, verify
 from .retrieval import Retriever, load_gloss
 
 DISCLAIMER = ("Decision support for qualified Ayurveda practitioners. Not an autonomous diagnosis. "
@@ -41,11 +41,14 @@ class Saksi:
     def __init__(self, load_llm=True, load_verifier=True):
         t = time.time()
         self.fw = Firewall()
+        # Load the large verifier before the other models to reduce peak RAM
+        # while its checkpoint is being converted on small demo machines.
+        verifier_url = __import__("os").environ.get("SAKSI_MINICHECK_URL")
+        self.mc = (MiniCheckProxy(verifier_url) if verifier_url else MiniCheck()) if load_verifier else None
         self.ret = Retriever()
         self.verses = self.ret.verses
         self.gloss = load_gloss()
         self.llm = AyurParam() if load_llm else None
-        self.mc = MiniCheck() if load_verifier else None
         self.gidx = GlossIndex(self.ret.enc, self.gloss) if self.ret.enc is not None else None
         self.load_s = round(time.time() - t, 1)
 

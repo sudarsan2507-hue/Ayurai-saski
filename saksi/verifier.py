@@ -1,4 +1,4 @@
-"""Śloka-attested verification with MiniCheck-Flan-T5-Large (770M NLI, CPU).
+"""Śloka-attested verification with MiniCheck-Flan-T5-Large (770M NLI).
 
 For each atomic claim:
   1. every cited verse ID must exist in the corpus  -> else INVENTED_CITATION
@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 import os
+import json
+from urllib.request import Request, urlopen
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
@@ -42,8 +44,11 @@ class MiniCheck:
         torch.set_num_threads(int(__import__("os").environ.get("SAKSI_THREADS", 4)))
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(str(MC))
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(str(MC), dtype=torch.bfloat16 if self.device == "cuda" else torch.float32).to(self.device).eval()
+        self.device = os.environ.get("SAKSI_MINICHECK_DEVICE", "cpu")
+        dtype = torch.float16 if self.device == "cuda" else torch.bfloat16
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(
+            str(MC), dtype=dtype, local_files_only=True, low_cpu_mem_usage=True
+        ).to(self.device).eval()
         # official MiniCheck-FT5 label tokens: index 3 -> "unsupported", 209 ("▁1") -> "supported"
         self.label_ids = [3, 209]
 
@@ -55,6 +60,30 @@ class MiniCheck:
             out = self.model(**x, decoder_input_ids=self.torch.zeros((1, 1), dtype=self.torch.long, device=self.device))
         logits = out.logits[0, -1, self.label_ids]
         return float(self.torch.softmax(logits, -1)[1])
+
+
+class MiniCheckProxy:
+    """Call a local verifier process; errors fail closed as unsupported."""
+
+    def __init__(self, base_url: str):
+        self.base_url = base_url.rstrip("/")
+
+    def ready(self) -> bool:
+        try:
+            with urlopen(self.base_url + "/health", timeout=3) as response:
+                return bool(json.load(response).get("ready"))
+        except Exception:
+            return False
+
+    def prob(self, document: str, claim: str) -> float:
+        payload = json.dumps({"document": document, "claim": claim}).encode("utf-8")
+        request = Request(self.base_url + "/prob", data=payload,
+                          headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=60) as response:
+                return float(json.load(response)["prob"])
+        except Exception:
+            return 0.0
 
 
 # Chapter topics (Aṣṭāṅgahṛdaya standard chapter titles), checked against the verses

@@ -149,8 +149,10 @@ svg text{fill:var(--ink);font-family:var(--ui)}
 body{font-size:15px;letter-spacing:-.01em}header{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.top{max-width:1440px;padding-block:14px;gap:20px}.brand .nm{font:800 19px/1 "Manrope",var(--ui);letter-spacing:-.06em}.brand .nm span{font-size:19px}.brand svg{width:27px;height:27px}.back-home{color:var(--soft);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.back-home:hover{color:var(--neem)}#status{margin-left:0;background:var(--sunk);border-radius:99px;padding:6px 11px;font-size:12px}#status .dot{width:7px;height:7px}nav#nav{margin-left:auto;background:var(--sunk);border-radius:99px;padding:4px;gap:0}nav#nav button{border-radius:99px;font-size:13px;font-weight:700;padding:8px 14px}nav#nav button svg{width:16px;height:16px}nav#nav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px #0000000c}
 main{max-width:1440px;padding-top:0}.workspace-intro{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:46px 2px 35px;margin-bottom:32px}.workspace-kicker{font:800 11px "Manrope",var(--ui);letter-spacing:.16em;color:var(--neem)}.workspace-intro h1{font:800 clamp(37px,4.2vw,62px)/1.1 "Manrope",var(--ui);letter-spacing:-.07em;margin:8px 0 9px}.workspace-intro p{color:var(--soft);font-size:16px;margin:0}.intro-orbit{width:85px;height:85px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--neem);font-size:46px;background:var(--surface)}
 .cols{gap:20px}.col{gap:20px}.sec{background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:24px;box-shadow:0 5px 25px #20202806}.sec>h2{font:800 19px/1.25 "Manrope",var(--ui);letter-spacing:-.04em;margin-bottom:8px}.hint{font-size:13px;line-height:1.55;margin-bottom:17px}.sec h3{font-weight:700}input,select,textarea{border-radius:12px;background:#fafafb;min-height:46px;padding:10px 13px}input:focus,select:focus,textarea:focus{outline:2px solid #17694733;border-color:var(--neem)}textarea{min-height:145px}.btn{border-radius:12px;box-shadow:none;transition:transform .15s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px #17694725}.btn.quiet{box-shadow:none}.act{background:#edf5ef;border-color:#dbeadc}.act .btn{width:100%}.claim{border-radius:14px;background:#fafafb}.alert{border-radius:12px}.pill{font-size:12px}.chip{border-radius:12px}.chip img{border-radius:8px}.vis img{border-radius:12px}.ob{border-radius:12px}.empty{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:35px}.foot{margin-top:40px;line-height:1.6}
+.intake-guide{grid-column:1/-1;background:#f4faf5;border-color:#dbeadc;padding:18px 22px}.guide-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}.guide-steps>div{display:flex;flex-direction:column;gap:3px;border-left:2px solid #b8d9c0;padding-left:11px}.guide-steps b{font-size:14px}.guide-steps span{font-size:12px;line-height:1.4;color:var(--soft)}
+.cols.three{grid-template-columns:1fr;max-width:920px;margin:0 auto}.cols.three>.col{display:contents}.cols.three>.col>.sec{margin-bottom:20px}.cols.three>.col>.act{order:4}.cols.three>.col:nth-child(2){order:2}.cols.three>.col:nth-child(3){order:3}
 @media(max-width:1080px){.top{flex-wrap:wrap}.back-home{display:none}nav#nav{order:3;width:100%;justify-content:center;margin-left:0}.top #status{margin-left:auto}}
-@media(max-width:820px){.top{flex-wrap:nowrap}.back-home{display:none}nav#nav{position:fixed;order:unset;left:0;right:0;bottom:0;width:auto;margin:0;border-radius:0;background:rgba(255,255,255,.96);padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 25px #0000000c}nav#nav button{border-radius:12px;font-size:11px;padding:5px 3px}.workspace-intro{padding:30px 0 24px;margin-bottom:20px}.workspace-intro p{font-size:14px}.intro-orbit{width:50px;height:50px;font-size:27px;flex:none}.sec{padding:19px;border-radius:18px}.act{position:static;padding:19px}main{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:820px){.top{flex-wrap:nowrap}.back-home{display:none}nav#nav{position:fixed;order:unset;left:0;right:0;bottom:0;width:auto;margin:0;border-radius:0;background:rgba(255,255,255,.96);padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 25px #0000000c}nav#nav button{border-radius:12px;font-size:11px;padding:5px 3px}.workspace-intro{padding:30px 0 24px;margin-bottom:20px}.workspace-intro p{font-size:14px}.intro-orbit{width:50px;height:50px;font-size:27px;flex:none}.sec{padding:19px;border-radius:18px}.act{position:static;padding:19px}.guide-steps{grid-template-columns:repeat(2,1fr);gap:12px}main{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:480px){.intro-orbit{display:none}.workspace-intro h1{font-size:38px}.brand .nm{font-size:16px}.brand .nm span{font-size:17px}#status{font-size:11px;padding:5px 8px}}
 .app-logo-eye{display:block;width:42px;height:29px;overflow:hidden;position:relative;flex:none;border-radius:3px;background:#fbf8ef}.app-logo-eye img{display:block;width:130px;max-width:none;height:auto;transform:translate(-43px,-21px)}
 .intro-eye{display:block;width:65px;height:43px;overflow:hidden;flex:none}.intro-eye img{display:block;width:199px;max-width:none;height:auto;transform:translate(-66px,-32px)}@media(max-width:820px){.intro-eye{width:38px;height:28px}.intro-eye img{width:120px;transform:translate(-40px,-19px)}}
@@ -175,6 +177,16 @@ html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-wi
 <main>
 <div class="workspace-intro"><div><span class="workspace-kicker">SĀKṢĪ / CLINICAL WORKSPACE</span><h1>Care, with context.</h1><p>One calm place to observe, reason and review. Every conclusion stays with the clinician.</p></div><div class="intro-orbit" aria-label="Sākṣī eye logo"><span class="intro-eye"><img src="assets/saksi-logo.png" alt="Sākṣī eye logo"></span></div></div>
 <section class="tab on" id="intake">
+ <div class="sec intake-guide" role="note" aria-label="How to complete a case">
+  <div class="workspace-kicker">HOW TO COMPLETE THIS CASE</div>
+  <div class="guide-steps">
+   <div><b>1. Patient</b><span>Enter the complaint and basic context.</span></div>
+   <div><b>2. Observations</b><span>Upload a tongue photo and confirm usable findings.</span></div>
+   <div><b>3. Prakṛti</b><span>Complete adaptive questions or use a synthetic sample.</span></div>
+   <div><b>4. Analyse</b><span>Run the case after the inputs you want are ready.</span></div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Tongue photo, voice and Prakṛti are optional for a complaint-only run. Any skipped section is shown as unavailable or provisional in the review.</p>
+ </div>
  <div class="cols three">
   <div class="col">
    <div class="sec">
@@ -186,7 +198,7 @@ html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-wi
     <div id="pq" class="small" style="margin-top:6px"></div>
    </div>
    <div class="sec act">
-    <button class="btn" id="run">Analyse case</button>
+    <button class="btn" id="run">Analyse completed case</button>
     <div id="runStatus" aria-live="polite"></div>
     <details><summary>Compare without the safety layers</summary><select id="mode" aria-label="Configuration"><option value="saksi">Full Sākṣī</option><option value="rag">AyurParam with retrieved verses only</option><option value="alone">AyurParam alone</option></select></details>
    </div>
@@ -219,8 +231,9 @@ html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-wi
    </div>
    <div class="sec">
     <h2>Prakṛti</h2>
-    <p class="hint">Start with 30 balanced screening questions. Add 60 more if you want a provisional classification; the full 180 remain available.</p>
-    <div class="row"><button class="btn quiet sm" id="pkShow">Answer questions</button><button class="btn quiet sm" id="pkNext" style="display:none">Show 60 more</button><button class="btn quiet sm" id="pkDemo">Use sample answers</button><button class="btn quiet sm" id="pkScore">Score</button></div>
+    <p class="hint">Answer one question at a time. The next question adapts to your answers while scoring stays tied to the reviewed 180-item battery. A provisional classification needs at least 90 balanced answers. When enabled, NVIDIA receives recent questionnaire item IDs and scores to help phrase the next question; do not enter identifying details here.</p>
+    <div class="row"><button class="btn quiet sm" id="pkAdaptive">Start adaptive questions</button><select id="pkLanguage" aria-label="Question language"><option>English</option><option>Hindi</option><option>Hinglish</option></select><button class="btn quiet sm" id="pkShow">Full questionnaire</button><button class="btn quiet sm" id="pkNext" style="display:none">Show 60 more</button><button class="btn quiet sm" id="pkDemo">Use sample answers</button><button class="btn quiet sm" id="pkScore">Score</button></div>
+    <div id="pkAdaptiveOut" aria-live="polite"></div>
     <div id="pkOut"></div>
     <div id="battery" style="display:none;max-height:60vh;overflow:auto;margin-top:8px"></div>
    </div>
@@ -305,7 +318,7 @@ const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 let BAT=null,ANS={},PK=null,RES=null,DEC={},DX='agree',DEMOS=[],ASKED={},VY={},DCONF=new Set();
 function show(t){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id===t));window.scrollTo(0,0);if(t==='bench')loadBench()}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
-async function health(){try{const h=await api('/api/health');if(h.engine_loaded){$('#status').classList.add('ready');$('#statusText').textContent='Ready'}else{setTimeout(health,4000)}}catch(e){setTimeout(health,4000)}}
+async function health(){try{const h=await api('/api/health');if(h.engine_loaded){$('#status').classList.add('ready');$('#statusText').textContent=h.models.vision?'Ready':h.vision_service_ready?'Ready · vision on demand':'Core ready · vision offline'}else{setTimeout(health,4000)}}catch(e){setTimeout(health,4000)}}
 health();
 
 (async()=>{
@@ -361,6 +374,16 @@ function wav(chunks,sr){const len=chunks.reduce((a,c)=>a+c.length,0);const b=new
   let o=44;chunks.forEach(c=>c.forEach(x=>{v.setInt16(o,Math.max(-1,Math.min(1,x))*0x7fff,true);o+=2}));return new Blob([b],{type:'audio/wav'})}
 
 let PK_LIMIT=30,PK_ORDER=[];
+let ADAPTIVE_SKIPPED=[],ADAPTIVE_ACTIVE=false,ADAPTIVE_BUSY=false;
+async function nextAdaptive(){if(!ADAPTIVE_ACTIVE||ADAPTIVE_BUSY)return;ADAPTIVE_BUSY=true;
+  $('#pkAdaptiveOut').innerHTML='<p class="small muted"><span class="spinner"></span> Choosing the next question</p>';
+  try{const r=await api('/api/prakriti/next',{answers:ANS,skipped:ADAPTIVE_SKIPPED,language:$('#pkLanguage').value});
+    if(r.done){ADAPTIVE_ACTIVE=false;$('#pkAdaptive').textContent='Continue adaptive questions';$('#pkAdaptiveOut').innerHTML=`<div class="alert a-info"><b>Question round complete</b>${esc(r.reason)}. ${r.answered} answers recorded; results remain provisional until all 180 are answered.</div>`;await scorePK();return}
+    $('#pkAdaptiveOut').innerHTML=`<div class="q"><div class="small muted">Question ${r.answered+1} · ${esc(r.id)} · ${r.source==='nvidia'?'AI phrasing':'local selection'}</div><div style="margin:8px 0">${esc(r.question)}</div>${r.source==='nvidia'?`<p class="small muted">Scored item: ${esc(r.original_question)}</p>`:''}<div class="likert" data-adaptive="${esc(r.id)}" role="group" aria-label="Answer ${esc(r.id)}">${Array.from({length:r.scale+1},(_,i)=>`<button type="button" data-av="${i}">${i}</button>`).join('')}<button type="button" data-askip="${esc(r.id)}">Skip</button></div><p class="small muted">0 = not characteristic; ${r.scale} = strongly characteristic. Answer for your usual long-term pattern.</p></div>`;
+  }catch(e){$('#pkAdaptiveOut').innerHTML=`<div class="alert a-warn">Could not load the next question: ${esc(e.message)}. Try again or use the full questionnaire.</div>`}
+  finally{ADAPTIVE_BUSY=false}}
+$('#pkAdaptive').onclick=()=>{ADAPTIVE_ACTIVE=true;$('#pkAdaptive').textContent='Next adaptive question';nextAdaptive()};
+$('#pkAdaptiveOut').onclick=e=>{const answer=e.target.closest('[data-av]'),skip=e.target.closest('[data-askip]');if(answer){ANS[answer.parentNode.dataset.adaptive]=+answer.dataset.av;nextAdaptive()}else if(skip){ADAPTIVE_SKIPPED.push(skip.dataset.askip);nextAdaptive()}};
 function balancedItems(items){const groups=new Map();items.forEach(it=>{if(!groups.has(it.domain))groups.set(it.domain,[]);groups.get(it.domain).push(it)});const out=[];while(out.length<items.length)for(const bucket of groups.values())if(bucket.length)out.push(bucket.shift());return out}
 function renderBattery(){if(!BAT)return;if(!PK_ORDER.length){const v=balancedItems(BAT.vata),p=balancedItems(BAT.pitta),k=balancedItems(BAT.kapha);for(let i=0;i<60;i++)PK_ORDER.push(v[i],p[i],k[i])}
   const shown=PK_ORDER.slice(0,PK_LIMIT),answered=shown.filter(it=>it.id in ANS).length;
