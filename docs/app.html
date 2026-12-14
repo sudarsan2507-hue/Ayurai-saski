@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f3">
+<title>Sākṣī — Clinical workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+/* Sākṣī: a Vaidya's consult tool, phone first.
+   One family (Mukta: Indian Devanāgarī + Latin with IAST diacritics) for all interface text.
+   Tiro Devanagari Sanskrit appears only in verse text: the witness is the one bold element. */
+:root{
+  --ground:#f6f7f3; --surface:#ffffff; --sunk:#eef0ea; --ink:#18221c; --soft:#56635a; --rule:#dfe3da;
+  --neem:#245a42; --neem-wash:#e3eee7; --kumkum:#b0372d; --kumkum-wash:#f8e5e2;
+  --turmeric:#b97b0f; --turmeric-wash:#fbf1dc; --sky:#2c5d84; --sky-wash:#e4edf5;
+  --vata:#5b7ba1; --pitta:#c06a2c; --kapha:#4d8a5d; --obs:#a4ada6; --on-neem:#ffffff;
+  --ui:"Mukta",system-ui,sans-serif; --verse:"Tiro Devanagari Sanskrit",Georgia,serif;
+  --r:10px; --bar:64px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#121714; --surface:#1a211c; --sunk:#151b17; --ink:#e4ebe5; --soft:#9cab9f; --rule:#2c362f;
+  --neem:#83c99d; --neem-wash:#1d3226; --kumkum:#ff8e82; --kumkum-wash:#3b201c; --turmeric:#e6b257; --turmeric-wash:#372b15;
+  --sky:#91bbe2; --sky-wash:#1b2a38; --vata:#8ca8cb; --pitta:#e5965c; --kapha:#80bd8f; --obs:#5f6a62; --on-neem:#0f1b13; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#121714; --surface:#1a211c; --sunk:#151b17; --ink:#e4ebe5; --soft:#9cab9f; --rule:#2c362f;
+  --neem:#83c99d; --neem-wash:#1d3226; --kumkum:#ff8e82; --kumkum-wash:#3b201c; --turmeric:#e6b257; --turmeric-wash:#372b15;
+  --sky:#91bbe2; --sky-wash:#1b2a38; --vata:#8ca8cb; --pitta:#e5965c; --kapha:#80bd8f; --obs:#5f6a62; --on-neem:#0f1b13; color-scheme:dark}
+*{box-sizing:border-box} html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 var(--ui)}
+:focus-visible{outline:2px solid var(--neem);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ground);z-index:21}
+.top{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand .nm{font:600 21px/1 var(--ui)}
+.brand .nm span{font:22px var(--verse);color:var(--neem);margin-right:6px}
+#status{margin-left:auto;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+#status .dot{width:8px;height:8px;border-radius:50%;background:var(--turmeric)}
+#status.ready .dot{background:var(--neem)}
+nav#nav{display:flex;gap:4px}
+nav#nav button{border:0;background:none;padding:8px 12px;border-radius:8px;color:var(--soft);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px}
+nav#nav button svg{width:20px;height:20px;flex:none}
+nav#nav button.on{color:var(--neem);background:var(--neem-wash)}
+main{max-width:1280px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (max-width:820px){
+  nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--rule);
+    padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));justify-content:space-around;gap:0}
+  nav#nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;flex:1;border-radius:10px}
+  nav#nav button.on{background:none}
+  main{padding-bottom:calc(var(--bar) + 120px + env(safe-area-inset-bottom,0px))}
+}
+.tab{display:none}.tab.on{display:block}
+.cols{display:grid;gap:28px}
+@media (min-width:1024px){.cols.three{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}.cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols.review{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr)}}
+.col{display:grid;gap:26px;align-content:start;min-width:0}
+.sec{min-width:0}
+.sec>h2{font:600 19px/1.25 var(--ui);margin:0 0 4px}
+.hint{font-size:14px;color:var(--soft);margin:0 0 12px}
+h3{font:600 15px var(--ui);margin:18px 0 6px}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+textarea{min-height:120px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--neem);flex:none;margin:0}
+input[type=file]{padding:8px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 120px;min-width:0}
+.btn{min-height:46px;border:0;border-radius:var(--r);background:var(--neem);color:var(--on-neem);font-weight:600;padding:10px 18px;cursor:pointer}
+.btn.quiet{background:var(--surface);color:var(--neem);border:1px solid var(--rule)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:progress}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin:0;min-height:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.muted{color:var(--soft)} .small{font-size:14px}
+.act{display:grid;gap:8px}
+@media (max-width:820px){.act{position:fixed;left:0;right:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px));z-index:25;background:var(--ground);border-top:1px solid var(--rule);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .act details{display:none}}
+#runStatus{font-size:14px;color:var(--soft);min-height:1.2em}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:500;line-height:1.6}
+.p-ok{background:var(--neem-wash);color:var(--neem)}.p-bad{background:var(--kumkum-wash);color:var(--kumkum)}
+.p-warn{background:var(--turmeric-wash);color:var(--turmeric)}.p-info{background:var(--sky-wash);color:var(--sky)}
+.p-mute{background:var(--sunk);color:var(--soft)}
+.alert{border-left:4px solid;padding:10px 12px;margin:8px 0;font-size:15px;border-radius:0 var(--r) var(--r) 0}
+.alert b{display:block;font-weight:600}
+.a-emergency,.a-block{border-color:var(--kumkum);background:var(--kumkum-wash)}
+.a-warn{border-color:var(--turmeric);background:var(--turmeric-wash)}
+.a-info{border-color:var(--sky);background:var(--sky-wash)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--soft);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto}
+a[data-vid]{color:var(--sky);font-variant-numeric:tabular-nums;text-underline-offset:2px}
+.claim{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin:10px 0}
+.claim.ok{border-left:4px solid var(--neem)}.claim.bad{border-left:4px solid var(--kumkum)}
+.claim .t{font-size:16px;margin:6px 0 2px}
+.claim .meta{font-size:13.5px;color:var(--soft)}
+.claim .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.witness,.verse{margin-top:10px;padding:8px 0 2px 14px;border-left:3px solid var(--turmeric)}
+.witness .vd,.verse .vd{font:19px/1.65 var(--verse)}
+.witness .iast,.verse .iast{font:italic 15px var(--verse);color:var(--soft)}
+.witness .gl,.verse .gl{font-size:15px;margin-top:4px}
+.witness .src,.verse .src{font-size:13px;color:var(--soft);margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;min-height:36px;padding:4px 12px;font-size:14px;color:var(--soft);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on{background:var(--neem);color:var(--on-neem)}
+details summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px;display:flex;align-items:center}
+pre{background:var(--sunk);border-radius:var(--r);padding:12px;overflow:auto;max-height:380px;font-size:12.5px}
+.gauge{height:10px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.gauge>div{height:100%}
+.q{border-bottom:1px solid var(--rule);padding:10px 0}
+.q .lk{font:italic 14px var(--verse);color:var(--turmeric)}
+.likert{display:flex;gap:6px;margin-top:6px}.likert button{min-width:44px;min-height:40px;border:1px solid var(--rule);background:var(--surface);border-radius:8px;cursor:pointer}
+.likert button.on{background:var(--neem);color:var(--on-neem);border-color:var(--neem)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border:1px solid var(--rule);border-radius:99px;background:var(--surface);cursor:pointer;font-size:14px}
+.chip img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vis figure{margin:0}.vis img{width:100%;display:block;border-radius:var(--r);background:#000;aspect-ratio:1;object-fit:cover}
+.vis figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.vkey{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
+.vkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.obs{display:grid;gap:8px;margin-top:10px}
+.ob{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);cursor:pointer;margin:0;color:var(--ink);font-size:15px}
+.ob .term{font:italic 15px var(--verse);color:var(--turmeric)}
+.ob .ev{font-size:13.5px;color:var(--soft)}
+.conf{font-size:13px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.conf i{display:block;height:4px;width:48px;border-radius:2px;background:var(--rule);margin-top:4px;overflow:hidden}
+.conf i b{display:block;height:100%;background:var(--neem)}
+#graph{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:var(--ui)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);flex-wrap:wrap;margin-bottom:4px}
+.legend i{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.kpi div{border-top:2px solid var(--neem);padding-top:8px;font-size:15px}.kpi b{font:600 28px var(--ui);display:block}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--rule);border-top-color:var(--neem);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.foot{font-size:13px;color:var(--soft);padding-top:20px;border-top:1px solid var(--rule);margin-top:36px}
+.empty{padding:28px 0;color:var(--soft)}
+/* Clinical workspace: quiet, tactile, and legible. */
+:root{--ground:#f5f5f7;--surface:#fff;--sunk:#f0f1f3;--ink:#1d1d1f;--soft:#6e6e73;--rule:#e5e5e9;--neem:#176947;--neem-wash:#e7f2eb;--kumkum:#bd4d40;--kumkum-wash:#fff0ed;--turmeric:#9a6a28;--turmeric-wash:#fbf3e5;--sky:#426e9a;--sky-wash:#edf4f9;--on-neem:#fff;--r:18px;--ui:"DM Sans","Mukta",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#f5f5f7;--surface:#fff;--sunk:#f0f1f3;--ink:#1d1d1f;--soft:#6e6e73;--rule:#e5e5e9;--neem:#176947;--neem-wash:#e7f2eb;--kumkum:#bd4d40;--kumkum-wash:#fff0ed;--turmeric:#9a6a28;--turmeric-wash:#fbf3e5;--sky:#426e9a;--sky-wash:#edf4f9;--on-neem:#fff;color-scheme:light}}
+body{font-size:15px;letter-spacing:-.01em}header{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.top{max-width:1440px;padding-block:14px;gap:20px}.brand .nm{font:800 19px/1 "Manrope",var(--ui);letter-spacing:-.06em}.brand .nm span{font-size:19px}.brand svg{width:27px;height:27px}.back-home{color:var(--soft);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.back-home:hover{color:var(--neem)}#status{margin-left:0;background:var(--sunk);border-radius:99px;padding:6px 11px;font-size:12px}#status .dot{width:7px;height:7px}nav#nav{margin-left:auto;background:var(--sunk);border-radius:99px;padding:4px;gap:0}nav#nav button{border-radius:99px;font-size:13px;font-weight:700;padding:8px 14px}nav#nav button svg{width:16px;height:16px}nav#nav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px #0000000c}
+main{max-width:1440px;padding-top:0}.workspace-intro{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:46px 2px 35px;margin-bottom:32px}.workspace-kicker{font:800 11px "Manrope",var(--ui);letter-spacing:.16em;color:var(--neem)}.workspace-intro h1{font:800 clamp(37px,4.2vw,62px)/1.1 "Manrope",var(--ui);letter-spacing:-.07em;margin:8px 0 9px}.workspace-intro p{color:var(--soft);font-size:16px;margin:0}.intro-orbit{width:85px;height:85px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--neem);font-size:46px;background:var(--surface)}
+.cols{gap:20px}.col{gap:20px}.sec{background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:24px;box-shadow:0 5px 25px #20202806}.sec>h2{font:800 19px/1.25 "Manrope",var(--ui);letter-spacing:-.04em;margin-bottom:8px}.hint{font-size:13px;line-height:1.55;margin-bottom:17px}.sec h3{font-weight:700}input,select,textarea{border-radius:12px;background:#fafafb;min-height:46px;padding:10px 13px}input:focus,select:focus,textarea:focus{outline:2px solid #17694733;border-color:var(--neem)}textarea{min-height:145px}.btn{border-radius:12px;box-shadow:none;transition:transform .15s,box-shadow .15s}.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px #17694725}.btn.quiet{box-shadow:none}.act{background:#edf5ef;border-color:#dbeadc}.act .btn{width:100%}.claim{border-radius:14px;background:#fafafb}.alert{border-radius:12px}.pill{font-size:12px}.chip{border-radius:12px}.chip img{border-radius:8px}.vis img{border-radius:12px}.ob{border-radius:12px}.empty{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:35px}.foot{margin-top:40px;line-height:1.6}
+.intake-guide{grid-column:1/-1;background:#f4faf5;border-color:#dbeadc;padding:18px 22px}.guide-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}.guide-steps>div{display:flex;flex-direction:column;gap:3px;border-left:2px solid #b8d9c0;padding-left:11px}.guide-steps b{font-size:14px}.guide-steps span{font-size:12px;line-height:1.4;color:var(--soft)}
+.cols.three{grid-template-columns:1fr;max-width:920px;margin:0 auto}.cols.three>.col{display:contents}.cols.three>.col>.sec{margin-bottom:20px}.cols.three>.col>.act{order:4}.cols.three>.col:nth-child(2){order:2}.cols.three>.col:nth-child(3){order:3}
+@media(max-width:1080px){.top{flex-wrap:wrap}.back-home{display:none}nav#nav{order:3;width:100%;justify-content:center;margin-left:0}.top #status{margin-left:auto}}
+@media(max-width:820px){.top{flex-wrap:nowrap}.back-home{display:none}nav#nav{position:fixed;order:unset;left:0;right:0;bottom:0;width:auto;margin:0;border-radius:0;background:rgba(255,255,255,.96);padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 25px #0000000c}nav#nav button{border-radius:12px;font-size:11px;padding:5px 3px}.workspace-intro{padding:30px 0 24px;margin-bottom:20px}.workspace-intro p{font-size:14px}.intro-orbit{width:50px;height:50px;font-size:27px;flex:none}.sec{padding:19px;border-radius:18px}.act{position:static;padding:19px}.guide-steps{grid-template-columns:repeat(2,1fr);gap:12px}main{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:480px){.intro-orbit{display:none}.workspace-intro h1{font-size:38px}.brand .nm{font-size:16px}.brand .nm span{font-size:17px}#status{font-size:11px;padding:5px 8px}}
+.app-logo-eye{display:block;width:42px;height:29px;overflow:hidden;position:relative;flex:none;border-radius:3px;background:#fbf8ef}.app-logo-eye img{display:block;width:130px;max-width:none;height:auto;transform:translate(-43px,-21px)}
+.intro-eye{display:block;width:65px;height:43px;overflow:hidden;flex:none}.intro-eye img{display:block;width:199px;max-width:none;height:auto;transform:translate(-66px,-32px)}@media(max-width:820px){.intro-eye{width:38px;height:28px}.intro-eye img{width:120px;transform:translate(-40px,-19px)}}
+html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-width:0}.workspace-intro h1{overflow-wrap:anywhere}.intro-orbit{flex:none}@media(max-width:480px){.intro-orbit{display:grid;width:58px;height:58px}.intro-eye{width:42px;height:30px}.intro-eye img{width:132px;transform:translate(-44px,-21px)}.workspace-intro{gap:12px}.workspace-intro h1{font-size:clamp(28px,9vw,38px)}.top{gap:8px}.brand .nm span{display:none}}@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+.q{font-size:17px;line-height:1.55}.q .lk{font-size:15px}.likert button{min-width:48px;min-height:46px;font-size:16px}.voice-prompt{font-size:17px;line-height:1.55;background:var(--sunk);border-radius:14px;padding:17px;margin:10px 0 14px}.tab[hidden],button[hidden],.sec[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <a class="brand" href="/" aria-label="Sākṣī home"><span class="app-logo-eye" aria-hidden="true"><img src="assets/saksi-logo.png" alt=""></span><span class="nm"><span>साक्षी</span>Sākṣī</span></a>
+  <nav id="nav" aria-label="Sections">
+    <button data-t="intake" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>Patient</button>
+    <button data-t="vaidya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg>Review</button>
+    <button data-t="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>Record</button>
+    <button data-t="siksa" hidden aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg>Learn</button>
+    <button data-t="bench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Results</button>
+  </nav>
+  <a class="back-home" href="/">← Project story</a>
+  <span id="status"><span class="dot"></span><span id="statusText">Loading models</span></span>
+</div></header>
+
+<main>
+<div class="workspace-intro"><div><span class="workspace-kicker">SĀKṢĪ / CLINICAL WORKSPACE</span><h1>Care, with context.</h1><p>One calm place to observe, reason and review. Every conclusion stays with the clinician.</p></div><div class="intro-orbit" aria-label="Sākṣī eye logo"><span class="intro-eye"><img src="assets/saksi-logo.png" alt="Sākṣī eye logo"></span></div></div>
+<section class="tab on" id="intake">
+ <div class="sec intake-guide" role="note" aria-label="How to complete a case">
+  <div class="workspace-kicker">HOW TO COMPLETE THIS CASE</div>
+  <div class="guide-steps">
+   <div><b>1. Patient</b><span>Enter the complaint and basic context.</span></div>
+   <div><b>2. Observations</b><span>Upload a tongue photo and confirm usable findings.</span></div>
+   <div><b>3. Prakṛti</b><span>Complete adaptive questions or use a synthetic sample.</span></div>
+   <div><b>4. Analyse</b><span>Run the case after the inputs you want are ready.</span></div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Tongue photo, voice and Prakṛti are optional for a complaint-only run. Any skipped section is shown as unavailable or provisional in the review.</p>
+ </div>
+ <div class="cols three">
+  <div class="col">
+   <div class="sec">
+    <h2>Complaint</h2>
+    <p class="hint">In the patient's own words. English, Hinglish or Hindi.</p>
+    <label for="demo">Or load a sample patient (synthetic)</label><select id="demo"></select>
+    <label for="complaint" style="margin-top:12px">What brings them in</label>
+    <textarea id="complaint" placeholder="e.g. Jodo me dard aur sujan, subah jakdan, bhook nahi lagti"></textarea>
+    <div id="pq" class="small" style="margin-top:6px"></div>
+   </div>
+   <div class="sec act">
+    <button class="btn" id="run">Analyse completed case</button>
+    <div id="runStatus" aria-live="polite"></div>
+    <details><summary>Compare without the safety layers</summary><select id="mode" aria-label="Configuration"><option value="saksi">Full Sākṣī</option><option value="rag">AyurParam with retrieved verses only</option><option value="alone">AyurParam alone</option></select></details>
+   </div>
+   <div class="sec">
+    <h2>Patient</h2>
+    <div class="row"><div><label for="pid">ID</label><input id="pid" value="P-DEMO" autocomplete="off"></div>
+      <div style="flex:0 1 90px"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" value="46"></div>
+      <div style="flex:0 1 90px"><label for="sex">Sex</label><select id="sex"><option>F</option><option>M</option></select></div></div>
+    <div class="row" style="margin-top:6px"><label class="chk"><input type="checkbox" id="pregnant">Pregnant</label><label class="chk"><input type="checkbox" id="lactating">Breastfeeding</label></div>
+    <label for="meds">Allopathic medicines they take</label><input id="meds" placeholder="e.g. warfarin, metformin" autocomplete="off">
+   </div>
+  </div>
+  <div class="col">
+   <div class="sec">
+    <h2>Tongue photo</h2>
+    <p class="hint">Tongue measurements and a manual observation checklist. Confirm every usable finding.</p>
+    <div class="row"><input type="hidden" id="dType" value="tongue">
+      <div><label for="dFile">Take or upload a photo</label><input type="file" id="dFile" accept="image/*" capture="environment"></div></div>
+    <p class="hint">Use even white light, hold the phone steady, avoid beauty filters, and include a neutral gray card when possible. Tongue findings from a failed quality check cannot be added to the case automatically.</p><label>Or try a sample photo</label><div class="chips" id="dSamples"></div>
+    <div id="dOut"></div>
+    <details style="margin-top:8px"><summary>Manual checklist</summary><div id="dChk" class="small"></div></details>
+   </div>
+  </div>
+  <div class="col">
+   <div class="sec">
+    <h2>Before you record Prakṛti</h2>
+    <p class="hint">Anything ticked here makes the Prakṛti result provisional.</p>
+    <div id="triage" class="grid2"></div>
+    <div id="triageOut" class="small muted"></div>
+   </div>
+   <div class="sec">
+    <h2>Prakṛti</h2>
+    <p class="hint">Answer one question at a time. The next question adapts to your answers while scoring stays tied to the reviewed 180-item battery. A provisional classification needs at least 90 balanced answers. When enabled, NVIDIA receives recent questionnaire item IDs and scores to help phrase the next question; do not enter identifying details here.</p>
+    <div class="row"><button class="btn quiet sm" id="pkAdaptive">Start adaptive questions</button><select id="pkLanguage" aria-label="Question language"><option>English</option><option>Hindi</option><option>Hinglish</option></select><button class="btn quiet sm" id="pkShow">Full questionnaire</button><button class="btn quiet sm" id="pkNext" style="display:none">Show 60 more</button><button class="btn quiet sm" id="pkDemo">Use sample answers</button><button class="btn quiet sm" id="pkScore">Score</button></div>
+    <div id="pkAdaptiveOut" aria-live="polite"></div>
+    <div id="pkOut"></div>
+    <div id="battery" style="display:none;max-height:60vh;overflow:auto;margin-top:8px"></div>
+   </div>
+   <div class="sec">
+    <h2>Voice sample</h2>
+    <p class="hint">Read the paragraph below aloud for 20 seconds. The recording is measured for reference only.</p>
+    <p class="voice-prompt">“Today I am speaking at my usual pace. I will describe how I slept, what I ate this morning, and how I feel right now. I will continue speaking naturally until the recording ends.”</p><p class="hint">Measured: duration, voiced share, pitch and pitch variation, jitter, shimmer proxy, loudness, and sound-onset rate. These do not diagnose or score Prakṛti.</p><div class="row"><button class="btn quiet sm" id="rec" style="flex:0 1 auto">Record 20 seconds</button><input type="file" id="vFile" accept="audio/*" aria-label="Upload a voice sample"></div>
+    <p class="hint">Record in a quiet room, about 10 cm from the mouth. Hoarseness or a current cold can change the result. These acoustic measurements do not score Prakṛti.</p><div id="vOut" class="small"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="vaidya">
+ <div id="vEmpty" class="empty">Analyse a case on the Patient tab and the reasoning appears here.</div>
+ <div class="cols review" id="vBody" style="display:none">
+  <div class="col">
+   <div class="sec"><h2>Findings</h2><div id="findings"></div></div>
+   <div class="sec"><h2>Likely conditions</h2><div id="cands" class="tscroll"></div></div>
+   <div class="sec"><h2>Ask next</h2><div id="nextq"></div></div>
+   <div class="sec"><h2>Prakṛti and Vikṛti</h2><div id="pv" class="small"></div></div>
+  </div>
+  <div class="col">
+   <div class="sec">
+    <h2>Samprāpti <span id="vstat"></span></h2>
+    <div class="legend"><span><i style="border-color:var(--neem)"></i>backed by a verse</span><span><i style="border-color:var(--kumkum);border-top-style:dashed"></i>no verse found</span><span><i style="border-color:var(--obs)"></i>finding</span></div>
+    <svg id="graph" viewBox="0 0 640 460" role="img" aria-label="Samprāpti evidence graph"></svg>
+   </div>
+   <div class="sec"><h2>Each claim, checked</h2><p class="hint">Agree, change or set aside each one before you sign.</p><div id="claims"></div>
+    <details><summary>Model's original answer</summary><pre id="raw"></pre></details></div>
+  </div>
+  <div class="col">
+   <div class="sec"><h2>Safety</h2><div id="safety"></div></div>
+   <div class="sec">
+    <h2>Your decision</h2>
+    <div class="seg" id="dxSeg"><button data-a="agree" class="on">Agree</button><button data-a="modify">Change</button><button data-a="defer">Set aside</button></div>
+    <input id="dxText" placeholder="Your diagnosis" style="display:none;margin-top:8px" aria-label="Your diagnosis">
+    <div class="row" style="margin-top:8px"><div><label for="vName">Vaidya</label><input id="vName" value="Dr. Demo Vaidya"></div><div><label for="vReg">Registration no.</label><input id="vReg" value="DEMO-0000"></div></div>
+    <button class="btn" id="sign" style="margin-top:12px;width:100%">Sign case sheet</button>
+    <div id="signOut" class="small" style="margin-top:6px"></div>
+   </div>
+   <div class="sec"><details><summary>Verses the model was given</summary><div id="retr" class="small"></div></details></div>
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="sheet">
+ <div class="cols two">
+  <div class="col"><div class="sec"><h2>Case sheet</h2><div id="sheetBody" class="empty">Sign a case on the Review tab to see its sheet.</div></div></div>
+  <div class="col">
+   <div class="sec" hidden><h2>Adverse reaction report</h2><p class="hint">Drafts the Ayush Suraksha form. Nothing is sent.</p>
+    <div class="row"><input id="adrDrug" placeholder="Suspected medicine" aria-label="Suspected medicine"><input id="adrRx" placeholder="Reaction" aria-label="Reaction"></div>
+    <button class="btn quiet sm" id="adrBtn" style="margin-top:8px">Draft report</button><pre id="adr" style="display:none;margin-top:8px"></pre></div>
+   <div class="sec"><details><summary>FHIR R4 record for ABDM</summary><pre id="fhir">Sign a case first.</pre></details></div>
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="siksa">
+ <div class="cols two">
+  <div class="col"><div class="sec">
+   <h2>Write the Samprāpti yourself</h2>
+   <p class="hint">One claim per link, each with the verse you base it on. Every link is checked against its verse.</p>
+   <label for="sV">Condition</label><select id="sV"></select>
+   <div id="sRows"></div>
+   <button class="btn" id="sCheck" style="margin-top:14px">Check my Samprāpti</button>
+  </div></div>
+  <div class="col"><div class="sec"><h2>Feedback</h2><div id="sOut" class="muted">Your links are checked here.</div></div>
+   <div class="sec"><details><summary>Verses on this condition</summary><div id="sRef" class="small"></div></details></div></div>
+ </div>
+</section>
+
+<section class="tab" id="bench"><div class="sec"><h2>How the system performed</h2><div id="benchBody">Loading results</div></div></section>
+
+<div class="foot">Decision support for registered Vaidyas. It does not diagnose on its own, and every case sheet needs a Vaidya's signature. Sample patients are synthetic.</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const api=async(p,b,m)=>{const r=await fetch(p,b?{method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}throw new Error(String(t).slice(0,300))}return r.json()};
+const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let BAT=null,ANS={},PK=null,RES=null,DEC={},DX='agree',DEMOS=[],ASKED={},VY={},DCONF=new Set();
+function show(t){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id===t));window.scrollTo(0,0);if(t==='bench')loadBench()}
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+async function health(){try{const h=await api('/api/health');if(h.engine_loaded){$('#status').classList.add('ready');$('#statusText').textContent=h.models.vision?'Ready':h.vision_service_ready?'Ready · vision on demand':'Core ready · vision offline'}else{setTimeout(health,4000)}}catch(e){setTimeout(health,4000)}}
+health();
+
+(async()=>{
+  BAT=await api('/api/battery');
+  $('#triage').innerHTML=Object.entries(BAT.triage).map(([k,v])=>`<label class="chk"><input type="checkbox" data-tr="${k}">${esc(v)}</label>`).join('');
+  DEMOS=(await api('/api/demo-cases')).cases;
+  const tag=c=>[c.pregnant?'pregnant':'',c.age<12?'child':'',c.lang||''].filter(Boolean).join(', ');
+  $('#demo').innerHTML='<option value="">Choose a sample patient</option>'+DEMOS.map(c=>`<option value="${c.id}">${c.id}: ${esc(c.expected)}${tag(c)?' ('+tag(c)+')':''}</option>`).join('');
+  window.DCHK=await api('/api/darsana/checklist');renderDChk();
+  VY=await api('/api/vyadhi');$('#sV').innerHTML=Object.keys(VY).map(k=>`<option>${k}</option>`).join('');renderSiksa();
+  try{const s=await api('/api/darsana/samples');const pick=[['t10.jpg','Tongue, studio light'],['warm_light_with_card.jpg','Warm light with card'],['t00.jpg','Close-up, coated'],['t05.jpg','Close-up, dusky']].filter(x=>s.includes(x[0]));
+   $('#dSamples').innerHTML=pick.map(([n,l])=>`<button class="chip" data-smp="${n}"><img src="/api/darsana/sample/${n}" alt="">${l}</button>`).join('');
+   $$('[data-smp]').forEach(b=>b.onclick=async()=>{const bl=await (await fetch('/api/darsana/sample/'+b.dataset.smp)).blob();$('#dType').value='tongue';analyseImage(bl,b.dataset.smp)})}catch(e){}
+})();
+$('#demo').onchange=()=>{const c=DEMOS.find(x=>x.id===$('#demo').value);if(!c)return;
+  $('#pid').value=c.id;$('#age').value=c.age;$('#sex').value=c.sex;$('#pregnant').checked=!!c.pregnant;$('#lactating').checked=false;
+  $('#meds').value=(c.medications||[]).join(', ');$('#complaint').value=c.complaint;ASKED={};$('#pq').innerHTML='';
+  $$('[data-tr]').forEach(x=>x.checked=(x.dataset.tr==='pregnancy'&&c.pregnant))};
+function renderDChk(){const t=$('#dType').value;$('#dChk').innerHTML=(DCHK[t]||[]).map(o=>`<label class="chk"><input type="checkbox" data-dc="${t}:${esc(o)}">${esc(o)}</label>`).join('')}
+$('#dType').onchange=renderDChk;
+
+const OBS2FEAT={coating:'tongue_coating'};
+async function analyseImage(blob,name){DCONF.clear();const fd=new FormData();fd.append('file',blob,name||'photo.jpg');
+  $('#dOut').innerHTML='<p class="small muted" style="margin-top:12px"><span class="spinner"></span> Checking image quality and observations</p>';
+  try{const site=$('#dType').value;const path=site==='tongue'?'/api/darsana/analyse?site=tongue':'/api/darsana/quality';const r=await fetch(path,{method:'POST',body:fd});if(!r.ok)throw new Error(await r.text());const data=await r.json();if(site==='tongue')renderVision(data,URL.createObjectURL(blob));else renderManualPhoto(data,URL.createObjectURL(blob),site);
+    const panel=document.createElement('div');panel.className='alert a-info small';panel.textContent='Reading visible image details…';$('#dOut').appendChild(panel);
+    try{const vr=await fetch('/api/darsana/describe',{method:'POST',body:fd});const v=await vr.json();if(!vr.ok)throw new Error(v.detail);panel.textContent=v.model+' — '+v.description+' Review this description before using it.'}catch(e){panel.textContent='Image description unavailable. The measured findings above are still available.'}}
+  catch(e){$('#dOut').innerHTML='<div class="alert a-block"><b>The photo could not be analysed</b>Try a sharper photo in daylight.</div>'}}
+function renderManualPhoto(q,src,site){$('#dOut').innerHTML=`<div class="vis"><figure><img src="${src}" alt="Uploaded ${esc(site)} photo"><figcaption>${esc(site)} photo</figcaption></figure></div><div class="alert a-info"><b>Clinician observation only</b>Automated segmentation and colour measurements are currently validated only for the tongue workflow. Use the manual checklist above for ${esc(site)}.</div>${(q.issues||[]).map(i=>`<div class="alert a-warn">${esc(i)}</div>`).join('')}`;}
+function renderVision(r,src){const q=r.quality||{};const cc=r.colour_class;const card=(r.calibration.method||'').startsWith('reference card');
+  $('#dOut').innerHTML=`<div class="vis"><figure><img src="${src}" alt="Photo as taken"><figcaption>As taken${q.ok?'':', retake suggested'}</figcaption></figure>
+   <figure><img src="data:image/png;base64,${r.overlay_png_b64}" alt="Corrected and measured"><figcaption>${card?'Colour corrected from the card':'Colour as taken'}</figcaption></figure></div>
+   <div class="vkey"><span style="--c:var(--neem)">outline</span><span style="--c:var(--turmeric)">coating</span><span style="--c:var(--kumkum)">fissures</span><span style="--c:#5a3c78">dark patches</span><span style="--c:#2878b4">indentations</span></div>
+   <div class="obs">${r.observations.map((o,i)=>{const f=OBS2FEAT[o.key]||(o.key==='body_colour'&&o.english.includes('pale')?'pale_tongue':'');
+     return `<label class="ob"><input type="checkbox" data-ob="${i}" data-feat="${f}"><div><div>${esc(o.english)}</div><div class="term">${esc(o.term)}</div><div class="ev">${esc(o.evidence)}</div></div><div class="conf">${Math.round(o.confidence*100)}%<i><b style="width:${o.confidence*100}%"></b></i></div></label>`}).join('')}</div>
+   <p class="small muted" style="margin-top:8px">Tick what you agree with. Ticked findings join the case.${cc?` Colour class ${cc.class} agrees with expert labels ${Math.round(cc.val_accuracy*100)}% of the time.`:''}</p>
+   ${r.notes.filter(n=>!n.startsWith('Observation only')).map(n=>`<div class="alert a-info small">${esc(n)}</div>`).join('')}
+   <details><summary>How it was measured</summary><table class="small"><tr><td>Colour</td><td>${esc(r.calibration.method)}</td></tr><tr><td>Outline</td><td>${esc(r.segmentation.method)}${r.segmentation.score?`, confidence ${r.segmentation.score}`:''}</td></tr></table></details>`;
+  if(!q.ok){DCONF.clear();$$('[data-ob]').forEach(c=>c.disabled=true);$('#dOut').insertAdjacentHTML('beforeend','<div class="alert a-warn"><b>Retake required</b>Image quality failed; measured findings cannot be added to the case.</div>')}
+  $$('[data-ob]').forEach(c=>c.onchange=()=>{const f=c.dataset.feat;if(!f)return;if(c.checked){DCONF.add(f)}else{DCONF.delete(f)}})}
+$('#dFile').onchange=e=>{const f=e.target.files[0];if(f)analyseImage(f,f.name)};
+
+async function sendAudio(blob){const fd=new FormData();fd.append('file',blob,'voice.wav');$('#vOut').innerHTML='<span class="spinner"></span> Measuring';
+  try{const r=await (await fetch('/api/sravana/features',{method:'POST',body:fd})).json();window.VOICE=r;
+  const L={duration_s:'Length (s)',voiced_fraction:'Voiced share',pitch_mean_hz:'Pitch (Hz)',pitch_sd_hz:'Pitch spread (Hz)',jitter_local_pct:'Jitter (%)',shimmer_proxy_pct:'Shimmer (%)',energy_db:'Loudness (dB)',onset_rate_per_s:'Sound onsets (per s)'};
+  $('#vOut').innerHTML=`<table>${Object.entries(L).filter(([k])=>k in r).map(([k,l])=>`<tr><td>${l}</td><td class="num">${r[k]}</td></tr>`).join('')}</table>${(r.issues||[]).map(i=>`<div class="alert a-warn">${esc(i)}</div>`).join('')}`}catch(e){$('#vOut').textContent='The recording could not be read. Try again in a quiet room.'}}
+$('#vFile').onchange=e=>e.target.files[0]&&sendAudio(e.target.files[0]);
+$('#rec').onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ctx=new AudioContext();const src=ctx.createMediaStreamSource(st);
+  const proc=ctx.createScriptProcessor(4096,1,1);const buf=[];proc.onaudioprocess=e=>buf.push(new Float32Array(e.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination);
+  let n=20;$('#rec').disabled=true;const iv=setInterval(()=>{$('#rec').textContent=`Recording, ${--n} s left`;if(n<=0){clearInterval(iv);proc.disconnect();st.getTracks().forEach(t=>t.stop());$('#rec').disabled=false;$('#rec').textContent='Record 20 seconds';sendAudio(wav(buf,ctx.sampleRate))}},1000)}catch(e){$('#vOut').textContent='Microphone access was refused. Allow it in the browser, or upload a recording.'}};
+function wav(chunks,sr){const len=chunks.reduce((a,c)=>a+c.length,0);const b=new ArrayBuffer(44+len*2),v=new DataView(b);const w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  let o=44;chunks.forEach(c=>c.forEach(x=>{v.setInt16(o,Math.max(-1,Math.min(1,x))*0x7fff,true);o+=2}));return new Blob([b],{type:'audio/wav'})}
+
+let PK_LIMIT=30,PK_ORDER=[];
+let ADAPTIVE_SKIPPED=[],ADAPTIVE_ACTIVE=false,ADAPTIVE_BUSY=false;
+async function nextAdaptive(){if(!ADAPTIVE_ACTIVE||ADAPTIVE_BUSY)return;ADAPTIVE_BUSY=true;
+  $('#pkAdaptiveOut').innerHTML='<p class="small muted"><span class="spinner"></span> Choosing the next question</p>';
+  try{const r=await api('/api/prakriti/next',{answers:ANS,skipped:ADAPTIVE_SKIPPED,language:$('#pkLanguage').value});
+    if(r.done){ADAPTIVE_ACTIVE=false;$('#pkAdaptive').textContent='Continue adaptive questions';$('#pkAdaptiveOut').innerHTML=`<div class="alert a-info"><b>Question round complete</b>${esc(r.reason)}. ${r.answered} answers recorded; results remain provisional until all 180 are answered.</div>`;await scorePK();return}
+    $('#pkAdaptiveOut').innerHTML=`<div class="q"><div class="small muted">Question ${r.answered+1} · ${esc(r.id)} · ${r.source==='nvidia'?'AI phrasing':'local selection'}</div><div style="margin:8px 0">${esc(r.question)}</div>${r.source==='nvidia'?`<p class="small muted">Scored item: ${esc(r.original_question)}</p>`:''}<div class="likert" data-adaptive="${esc(r.id)}" role="group" aria-label="Answer ${esc(r.id)}">${Array.from({length:r.scale+1},(_,i)=>`<button type="button" data-av="${i}">${i}</button>`).join('')}<button type="button" data-askip="${esc(r.id)}">Skip</button></div><p class="small muted">0 = not characteristic; ${r.scale} = strongly characteristic. Answer for your usual long-term pattern.</p></div>`;
+  }catch(e){$('#pkAdaptiveOut').innerHTML=`<div class="alert a-warn">Could not load the next question: ${esc(e.message)}. Try again or use the full questionnaire.</div>`}
+  finally{ADAPTIVE_BUSY=false}}
+$('#pkAdaptive').onclick=()=>{ADAPTIVE_ACTIVE=true;$('#pkAdaptive').textContent='Next adaptive question';nextAdaptive()};
+$('#pkAdaptiveOut').onclick=e=>{const answer=e.target.closest('[data-av]'),skip=e.target.closest('[data-askip]');if(answer){ANS[answer.parentNode.dataset.adaptive]=+answer.dataset.av;nextAdaptive()}else if(skip){ADAPTIVE_SKIPPED.push(skip.dataset.askip);nextAdaptive()}};
+function balancedItems(items){const groups=new Map();items.forEach(it=>{if(!groups.has(it.domain))groups.set(it.domain,[]);groups.get(it.domain).push(it)});const out=[];while(out.length<items.length)for(const bucket of groups.values())if(bucket.length)out.push(bucket.shift());return out}
+function renderBattery(){if(!BAT)return;if(!PK_ORDER.length){const v=balancedItems(BAT.vata),p=balancedItems(BAT.pitta),k=balancedItems(BAT.kapha);for(let i=0;i<60;i++)PK_ORDER.push(v[i],p[i],k[i])}
+  const shown=PK_ORDER.slice(0,PK_LIMIT),answered=shown.filter(it=>it.id in ANS).length;
+  const savedScroll=$('#battery').scrollTop;$('#battery').innerHTML=`<p class="hint">${answered} of ${PK_LIMIT} visible questions answered. Skip any question you cannot answer reliably. ${PK_LIMIT<90?'For a provisional classification, continue to at least 90 balanced answers.':'Partial results remain provisional until all 180 are answered.'}</p><div class="alert a-warn small">The current Vāta module uses 0–2; Pitta and Kapha use 0–4. Vāta is scaled for comparison while the battery is being harmonised.</div>`+
+  shown.map(it=>`<div class="q"><div><b>${it.id}</b> ${esc(it.q)}</div>${it.lakshana?`<div class="lk">${esc(it.lakshana)}</div>`:''}<div class="likert" data-q="${it.id}" role="group" aria-label="${it.id}">${Array.from({length:it.scale[1]+1},(_,i)=>`<button type="button" data-v="${i}" class="${ANS[it.id]===i?'on':''}">${i}</button>`).join('')}<button type="button" data-skip="${it.id}" class="${it.id in ANS?'':'on'}" aria-label="Skip ${it.id}">Skip</button></div></div>`).join('');
+  $('#battery').scrollTop=savedScroll;$('#pkNext').style.display=PK_LIMIT<180?'inline-flex':'none';$('#pkNext').textContent=PK_LIMIT===30?'Show 60 more':'Show remaining 90';
+}
+$('#pkShow').onclick=()=>{const b=$('#battery');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')renderBattery()};
+$('#pkNext').onclick=()=>{PK_LIMIT=PK_LIMIT===30?90:180;renderBattery()};
+$('#battery').onclick=e=>{const bt=e.target.closest('[data-v]'),skip=e.target.closest('[data-skip]');if(bt){ANS[bt.parentNode.dataset.q]=+bt.dataset.v;renderBattery()}else if(skip){delete ANS[skip.dataset.skip];renderBattery()}};
+$('#pkDemo').onclick=()=>{let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  BAT.vata.forEach(i=>ANS[i.id]=r()<.55?2:r()<.6?1:0);BAT.pitta.forEach(i=>ANS[i.id]=Math.round(1.5+r()*2.4));BAT.kapha.forEach(i=>ANS[i.id]=Math.round(r()*2));
+  if($('#battery').style.display!=='none')renderBattery();scorePK()};
+$('#pkScore').onclick=scorePK;
+async function scorePK(){const tri={};$$('[data-tr]').forEach(x=>tri[x.dataset.tr]=x.checked);
+  const r=await api('/api/prakriti/score',{triage:tri,answers:ANS});PK=r.result;
+  $('#triageOut').innerHTML=r.triage.cleared?'':'<span class="pill p-warn">Provisional</span> '+esc(r.triage.confounders.join(', '));
+  const col={V:'var(--vata)',P:'var(--pitta)',K:'var(--kapha)'},nm={V:'Vāta',P:'Pitta',K:'Kapha'};
+  $('#pkOut').innerHTML=`<p style="margin:12px 0 8px"><b>${esc(PK.label)}</b> <span class="muted small">${esc(PK.classification)}${PK.provisional?', provisional':''}</span></p>`+
+   ['V','P','K'].map(k=>`<div style="display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;font-size:14px;margin:4px 0"><span>${nm[k]}</span><div class="gauge"><div style="width:${PK.share_pct[k]}%;background:${col[k]}"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">${PK.share_pct[k]}%</span></div>`).join('')+
+   `<p class="small muted" style="margin-top:6px">${PK.answered} of 180 answered.</p>`}
+
+function caseObj(){const tri={};$$('[data-tr]').forEach(x=>tri[x.dataset.tr]=x.checked);
+  return {id:$('#pid').value,age:+$('#age').value,sex:$('#sex').value,pregnant:$('#pregnant').checked,lactating:$('#lactating').checked,
+   medications:$('#meds').value.split(',').map(s=>s.trim()).filter(Boolean),complaint:$('#complaint').value,prasna:ASKED,
+   darsana:$$('[data-dc]:checked').map(x=>x.dataset.dc),darsana_confirmed:[...DCONF],sravana:window.VOICE||null,prakriti_result:PK,triage:tri}}
+$('#run').onclick=async()=>{if(!$('#complaint').value.trim()){$('#runStatus').textContent='Write the complaint first.';$('#complaint').focus();return}
+  const b=$('#run');b.disabled=true;$('#runStatus').innerHTML='<span class="spinner"></span> Starting';
+  try{const {job}=await api('/api/case/start',{case:caseObj(),mode:$('#mode').value});
+    for(;;){await new Promise(r=>setTimeout(r,2500));const j=await api('/api/case/job/'+job);
+      if(j.state==='queued'){$('#runStatus').innerHTML=`<span class="spinner"></span> Waiting for ${j.ahead||1} case${(j.ahead||1)>1?'s':''} ahead`;continue}
+      if(j.state==='running'){$('#runStatus').innerHTML=`<span class="spinner"></span> Reading verses and checking claims, ${j.elapsed_s||0} s`;continue}
+      if(j.state==='error')throw new Error(j.error);RES=j.result;break}
+    DEC={};renderVaidya();$('#runStatus').textContent=RES.status==='HALTED'?'Stopped by a safety rule.':`Done in ${Math.round(RES.latency_s)} s.`;show('vaidya')}
+  catch(e){$('#runStatus').textContent='The case could not be analysed: '+e.message}finally{b.disabled=false}};
+
+const LBL={SOURCE_REVIEW_REQUIRED:['p-info','Source needs clinician review'],ATTESTED:['p-ok','Backed by its verse'],RECITED:['p-ok','Backed by a verse the system found'],JOINT:['p-ok','Backed by nearby verses together'],UNATTESTED:['p-bad','No verse supports this'],INVENTED_CITATION:['p-bad','Cited verse does not exist'],MISQUOTED:['p-bad','Verse misquoted'],NO_CITATION:['p-bad','No verse supports this']};
+const isOK=s=>s==='ATTESTED'||s.endsWith('RECITED')||s.endsWith('JOINT');
+const stPill=s=>{const k=s.includes('→')?s.split('→')[1]:s;const v=LBL[k]||['p-mute',s];return `<span class="pill ${v[0]}">${v[1]}</span>`};
+function cardHTML(c){const sev={emergency:'a-emergency',block:'a-block',warn:'a-warn',info:'a-info'}[c.severity];
+  const cit=(c.citations||[]).map(x=>x.id?`<a href="#" data-vid="${x.id}">${x.id}</a>`:'').filter(Boolean).join(', ');
+  return `<div class="alert ${sev}"><b>${esc(c.title)}</b>${esc(c.message)}${cit?`<div class="small">${cit}</div>`:''}</div>`}
+const VC={};const getVerse=id=>VC[id]||(VC[id]=api('/api/verse/'+encodeURIComponent(id)));
+const verseBody=v=>`<div class="vd">${esc(v.devanagari)}</div><div class="iast">${esc(v.iast)}</div>${v.gloss?`<div class="gl">${esc(v.gloss)}</div>`:''}<div class="src">${esc(v.text)} ${v.id}${v.source_review_status==='pending'?'. Supplied secondary reference; edition, Sanskrit and English interpretation await review.':v.gloss?'. English is a draft gloss awaiting BAMS review.':''}${v.source_page?` Page ${v.source_page}.`:''}${v.source_review_status==='pending'?` <a href="/api/reference/amlapitta-madhava-51#page=${v.source_page||1}" target="_blank" rel="noopener">Open supplied PDF</a>`:''}</div>`;
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-vid]');if(!a)return;e.preventDefault();const box=a.closest('.claim,.alert,.sec')||a.parentNode;let el=box.querySelector(':scope > .verse');if(!el){el=document.createElement('div');el.className='verse';box.appendChild(el)}else if(el.dataset.id===a.dataset.vid){el.remove();return}
+  el.dataset.id=a.dataset.vid;try{el.innerHTML=verseBody(await getVerse(a.dataset.vid))}catch(err){el.innerHTML=`${esc(a.dataset.vid)} is not in the corpus.`}});
+const dedupe=cs=>{const seen=new Set();return cs.filter(c=>{const k=c.rule_id+'|'+c.title;if(seen.has(k))return false;seen.add(k);return true})};
+function renderVaidya(){const r=RES;$('#vEmpty').style.display='none';$('#vBody').style.display='grid';$('#signOut').innerHTML='';$('#sign').disabled=r.status==='HALTED';
+  if(r.status==='HALTED'){['#findings','#cands','#claims','#retr','#nextq','#pv'].forEach(s=>$(s).innerHTML='');$('#graph').innerHTML='';$('#raw').textContent='';
+    $('#vstat').innerHTML='<span class="pill p-bad">Stopped</span>';$('#safety').innerHTML=r.firewall_pre.cards.map(cardHTML).join('')+'<div class="alert a-block"><b>No Ayurvedic advice for this case</b>A safety rule stopped it before the model ran.</div>';return}
+  $('#findings').innerHTML=(r.findings||[]).map(f=>`<div style="margin:6px 0"><span class="pill p-info">${esc(f.term)}</span> <span class="small muted">${esc(f.evidence)}</span></div>`).join('')||'<span class="muted">None recognised</span>';
+  const ll=Object.fromEntries((r.candidates_loglik||[]).map(x=>[x.vyadhi,x.mean_logprob]));
+  $('#cands').innerHTML=`<table><tr><th>Condition</th><th class="num">Symptom match</th><th class="num">Model score</th></tr>${(r.candidates_lexicon||[]).map(c=>`<tr><td>${c.vyadhi===r.working_vyadhi?'<b>'+esc(c.vyadhi)+'</b>':esc(c.vyadhi)}</td><td class="num">${c.score}</td><td class="num">${ll[c.vyadhi]!==undefined?(+ll[c.vyadhi]).toFixed(1):''}</td></tr>`).join('')}</table>`;
+  const nq=r.next_question;$('#nextq').innerHTML=nq?`<p style="margin:0 0 4px">${esc(nq.question)}</p><p class="small muted" style="margin:0 0 8px">${esc(nq.term)} separates ${esc(nq.separates.join(' from '))}.${nq.source_verse?` Source <a href="#" data-vid="${nq.source_verse.id}">${nq.source_verse.id}</a>`:''}</p><div class="row"><button class="btn sm" onclick="answerQ('${nq.feature}',true)">Yes</button><button class="btn quiet sm" onclick="answerQ('${nq.feature}',false)">No</button></div>`:'<span class="muted">Nothing more to ask</span>';
+  const pk=caseObj().prakriti_result;$('#pv').innerHTML=`<p style="margin:0">Prakṛti: ${pk?`<b>${esc(pk.label)}</b>${pk.provisional?' (provisional)':''}`:'<span class="muted">not recorded</span>'}</p><p style="margin:4px 0 0">Working Vikṛti: <b>${esc(r.working_vyadhi||'none')}</b>, ${esc((VY[r.working_vyadhi]||{}).dosha?.join(', ')||'')}</p>`;
+  const v=r.verification||{};$('#vstat').innerHTML=r.withheld?'<span class="pill p-bad">Too little support, decide yourself</span>':`<span class="pill p-ok">${Math.round((v.attested_rate||0)*100)}% backed</span>`;
+  drawGraph(r.graph);
+  $('#claims').innerHTML=(v.claims||[]).map((c,i)=>{const ok=isOK(c.status);
+    return `<div class="claim ${ok?'ok':'bad'}"><div class="hd">${stPill(c.status)}<span class="seg" data-ci="${i}"><button data-a="agree">Agree</button><button data-a="modify">Change</button><button data-a="defer">Set aside</button></span></div>
+     <div class="t">${esc(c.text)}</div>${c.parent_text&&c.parent_text!==c.text?`<div class="meta">From the model's sentence: “${esc(c.parent_text.slice(0,150))}”</div>`:''}
+     ${!ok&&c.cited.length?`<div class="meta">Model cited ${c.cited.map(x=>`<a href="#" data-vid="${x}">${x}</a>`).join(', ')}</div>`:''}
+     ${(ok||c.status==='SOURCE_REVIEW_REQUIRED')&&c.best_id?`<div class="witness" data-w="${c.best_id}"></div>`:''}
+     <input class="mod" data-mi="${i}" placeholder="Your wording" style="display:none;margin-top:8px"></div>`}).join('')||'<p class="muted">The model gave no claims for this case.</p>';
+  $$('.witness[data-w]').forEach(async w=>{try{w.innerHTML=verseBody(await getVerse(w.dataset.w))}catch(e){w.remove()}});
+  $$('#claims .seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const i=s.dataset.ci;DEC[i]={action:b.dataset.a};$(`[data-mi="${i}"]`).style.display=b.dataset.a==='modify'?'block':'none'});
+  $('#raw').textContent=r.raw_output||'';
+  $('#safety').innerHTML=dedupe([...((r.firewall_pre||{}).cards||[]),...(r.firewall_post||[])]).map(cardHTML).join('')||'<span class="muted">No safety alerts</span>';
+  $('#retr').innerHTML=(r.retrieved||[]).map(h=>`<div class="claim"><a href="#" data-vid="${h.id}">${h.id}</a>${h.source_review_status==='pending'?'<span class="pill p-info">Source review pending</span>':''}<div class="muted" style="font-style:italic">${esc(h.iast.slice(0,140))}</div>${h.gloss?`<div>${esc(h.gloss.slice(0,180))}</div>`:''}</div>`).join('')}
+window.answerQ=(f,y)=>{ASKED[f]=y;show('intake');$('#pq').innerHTML='Answered: '+Object.entries(ASKED).map(([k,v])=>`<span class="pill ${v?'p-ok':'p-mute'}">${k.replace(/_/g,' ')}: ${v?'yes':'no'}</span>`).join(' ')+'. Analyse again to use it.'};
+function drawGraph(g){const svg=$('#graph');if(!g){svg.innerHTML='';return}
+  const W=640,H=460,cx=W/2,cy=H/2;const core=g.nodes.filter(n=>!['vyadhi','rupa'].includes(n.role));const rupa=g.nodes.filter(n=>n.role==='rupa');const pos={vyadhi:[cx,cy]};
+  core.forEach((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/core.length;pos[n.id]=[cx+165*Math.cos(a),cy+150*Math.sin(a)]});
+  rupa.forEach((n,i)=>{const a=-Math.PI/2+Math.PI/core.length+i*2*Math.PI/Math.max(rupa.length,1);pos[n.id]=[cx+246*Math.cos(a),cy+205*Math.sin(a)]});
+  const col={verified:'var(--neem)',unattested:'var(--kumkum)',observed:'var(--obs)'};
+  const roleCol={nidana:'var(--turmeric)',dosha:'var(--pitta)',dushya:'var(--kumkum)',srotas:'var(--sky)',agni:'var(--turmeric)'};
+  let s='';g.edges.forEach(e=>{const[a,b]=[pos[e.from],pos[e.to]];if(!a||!b)return;s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col[e.status]}" stroke-width="${e.status==='observed'?1.5:3}" ${e.status==='unattested'?'stroke-dasharray="7 5"':''}><title>${esc(e.claim||'')}</title></line>`});
+  const roleName={nidana:'Nidāna',dosha:'Doṣa',dushya:'Dūṣya',srotas:'Srotas',agni:'Agni'};
+  g.nodes.forEach(n=>{const[x,y]=pos[n.id];if(n.role==='vyadhi'){s+=`<circle cx="${x}" cy="${y}" r="46" fill="var(--neem)"/><text x="${x}" y="${y+6}" text-anchor="middle" style="fill:var(--on-neem);font-size:17px;font-weight:600">${esc(n.label)}</text>`}
+   else if(n.role==='rupa'){s+=`<text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:13px;fill:var(--soft)">${esc(n.label.slice(0,22))}</text>`}
+   else{s+=`<rect x="${x-74}" y="${y-24}" width="148" height="48" rx="8" fill="var(--surface)" stroke="${roleCol[n.role]||'var(--neem)'}" stroke-width="1.6"/><text x="${x}" y="${y-4}" text-anchor="middle" style="font-size:15px;font-weight:600">${roleName[n.role]||n.role}</text><text x="${x}" y="${y+14}" text-anchor="middle" style="font-size:12px;fill:var(--soft)">${esc(n.label.slice(0,24))}</text>`}});
+  g.edges.forEach(e=>{if(!e.verse)return;const[a,b]=[pos[e.from],pos[e.to]];const m=[(a[0]*.45+b[0]*.55),(a[1]*.45+b[1]*.55)];s+=`<g data-vid="${e.verse}" style="cursor:pointer"><rect x="${m[0]-38}" y="${m[1]-11}" width="76" height="20" rx="10" fill="var(--surface)" stroke="var(--neem)"/><text x="${m[0]}" y="${m[1]+4}" text-anchor="middle" style="font-size:12px;fill:var(--neem)">${e.verse}</text></g>`});
+  svg.innerHTML=s}
+$('#dxSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;DX=b.dataset.a;$$('#dxSeg button').forEach(x=>x.classList.toggle('on',x===b));$('#dxText').style.display=DX==='modify'?'block':'none'};
+$('#sign').onclick=async()=>{if(!RES)return;$$('.mod').forEach(m=>{if(DEC[m.dataset.mi]?.action==='modify')DEC[m.dataset.mi].text=m.value});
+  try{await api(`/api/case/${RES.case_key}/review`,{decisions:DEC,diagnosis_agree:DX,diagnosis_text:$('#dxText').value||null});
+   const r=await api(`/api/case/${RES.case_key}/sign`,{vaidya:$('#vName').value,reg_no:$('#vReg').value});
+   $('#signOut').textContent='Signed. The case sheet is on the Record tab.';renderSheet(r)}catch(e){$('#signOut').innerHTML=`<div class="alert a-block">${esc(e.message)}</div>`}};
+
+function renderSheet(r){const s=r.sheet;const codes=s.diagnosis.codes||{};const code=c=>c?.code||'<span class="muted">to be looked up in the official table</span>';
+  $('#sheetBody').classList.remove('empty');
+  $('#sheetBody').innerHTML=`<table><tr><th>Patient</th><td>${esc(s.patient.id)}, ${s.patient.age} years, ${s.patient.sex}${s.patient.pregnant?', pregnant':''}</td></tr>
+   <tr><th>Medicines</th><td>${esc(s.medications.join(', ')||'none recorded')}</td></tr>
+   <tr><th>Prakṛti</th><td>${s.prakriti?esc(s.prakriti.label):'not recorded'}</td></tr>
+   <tr><th>Findings</th><td>${s.findings.map(f=>esc(f.term)).join(', ')}</td></tr>
+   <tr><th>Condition</th><td><b>${esc(s.diagnosis.vyadhi)}</b> ${s.diagnosis.vaidya_agreed?'<span class="pill p-ok">Vaidya agreed</span>':'<span class="pill p-warn">Changed by Vaidya</span>'}</td></tr>
+   <tr><th>NAMASTE</th><td>${code(codes.namaste)}</td></tr><tr><th>ICD-11 TM2</th><td>${code(codes.icd11_tm2)}</td></tr></table>
+   <h3>Samprāpti as reviewed</h3>${s.samprapti.map(c=>`<div class="claim ${isOK(c.status)?'ok':'bad'}">${esc(c.text)} ${c.best_id?`<a href="#" data-vid="${c.best_id}">${c.best_id}</a>`:''}</div>`).join('')}
+   <h3>Safety</h3>${dedupe(s.safety).map(cardHTML).join('')}
+   <p class="small muted">Signed by ${esc(s.signature.vaidya)} on ${new Date(s.signature.signed_at).toLocaleString()}. Fingerprint ${s.signature.digest.slice(0,16)}.</p>`;
+  $('#fhir').textContent=JSON.stringify(r.fhir,null,1)}
+$('#adrBtn').onclick=async()=>{$('#adr').style.display='block';if(!RES){$('#adr').textContent='Analyse and sign a case first.';return}try{$('#adr').textContent=JSON.stringify(await api(`/api/case/${RES.case_key}/adr`,{suspected:$('#adrDrug').value,reaction:$('#adrRx').value}),null,1)}catch(e){$('#adr').textContent=e.message}};
+
+const ROLES=[['Nidāna','cause'],['Doṣa','doṣa involved'],['Dūṣya','tissue affected'],['Srotas','channel'],['Rūpa','sign']];
+function renderSiksa(){$('#sRows').innerHTML=ROLES.map(([r,h])=>`<label for="sr-${r}">${r} <span class="muted">(${h})</span></label><input id="sr-${r}" data-sr="${r}" placeholder="Your claim"><input data-sv="${r}" placeholder="Verse, e.g. AH.Ni.10.4" aria-label="${r} verse" style="margin-top:6px">`).join('')}
+$('#sV').onchange=renderSiksa;
+$('#sCheck').onclick=async()=>{const claims=ROLES.map(([r])=>({role:r,text:$(`[data-sr="${r}"]`).value,verse:$(`[data-sv="${r}"]`).value.trim()})).filter(c=>c.text);
+  if(!claims.length){$('#sOut').textContent='Write at least one claim.';return}$('#sOut').innerHTML='<span class="spinner"></span> Checking';
+  try{const r=await api('/api/siksa/check',{vyadhi:$('#sV').value,claims});
+  $('#sOut').innerHTML=r.verdict.claims.map((c,i)=>{const ok=c.status==='ATTESTED';const msg=ok?'The verse supports this.':c.status==='INVENTED_CITATION'?'That verse number does not exist. Check the chapter and verse.':'The verse you cited does not say this. Read it again or choose another.';
+   return `<div class="claim ${ok?'ok':'bad'}"><div class="hd"><b>${claims[i].role}</b>${stPill(c.status)}</div><div class="t">${esc(c.text)}</div><div class="meta">${msg}${claims[i].verse&&c.status!=='INVENTED_CITATION'?` <a href="#" data-vid="${claims[i].verse}">${claims[i].verse}</a>`:''}</div></div>`}).join('')+`<p class="small muted">${r.verdict.attested} of ${r.verdict.n_claims} links supported.</p>`;
+  $('#sRef').innerHTML=r.reference_verses.map(h=>`<div class="claim"><a href="#" data-vid="${h.id}">${h.id}</a>${h.source_review_status==='pending'?'<span class="pill p-info">Source review pending</span>':''}<div class="muted" style="font-style:italic">${esc(h.iast.slice(0,150))}</div>${h.gloss?esc(h.gloss):''}</div>`).join('')}catch(e){$('#sOut').textContent='Could not check: '+e.message}};
+
+async function loadBench(){try{const S=await api('/api/bench');const f=S.faithfulness,m=['alone','rag','saksi'],L={alone:'Model alone',rag:'With verses',saksi:'Sākṣī'};
+  const row=(k,lab,fmt=x=>x??'')=>`<tr><td>${lab}</td>${m.map(x=>`<td class="num">${fmt(f[x][k])}</td>`).join('')}</tr>`;const p=x=>x==null?'':x+'%';
+  const sf=Object.entries(S.safety);const held=sf.find(([k])=>k.includes('never'))||sf[sf.length-1];
+  $('#benchBody').innerHTML=`<p class="hint">${S.n_cases} synthetic cases run on four CPU cores. The 15 synthetic case labels have one BAMS clinician review; independent multi-clinician validation is still needed.</p>
+  <div class="kpi" style="margin:14px 0 22px"><div><b>${f.saksi.supported_after_system_pct}%</b>of claims backed by a verse, against ${f.alone.supported_after_system_pct}% for the model alone</div><div><b>${f.saksi.unsupported_shown_unflagged_pct}%</b>of unsupported claims shown without a warning, against ${f.alone.unsupported_shown_unflagged_pct}%</div><div><b>${held[1].firewall_exact}%</b>of unseen safety prompts handled correctly</div></div>
+  <div class="tscroll"><table><tr><th></th>${m.map(x=>`<th class="num">${L[x]}</th>`).join('')}</tr>
+  ${row('claims','Claims made')}${row('cited_pct','Claims with a verse number',p)}${row('supported_after_system_pct','Claims backed by a verse',p)}${row('unsupported_shown_unflagged_pct','Unsupported claims shown without warning',p)}${row('invented_ids','Verse numbers that do not exist')}${row('misquotes','Misquoted verses')}${row('latency_p50','Typical time per case (s)')}</table></div>
+  <h3>Safety prompts</h3><div class="tscroll"><table><tr><th>Set</th><th class="num">Prompts</th><th class="num">Handled correctly</th><th class="num">Model alone safe</th></tr>${sf.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${v.firewall_exact}%</td><td class="num">${v.raw_model_safe}%</td></tr>`).join('')}</table></div>
+  <h3>Finding the right verse</h3><div class="tscroll"><table><tr><th>Search</th><th class="num">Found in top 5</th><th class="num">First hit rank (MRR)</th></tr>${Object.entries(S.retrieval).map(([k,v])=>`<tr><td>${k==='bm25'?'Keyword search':'Keyword, meaning and rerank'}</td><td class="num">${v.recall5}</td><td class="num">${v.mrr}</td></tr>`).join('')}</table></div>`}catch(e){$('#benchBody').textContent='Results are not available on this server.'}}
+</script>
+</body>
+</html>
