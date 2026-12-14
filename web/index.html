@@ -306,7 +306,7 @@ const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 let BAT=null,ANS={},PK=null,RES=null,DEC={},DX='agree',DEMOS=[],ASKED={},VY={},DCONF=new Set();
 function show(t){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id===t));window.scrollTo(0,0);if(t==='bench')loadBench()}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
-async function health(){try{const h=await api('/api/health');if(h.engine_loaded){$('#status').classList.add('ready');$('#statusText').textContent='Ready'}else{setTimeout(health,4000)}}catch(e){setTimeout(health,4000)}}
+async function health(){try{const h=await api('/api/health');if(h.engine_loaded){$('#status').classList.add('ready');$('#statusText').textContent=h.models.vision?'Ready':h.vision_service_ready?'Ready · vision on demand':'Core ready · vision offline'}else{setTimeout(health,4000)}}catch(e){setTimeout(health,4000)}}
 health();
 
 (async()=>{

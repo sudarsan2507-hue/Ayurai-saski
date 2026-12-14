@@ -67,13 +67,17 @@ def logo_asset():
 
 @app.get("/api/health")
 def health():
+    from .vision_language import remote_status
+    vision = remote_status()
     return {"engine_loaded": _engine is not None,
             "load_error": _load_error,
             "models": {"reasoning": _engine.llm is not None,
                        "retrieval": _engine.ret.enc is not None,
                        "reranker": _engine.ret.rr is not None,
                        "verifier": (_engine.mc is not None and
-                                    (not hasattr(_engine.mc, "ready") or _engine.mc.ready()))} if _engine else {},
+                                    (not hasattr(_engine.mc, "ready") or _engine.mc.ready())),
+                       "vision": bool(vision.get("model_loaded"))} if _engine else {},
+            "vision_service_ready": bool(vision.get("ready")),
             "load_s": getattr(_engine, "load_s", None),
             "verses": len(kg.load_verses()),
             "supplemental_sections": sum(bool(v.get("source_review_status")) for v in kg.load_verses().values()),
@@ -168,9 +172,10 @@ async def darsana_analyse(file: UploadFile = File(...), site: str = "tongue"):
 @app.post("/api/darsana/describe")
 async def darsana_describe(file: UploadFile = File(...)):
     from starlette.concurrency import run_in_threadpool
-    from .vision_language import describe
+    from .vision_language import describe, describe_remote
     try:
-        return await run_in_threadpool(describe, await file.read())
+        fn = describe_remote if os.environ.get("SAKSI_VISION_URL") else describe
+        return await run_in_threadpool(fn, await file.read())
     except Exception as exc:
         raise HTTPException(503, f"Image description unavailable: {exc}")
 

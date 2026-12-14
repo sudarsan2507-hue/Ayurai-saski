@@ -99,7 +99,7 @@ python scripts/prepare_space.py
 powershell -ExecutionPolicy Bypass -File scripts\start_windows.ps1 -Port 8000
 ```
 
-The Windows launcher uses `SAKSI_MODELS_DIR` when set, then the existing `D:\Ayurai-models` directory, then a local `models/` directory. It detects `VisionPsy2-850M` under the selected model root unless `SAKSI_VISIONPSY_DIR` is set. The 850M weights are not fetched by the core model downloader. Docker and Hugging Face Space entry points are in [docker-compose.yml](docker-compose.yml) and [space/](space/).
+The Windows launcher uses `SAKSI_MODELS_DIR` when set, then the existing `D:\Ayurai-models` directory, then a local `models/` directory. It detects `VisionPsy2-850M` under the selected model root unless `SAKSI_VISIONPSY_DIR` is set. The 850M weights are not fetched by the core model downloader. Start the image-description helper in a separate terminal with `powershell -ExecutionPolicy Bypass -File scripts/start_vision_windows.ps1`; the main app calls it at `127.0.0.1:8007` through `SAKSI_VISION_URL`. The helper loads the model on first request and keeps the core case engine isolated from image-model memory failures. Docker and Hugging Face Space entry points are in [docker-compose.yml](docker-compose.yml) and [space/](space/).
 
 ### Check the installation
 
@@ -121,7 +121,7 @@ The [benchmark results](bench/results) are engineering tests on synthetic cases 
 | Tongue outline mean IoU | 0.905 | 150 public images; not Indian patient validation |
 | Tongue colour class accuracy | 59.5% | Held-out public photos; baseline 39.7% |
 
-**Latest end-to-end check (12 December 2026):** reasoning, retrieval, reranking, and verifier loaded. Synthetic case D01 retrieved five passages and produced an Āmavāta working label, but none of its 17 generated claims had a verifiable citation. Sākṣī correctly returned `WITHHELD_CONSULT_VAIDYA`. Review, case sheet, and draft FHIR export worked. SAM2 tongue measurement and the 20-second voice feature endpoint worked separately. VisionPsy2-850M described a sample image on CUDA when isolated; starting it alongside the loaded core stack reset the server connection. The combined setup still needs a memory/stability fix.
+**Latest end-to-end check (14 December 2026):** reasoning, retrieval, reranking, and verifier loaded. VisionPsy2-850M described two sample tongue photos on CUDA while the core stack was running, and the main app's image-description endpoint returned a description through the isolated helper. The first image load took about 43 seconds; a warm request took about 10 seconds. This checks runtime integration, not clinical accuracy. Synthetic case D01 previously retrieved five passages and produced an Āmavāta working label, but none of its 17 generated claims had a verifiable citation. Sākṣī correctly returned `WITHHELD_CONSULT_VAIDYA`.
 
 ## Repository map
 
