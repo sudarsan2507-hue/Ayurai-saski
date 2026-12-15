@@ -8,6 +8,65 @@ Sākṣī is an evidence-aware Ayurvedic clinical decision-support prototype. A 
 
 The public demo uses synthetic patients and is built for the IIT Bombay AyushTech hackathon.
 
+## If you are new to GitHub
+
+Think of the repository as the project’s shared folder. A **branch** is a safe copy where a change can be prepared. A **fork** is your own GitHub copy of the repository. A **commit** is a saved change with a short description. A **pull request** asks the team to review your change before it is merged into the main project.
+
+You do not need to understand Python or machine learning to review the website, update wording, add demo notes, or report a problem.
+
+## How a teammate forks and works on the project
+
+1. Open the repository at [github.com/sudarsan2507-hue/Ayurai-saski](https://github.com/sudarsan2507-hue/Ayurai-saski).
+2. Click **Fork** in the top-right corner. Keep the default owner as your own GitHub account.
+3. Open your fork and click **Code**, then copy the HTTPS URL if you want a local copy.
+4. If you only need to edit a Markdown file, open the file in GitHub and click the pencil icon. Make the change, scroll down, write a short commit message, and choose **Create a new branch and start a pull request**.
+5. If you need to test the website locally, clone the fork with GitHub Desktop or use PowerShell:
+
+```powershell
+git clone https://github.com/YOUR-USERNAME/Ayurai-saski.git
+Set-Location Ayurai-saski
+```
+
+6. Make one small change at a time. Use a clear commit message such as `Clarify tongue photo instructions`.
+7. Push the branch and open a pull request back to `sudarsan2507-hue/Ayurai-saski` on the `collaborator-update` branch.
+8. In the pull request description, write what changed, which page was tested, and include a screenshot when the change affects the interface.
+
+Never upload model weights, API keys, patient information, or private reference files to GitHub.
+
+## Which files teammates should edit
+
+| Task | File or folder |
+|---|---|
+| Update the hackathon story page | `web/landing.html` |
+| Update the clinical workspace interface | `web/index.html` |
+| Update the non-technical instructions | `TEAM_GUIDE.md` |
+| Update synthetic demonstration cases | `data/demo_cases.json` |
+| Update the static hosting copy | `docs/` |
+| Add diagrams or approved public images | `web/assets/` |
+| Check model and data restrictions | `LICENCES.md` |
+
+When changing `web/landing.html` or `web/index.html`, update the matching file in `docs/` if the static Netlify or GitHub Pages copy must change too. Do not edit model code just to change visible wording.
+
+## How to review a change without technical knowledge
+
+Open the changed page in a browser and check the normal user journey from top to bottom. Confirm that headings are understandable, buttons say what they do, text is readable, and links open. Try the synthetic sample patient instead of entering real patient information.
+
+For every review, record four things in the pull request. State what you tested, what worked, what did not work, and add a screenshot or exact error message when something failed.
+
+## A five-minute demo script
+
+1. Open the showcase page and explain that Sākṣī connects Ayurvedic evidence with a reviewable clinical workflow.
+2. Click **Open the prototype**.
+3. Select a synthetic sample patient.
+4. Point out the complaint, patient context, tongue photo, confounder checks, adaptive Prakṛti questions, and voice prompt.
+5. Click **Analyse completed case**.
+6. Show the retrieved passages beside the reasoning.
+7. Show how claim statuses identify supported claims and unsupported claims.
+8. Open the clinician review controls and demonstrate agree, edit, set aside, and sign-off.
+9. Explain that the system can withhold an answer when evidence is insufficient.
+
+Do not enter real names, phone numbers, addresses, medical records, or identifiable photos during the public demo.
+
 ## Complete journey
 
 ```text
@@ -138,6 +197,12 @@ In each PowerShell window running a service, press `Ctrl + C`. Stop the main app
 | Vision unavailable | VisionPsy2 is running on port 8007 |
 | GitHub Pages 404 | Owner selected `gh-pages` and `/ (root)` in Pages settings |
 | Cloudflare link stopped | Restart services and create a new tunnel |
+
+## What to do when something goes wrong
+
+First take a screenshot and copy the visible error message. Then note the page, the button you pressed, and whether the problem happens every time. Refresh once and try the synthetic sample again. If the problem continues, open a GitHub issue or add the details to the team chat.
+
+Do not delete model folders, reinstall Python, or change environment variables while investigating. Ask the technical owner to check the service logs first.
 
 ## Hackathon explanation
 
