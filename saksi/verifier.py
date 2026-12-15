@@ -165,17 +165,60 @@ def _fold(t: str) -> str:
     return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
 
 
+def _vyadhi_gate_keys(vyadhi: str):
+    """Everything that marks a verse as belonging to this Vyādhi: its discovered chapters,
+    the stems the knowledge graph uses for it, and name fragments. Cached per Vyādhi.
+
+    The old gate folded the disease name to its first five letters, which fails whenever the
+    texts name the condition differently from its disease label — e.g. Anidrā (a-nidrā) is
+    discussed as nidrā / nidrā-nāśa, so "anidr" never matched and every correct verse was
+    thrown out. The knowledge graph already knows each Vyādhi's chapters and stems, so use those.
+    """
+    cache = _vyadhi_gate_keys.__dict__.setdefault("_c", {})
+    if vyadhi in cache:
+        return cache[vyadhi]
+    chaps, stems, names = set(), set(), set()
+    try:
+        from . import kg
+        v = kg.VYADHI.get(vyadhi)
+        if v:
+            chaps = {c for c, _ in kg.vyadhi_chapters().get(vyadhi, [])}
+            stems = {_fold(s).replace("-", "") for s in v["stems"] if len(_fold(s).replace("-", "")) >= 3}
+            names = {_fold(vyadhi.split()[-1])[:5], _fold(v["en"].split("(")[0].strip())[:5]}
+    except Exception:
+        names = {_fold(vyadhi.split()[-1])[:5]}
+    cache[vyadhi] = (chaps, stems, {n for n in names if len(n) >= 4})
+    return cache[vyadhi]
+
+
 def chapter_gate(vid: str, vyadhi: str | None, verses: dict) -> bool:
-    """A witness for a claim about Vyādhi X must come from X's chapter or name X itself.
-    Stops generic verses from another disease (e.g. AH.Ni.4.3 on śvāsa) attesting Prameha claims."""
+    """A witness for a claim about Vyādhi X must plausibly belong to X: it sits in a chapter the
+    knowledge graph discovered for X, its chapter topic names X, or the verse text carries one of
+    X's own terms. Stops generic verses from another disease attesting X's claims, without the old
+    name-prefix fragility that silently rejected Anidrā, Vātarakta and similar conditions."""
     if not vyadhi:
         return True
-    first = vid.split("+")[0]
-    topic = chapter_topic(first) or ""
-    key = _fold(vyadhi.split()[-1])[:5]
-    if key in _fold(topic):
+    chaps, stems, names = _vyadhi_gate_keys(vyadhi)
+    parts = [i for i in vid.split("+") if i in verses]
+    if not parts:
+        parts_ids = vid.split("+")
+    else:
+        parts_ids = [p["id"] if isinstance(p, dict) else p for p in parts]
+    # 1. the verse sits in a chapter the KG found for this Vyādhi
+    for pid in parts_ids:
+        if ".".join(pid.split(".")[:3]) in chaps:
+            return True
+    # 2. the chapter heading names the condition
+    topic = _fold(chapter_topic(parts_ids[0]) or "")
+    if any(n and n in topic for n in names) or any(st in topic for st in stems):
         return True
-    return any(key in _fold(verses[i]["iast"]) for i in vid.split("+") if i in verses)
+    # 3. one of the Vyādhi's own terms appears in the verse text
+    for pid in parts_ids:
+        if pid in verses:
+            txt = _fold(verses[pid]["iast"]).replace("-", "")
+            if any(st in txt for st in stems) or any(n and n in txt for n in names):
+                return True
+    return False
 
 
 def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriever=None,

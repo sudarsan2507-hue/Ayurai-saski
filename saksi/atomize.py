@@ -40,12 +40,27 @@ def _found(text: str, vocab: dict) -> list[str]:
 
 def _list_items(body: str) -> list[str]:
     body = re.split(r"\b(leading to|resulting in|which (cause|lead)s?|causing)\b", body)[0]
-    parts = re.split(r"\)\s*,\s*|\)\s+and\s+|;\s*", body) if ")" in body else re.split(r",\s*(?:and\s+)?|\s+and\s+", body)
+    # keep the ")" on the left item so a term's English gloss is not split away
+    parts = re.split(r"(?<=\))\s*,\s*|(?<=\))\s+and\s+|;\s*", body) if ")" in body else re.split(r",\s*(?:and\s+)?|\s+and\s+", body)
     items = []
     for p in parts:
-        p = re.sub(r"\([^)]*\)?", "", p).strip(" .,:")
-        p = re.sub(r"^(excessive intake of|intake of|excess(ive)?|and)\s+", lambda m: m.group(0) if m.group(0).startswith("excess") else "", p, flags=re.I)
-        if len(re.findall(r"[A-Za-z]{3,}", p)) >= 2:
+        # strip the trailing connective tail first ("… are the causes", "… may be involved")
+        p = re.sub(r"\s*\b(are|is|was|were|being|may be|can be)\b[^()]*\b(cause|causes|nidana|etiolog\w*|involved|responsible|factors?|features?|signs?|symptoms?|rupa|manifest\w*)\b.*$", "", p, flags=re.I)
+        # a single Sanskrit term with an English gloss, e.g. "Visamasana (irregular eating)":
+        # use the plain-English gloss, which reads naturally and matches the verse text better.
+        m = re.search(r"\(([^)]*[a-z]{3}[^)]*)\)", p)
+        bare = re.sub(r"\([^)]*\)?", "", p)
+        if m and len(re.findall(r"[A-Za-z]{3,}", bare)) <= 1 and len(re.findall(r"[A-Za-z]{3,}", m.group(1))) >= 2:
+            p = m.group(1)
+        else:
+            p = bare
+        p = re.sub(r"\s+", " ", p).strip(" .,:")
+        p = re.sub(r"^(excessive intake of|intake of|excess(ive)?|and|both|the)\s+", lambda m: m.group(0) if m.group(0).lower().startswith("excess") else "", p, flags=re.I)
+        p = p.strip(" .,:")
+        if re.fullmatch(r"(the )?(causes?|nidana|etiolog\w*|factors?|features?|signs?|symptoms?)", p, flags=re.I):
+            continue
+        words = len(re.findall(r"[A-Za-z]{3,}", p))
+        if words >= 2 or (words == 1 and len(p) >= 6 and " " not in p.strip()):
             items.append(p)
     return items
 

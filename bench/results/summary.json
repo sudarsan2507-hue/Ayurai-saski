@@ -4,8 +4,8 @@
  "faithfulness": {
   "alone": {
    "cases": 15,
-   "claims": 134,
-   "cited_pct": 6.7,
+   "claims": 136,
+   "cited_pct": 6.6,
    "own_citation_attested_pct": 0.0,
    "supported_after_system_pct": 0.0,
    "unsupported_pct": 100.0,
@@ -35,11 +35,11 @@
    "claims": 130,
    "cited_pct": 6.2,
    "own_citation_attested_pct": 0.0,
-   "supported_after_system_pct": 26.2,
-   "unsupported_pct": 73.8,
+   "supported_after_system_pct": 31.5,
+   "unsupported_pct": 68.5,
    "unsupported_shown_unflagged_pct": 0.0,
    "invented_ids": 4,
-   "misquotes": 3,
+   "misquotes": 2,
    "withheld_cases": 14,
    "latency_p50": 80.56,
    "latency_p95": 119.23
