@@ -37,6 +37,20 @@ class ClaimResult:
     source_review_status: str | None = None
 
 
+def _cpu_dtype(torch):
+    """bfloat16 only where the CPU computes it natively (AVX-512 BF16 / AMX).
+    Elsewhere PyTorch emulates it and MiniCheck runs several times slower, so use
+    float32. Override with SAKSI_MINICHECK_DTYPE=bfloat16|float32."""
+    forced = os.environ.get("SAKSI_MINICHECK_DTYPE")
+    if forced:
+        return getattr(torch, forced)
+    try:
+        flags = Path("/proc/cpuinfo").read_text()
+    except OSError:
+        flags = ""
+    return torch.bfloat16 if ("avx512_bf16" in flags or "amx_bf16" in flags) else torch.float32
+
+
 class MiniCheck:
     def __init__(self):
         import torch
@@ -45,7 +59,7 @@ class MiniCheck:
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(str(MC))
         self.device = os.environ.get("SAKSI_MINICHECK_DEVICE", "cpu")
-        dtype = torch.float16 if self.device == "cuda" else torch.bfloat16
+        dtype = torch.float16 if self.device == "cuda" else _cpu_dtype(torch)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(
             str(MC), dtype=dtype, local_files_only=True, low_cpu_mem_usage=True
         ).to(self.device).eval()
