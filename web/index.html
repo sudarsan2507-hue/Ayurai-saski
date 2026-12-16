@@ -329,9 +329,9 @@ health();
   $('#demo').innerHTML='<option value="">Choose a sample patient</option>'+DEMOS.map(c=>`<option value="${c.id}">${c.id}: ${esc(c.expected)}${tag(c)?' ('+tag(c)+')':''}</option>`).join('');
   window.DCHK=await api('/api/darsana/checklist');renderDChk();
   VY=await api('/api/vyadhi');$('#sV').innerHTML=Object.keys(VY).map(k=>`<option>${k}</option>`).join('');renderSiksa();
-  try{const s=await api('/api/darsana/samples');const pick=[['t10.jpg','Tongue, studio light'],['warm_light_with_card.jpg','Warm light with card'],['t00.jpg','Close-up, coated'],['t05.jpg','Close-up, dusky']].filter(x=>s.includes(x[0]));
-   $('#dSamples').innerHTML=pick.map(([n,l])=>`<button class="chip" data-smp="${n}"><img src="/api/darsana/sample/${n}" alt="">${l}</button>`).join('');
-   $$('[data-smp]').forEach(b=>b.onclick=async()=>{const bl=await (await fetch('/api/darsana/sample/'+b.dataset.smp)).blob();$('#dType').value='tongue';analyseImage(bl,b.dataset.smp)})}catch(e){}
+  try{const s=await api('/api/darsana/samples');
+   $('#dSamples').innerHTML=s.map(x=>`<button class="chip" data-smp="${x.name}"><img src="/api/darsana/sample/${x.name}" alt="">${esc(x.label)}</button>`).join('');
+   $$('[data-smp]').forEach(b=>b.onclick=()=>openSample(b.dataset.smp))}catch(e){}
 })();
 $('#demo').onchange=()=>{const c=DEMOS.find(x=>x.id===$('#demo').value);if(!c)return;
   $('#pid').value=c.id;$('#age').value=c.age;$('#sex').value=c.sex;$('#pregnant').checked=!!c.pregnant;$('#lactating').checked=false;
@@ -341,6 +341,9 @@ function renderDChk(){const t=$('#dType').value;$('#dChk').innerHTML=(DCHK[t]||[
 $('#dType').onchange=renderDChk;
 
 const OBS2FEAT={coating:'tongue_coating'};
+async function openSample(n){DCONF.clear();$('#dType').value='tongue';$('#dOut').innerHTML='<p class="small muted" style="margin-top:12px"><span class="spinner"></span> Opening sample</p>';
+  try{const r=await api('/api/darsana/sample/'+encodeURIComponent(n)+'/result');renderVision(r,'/api/darsana/sample/'+encodeURIComponent(n))}
+  catch(e){$('#dOut').innerHTML=`<div class="alert a-block"><b>The sample could not be opened</b>${esc(String(e.message||e).slice(0,240))}</div>`}}
 async function analyseImage(blob,name){DCONF.clear();const fd=new FormData();fd.append('file',blob,name||'photo.jpg');
   $('#dOut').innerHTML='<p class="small muted" style="margin-top:12px"><span class="spinner"></span> Checking image quality and observations</p>';
   try{const site=$('#dType').value;const path=site==='tongue'?'/api/darsana/analyse?site=tongue':'/api/darsana/quality';const r=await fetch(path,{method:'POST',body:fd});if(!r.ok)throw new Error(await r.text());const data=await r.json();if(site==='tongue')renderVision(data,URL.createObjectURL(blob));else renderManualPhoto(data,URL.createObjectURL(blob),site);
@@ -353,11 +356,11 @@ function renderVision(r,src){const q=r.quality||{};const cc=r.colour_class;const
    <figure><img src="data:image/png;base64,${r.overlay_png_b64}" alt="Corrected and measured"><figcaption>${card?'Colour corrected from the card':'Colour as taken'}</figcaption></figure></div>
    <div class="vkey"><span style="--c:var(--neem)">outline</span><span style="--c:var(--turmeric)">coating</span><span style="--c:var(--kumkum)">fissures</span><span style="--c:#5a3c78">dark patches</span><span style="--c:#2878b4">indentations</span></div>
    <div class="obs">${r.observations.map((o,i)=>{const f=OBS2FEAT[o.key]||(o.key==='body_colour'&&o.english.includes('pale')?'pale_tongue':'');
-     return `<label class="ob"><input type="checkbox" data-ob="${i}" data-feat="${f}"><div><div>${esc(o.english)}</div><div class="term">${esc(o.term)}</div><div class="ev">${esc(o.evidence)}</div></div><div class="conf">${Math.round(o.confidence*100)}%<i><b style="width:${o.confidence*100}%"></b></i></div></label>`}).join('')}</div>
+     return `<label class="ob"><input type="checkbox" data-ob="${i}" data-feat="${f}"><div><div>${esc(o.english)}</div><div class="term">${esc(o.term)}</div><div class="ev">${esc(o.evidence)}</div></div><div class="conf">${o.reference?'ref':Math.round(o.confidence*100)+'%'}<i><b style="width:${o.confidence*100}%"></b></i></div></label>`}).join('')}</div>
    <p class="small muted" style="margin-top:8px">Tick what you agree with. Ticked findings join the case.${cc?` Colour class ${cc.class} agrees with expert labels ${Math.round(cc.val_accuracy*100)}% of the time.`:''}</p>
    ${r.notes.filter(n=>!n.startsWith('Observation only')).map(n=>`<div class="alert a-info small">${esc(n)}</div>`).join('')}
    <details><summary>How it was measured</summary><table class="small"><tr><td>Colour</td><td>${esc(r.calibration.method)}</td></tr><tr><td>Outline</td><td>${esc(r.segmentation.method)}${r.segmentation.score?`, confidence ${r.segmentation.score}`:''}</td></tr></table></details>`;
-  if(!q.ok){DCONF.clear();$$('[data-ob]').forEach(c=>c.disabled=true);$('#dOut').insertAdjacentHTML('beforeend','<div class="alert a-warn"><b>Retake required</b>Image quality failed; measured findings cannot be added to the case.</div>')}
+  if(!q.ok&&!(r.sample&&r.sample.teaching)){DCONF.clear();$$('[data-ob]').forEach(c=>c.disabled=true);$('#dOut').insertAdjacentHTML('beforeend','<div class="alert a-warn"><b>Retake required</b>Image quality failed; measured findings cannot be added to the case.</div>')}
   $$('[data-ob]').forEach(c=>c.onchange=()=>{const f=c.dataset.feat;if(!f)return;if(c.checked){DCONF.add(f)}else{DCONF.delete(f)}})}
 $('#dFile').onchange=e=>{const f=e.target.files[0];if(f)analyseImage(f,f.name)};
 

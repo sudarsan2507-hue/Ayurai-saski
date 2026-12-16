@@ -185,18 +185,38 @@ async def darsana_describe(file: UploadFile = File(...)):
         raise HTTPException(503, f"Image description unavailable: {exc}")
 
 
+DEMO_SAMPLES = ROOT / "data" / "vision" / "demo"
+
+
+def _sample_path(name: str) -> Path:
+    name = Path(name).name
+    for d in (DEMO_SAMPLES, ROOT / "data" / "vision" / "samples"):
+        if (d / name).exists():
+            return d / name
+    raise HTTPException(404)
+
+
 @app.get("/api/darsana/samples")
 def darsana_samples():
-    d = ROOT / "data" / "vision" / "samples"
-    return sorted(p.name for p in d.glob("*.jpg")) if d.exists() else []
+    """Sample photos in display order, each with a label (from data/vision/demo/reference.json)."""
+    ref = json.loads((DEMO_SAMPLES / "reference.json").read_text())
+    return [{"name": n, "label": m["label"], "teaching": bool(m.get("teaching"))} for n, m in ref.items()
+            if (DEMO_SAMPLES / n).exists()]
 
 
 @app.get("/api/darsana/sample/{name}")
 def darsana_sample(name: str):
-    p = ROOT / "data" / "vision" / "samples" / Path(name).name
-    if not p.exists():
-        raise HTTPException(404)
-    return FileResponse(p)
+    return FileResponse(_sample_path(name))
+
+
+@app.get("/api/darsana/sample/{name}/result")
+def darsana_sample_result(name: str):
+    """Precomputed analysis of a sample photo (scripts/build_demo_samples.py), so samples open instantly."""
+    p = DEMO_SAMPLES / "results" / (Path(name).stem + ".json")
+    if p.exists():
+        return json.loads(p.read_text())
+    from . import vision
+    return vision.analyse(_sample_path(name).read_bytes(), "tongue").to_dict()
 
 
 @app.post("/api/sravana/features")

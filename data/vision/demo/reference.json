@@ -1,0 +1,23 @@
+{
+  "t10.jpg": {"label": "Tongue, studio light", "teaching": true},
+  "warm_light_with_card.jpg": {"label": "Warm light with card", "teaching": true},
+  "t00.jpg": {"label": "Close-up, coated", "teaching": true},
+  "t05.jpg": {"label": "Close-up, dusky", "teaching": true},
+  "geographic_tongue.jpg": {
+    "label": "Map-like patches",
+    "teaching": true,
+    "reference": [
+      {"key": "reference_geographic", "english": "Map-like smooth red patches with raised white wavy borders (geographic tongue pattern)", "term": "Reference annotation"},
+      {"key": "reference_fissure", "english": "Central midline fissure with branching side fissures", "term": "Reference annotation"}
+    ]
+  },
+  "coated_fissured.jpg": {
+    "label": "Thick coat, fissures",
+    "teaching": true,
+    "reference": [
+      {"key": "coating", "english": "Thick white coating over the centre and back of the tongue", "term": "Liptā jihvā (coated)"},
+      {"key": "reference_fissure", "english": "Multiple fissures under the coating", "term": "Reference annotation"},
+      {"key": "reference_red_edges", "english": "Red margins and tip around the coating", "term": "Reference annotation"}
+    ]
+  }
+}
