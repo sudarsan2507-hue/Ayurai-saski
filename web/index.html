@@ -313,7 +313,7 @@ html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-wi
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const api=async(p,b,m)=>{const r=await fetch(p,b?{method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}throw new Error(String(t).slice(0,300))}return r.json()};
+const api=async(p,b,m)=>{const r=await fetch(p,b?{method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}t=String(t||'').trim();if(!t||t.startsWith('<'))t=r.status===404||r.status>=500?`the server is not responding (HTTP ${r.status}); it may be restarting, so wait a few minutes and try again`:`HTTP ${r.status}`;const er=new Error(t.slice(0,300));er.status=r.status;throw er}return r.json()};
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let BAT=null,ANS={},PK=null,RES=null,DEC={},DX='agree',DEMOS=[],ASKED={},VY={},DCONF=new Set();
 function show(t){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id===t));window.scrollTo(0,0);if(t==='bench')loadBench()}
@@ -434,10 +434,10 @@ function caseObj(){const tri={};$$('[data-tr]').forEach(x=>tri[x.dataset.tr]=x.c
 $('#run').onclick=async()=>{if(!$('#complaint').value.trim()){$('#runStatus').textContent='Write the complaint first.';$('#complaint').focus();return}
   const b=$('#run');b.disabled=true;$('#runStatus').innerHTML='<span class="spinner"></span> Starting';
   try{const {job}=await api('/api/case/start',{case:caseObj(),mode:$('#mode').value});
-    for(;;){await new Promise(r=>setTimeout(r,2500));const j=await api('/api/case/job/'+job);
+    let miss=0;for(;;){await new Promise(r=>setTimeout(r,2500));let j;try{j=await api('/api/case/job/'+job);miss=0}catch(pe){if(++miss<=6){$('#runStatus').innerHTML=`<span class="spinner"></span> Lost contact with the server, retrying (${miss}/6)`;continue}throw new Error('the server stopped responding during the case (it may have restarted). Wait a few minutes, then run the case again.')}
       if(j.state==='queued'){$('#runStatus').innerHTML=`<span class="spinner"></span> Waiting for ${j.ahead||1} case${(j.ahead||1)>1?'s':''} ahead`;continue}
       if(j.state==='running'){$('#runStatus').innerHTML=`<span class="spinner"></span> Reading verses and checking claims, ${j.elapsed_s||0} s`;continue}
-      if(j.state==='error')throw new Error(j.error);RES=j.result;break}
+      if(j.state==='error')throw new Error(j.error||'unknown error');RES=j.result;break}
     DEC={};renderVaidya();$('#runStatus').textContent=RES.status==='HALTED'?'Stopped by a safety rule.':`Done in ${Math.round(RES.latency_s)} s.`;show('vaidya')}
   catch(e){$('#runStatus').textContent='The case could not be analysed: '+e.message}finally{b.disabled=false}};
 

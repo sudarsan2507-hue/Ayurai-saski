@@ -3,8 +3,11 @@
 # writes the link to .devcontainer/LIVE_URL.txt once the models are loaded.
 cd "$(dirname "$0")/.."
 LOG=/tmp/saksi.log
-if ! curl -fs localhost:8000/api/health >/dev/null 2>&1; then
-  setsid nohup python -m uvicorn saksi.api:app --host 0.0.0.0 --port 8000 >"$LOG" 2>&1 < /dev/null &
+# serve.sh restarts the app if it ever exits; start only one copy of it.
+if ! pgrep -f ".devcontainer/serve.sh" >/dev/null; then
+  pkill -f "uvicorn saksi.api:app" 2>/dev/null; sleep 2
+  : >"$LOG"
+  setsid nohup bash .devcontainer/serve.sh >/dev/null 2>&1 < /dev/null &
 fi
 URL="https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
 setsid nohup bash -c '
