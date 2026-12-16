@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 from collections import Counter
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from . import battery, scoring
@@ -44,9 +45,14 @@ def _candidates(answers: dict[str, float], skipped: set[str]) -> list[tuple]:
     ))[:12]
 
 
+NVIDIA_STATUS = "not configured: NVIDIA_API_KEY is not set"
+
+
 def _nvidia_question(candidates: list[tuple], answers: dict[str, float], language: str) -> tuple[str, str] | None:
+    global NVIDIA_STATUS
     key = os.environ.get("NVIDIA_API_KEY")
     if not key:
+        NVIDIA_STATUS = "not configured: NVIDIA_API_KEY is not set"
         return None
     safe_language = language if language in {"English", "Hindi", "Hinglish"} else "English"
     recent = list(answers.items())[-8:]
@@ -74,12 +80,20 @@ def _nvidia_question(candidates: list[tuple], answers: dict[str, float], languag
         data = json.loads(content)
         iid, wording = data.get("question_id"), data.get("wording")
         if iid not in {item[0] for item in candidates} or not isinstance(wording, str):
+            NVIDIA_STATUS = "rejected: model did not pick a listed question"
             return None
         wording = wording.strip()
         if not 12 <= len(wording) <= 300 or any(x in wording.lower() for x in ("diagnos", "treatment", "medicine")):
+            NVIDIA_STATUS = "rejected: wording failed the safety check"
             return None
+        NVIDIA_STATUS = "ok"
         return iid, wording
-    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+    except HTTPError as e:  # wrong key (401/403), unknown model (404), bad parameter (400)
+        detail = e.read().decode("utf-8", "replace")[:200] if hasattr(e, "read") else ""
+        NVIDIA_STATUS = f"error: HTTP {e.code} {detail}".strip()
+        return None
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
+        NVIDIA_STATUS = f"error: {type(e).__name__}: {str(e)[:160]}"
         return None
 
 
@@ -98,4 +112,4 @@ def next_question(answers: dict, skipped: list[str] | None = None, language: str
     return {"done": False, "answered": result.answered, "id": iid,
             "question": chosen[1] if chosen else item[2],
             "original_question": item[2], "domain": item[1], "scale": 2 if iid.startswith("V") else 4,
-            "source": "nvidia" if chosen else "local", "provisional": True}
+            "source": "nvidia" if chosen else "local", "nvidia_status": NVIDIA_STATUS, "provisional": True}
