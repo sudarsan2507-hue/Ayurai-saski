@@ -10,4 +10,5 @@ python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu 
 python -m pip install -q -r requirements.txt
 python -c "import llama_cpp" 2>/dev/null || CMAKE_ARGS="-DGGML_NATIVE=OFF" python -m pip install -q llama-cpp-python==0.3.38
 bash scripts/fetch_assets.sh
+python scripts/prepare_space.py   # sample tongue photos + calibration sample
 echo "Setup finished."

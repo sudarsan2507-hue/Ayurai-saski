@@ -17,11 +17,11 @@ sys.path.insert(0, str(ROOT))
 V = ROOT / "data" / "vision"
 S = V / "samples"
 S.mkdir(parents=True, exist_ok=True)
-BASE = "https://huggingface.co/datasets/TongueProjectTCM/color-classification-opensource/resolve/refs%2Fconvert%2Fparquet/default/"
+BASE = "https://huggingface.co/datasets/TongueProjectTCM/color-classification-opensource/resolve/main/data/"
 for split in ("validation", "train"):
     p = V / ("tongue_val.parquet" if split == "validation" else "tongue_train.parquet")
     if not p.exists():
-        subprocess.run(["curl", "-fsSL", "--retry", "5", "-o", str(p), BASE + split + "/0000.parquet"], check=True)
+        subprocess.run(["curl", "-fsSL", "--retry", "5", "-o", str(p), BASE + split + "-00000-of-00001.parquet"], check=True)
 
 va = pd.read_parquet(V / "tongue_val.parquet")
 for i in (0, 5, 10):
@@ -40,7 +40,8 @@ warm = np.clip(canvas.astype(np.float32) * np.array([0.72, 0.92, 1.15]), 0, 255)
 cv2.imwrite(str(S / "warm_light_with_card.jpg"), warm)
 
 # colour classifier (trained on the MIT set) and the dense-retrieval embedding cache
-subprocess.run([sys.executable, str(ROOT / "bench" / "train_tongue_clf.py")], check=True)
+if not (V / "tongue_colour_clf.pkl").exists():  # the committed classifier is kept as published
+    subprocess.run([sys.executable, str(ROOT / "bench" / "train_tongue_clf.py")], check=True)
 from saksi.retrieval import Retriever  # noqa: E402
 Retriever(use_rerank=False)
 for p in V.glob("*.parquet"):
