@@ -2,7 +2,7 @@ name: Publish showcase site
 
 on:
   push:
-    branches: [collaborator-update]
+    branches: [main, collaborator-update]
   workflow_dispatch:
 
 permissions:
