@@ -1,0 +1,15 @@
+{
+  "name": "AyurAI-Sakshi (live demo)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  // The models need about 7 GB of RAM together, so ask for the 16 GB machine.
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "features": { "ghcr.io/devcontainers/features/github-cli:1": {} },
+  "containerEnv": { "OMP_NUM_THREADS": "4", "SAKSI_LAZY": "0" },
+  // One-time install: Python packages, llama.cpp, models and the GRETIL corpus.
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  // Every start: launch the app in the background and print its public link.
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "AyurAI-Sakshi", "onAutoForward": "notify" } },
+  "customizations": { "codespaces": { "openFiles": [".devcontainer/README.md"] } }
+}

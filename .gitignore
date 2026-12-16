@@ -31,3 +31,4 @@ data/references/voice_photo_integration_proposal.docx
 
 # local tools (cloudflared)
 tools/
+.devcontainer/LIVE_URL.txt
