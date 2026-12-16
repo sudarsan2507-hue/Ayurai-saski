@@ -177,16 +177,16 @@ def _vyadhi_gate_keys(vyadhi: str):
     cache = _vyadhi_gate_keys.__dict__.setdefault("_c", {})
     if vyadhi in cache:
         return cache[vyadhi]
-    chaps, stems, names = set(), set(), set()
-    try:
-        from . import kg
-        v = kg.VYADHI.get(vyadhi)
-        if v:
+    from . import kg
+    chaps, stems, names = set(), set(), {_fold(vyadhi.split()[-1])[:5]}
+    v = kg.VYADHI.get(vyadhi)
+    if v:
+        stems = {_fold(s).replace("-", "") for s in v["stems"] if len(_fold(s).replace("-", "")) >= 3}
+        names.add(_fold(v["en"].split("(")[0].strip())[:5])
+        try:  # needs the corpus; the stems and names above still gate without it
             chaps = {c for c, _ in kg.vyadhi_chapters().get(vyadhi, [])}
-            stems = {_fold(s).replace("-", "") for s in v["stems"] if len(_fold(s).replace("-", "")) >= 3}
-            names = {_fold(vyadhi.split()[-1])[:5], _fold(v["en"].split("(")[0].strip())[:5]}
-    except Exception:
-        names = {_fold(vyadhi.split()[-1])[:5]}
+        except Exception:
+            chaps = set()
     cache[vyadhi] = (chaps, stems, {n for n in names if len(n) >= 4})
     return cache[vyadhi]
 
@@ -221,6 +221,33 @@ def chapter_gate(vid: str, vyadhi: str | None, verses: dict) -> bool:
     return False
 
 
+def nli_claim(text: str, vyadhi: str | None) -> str:
+    """The claim as the English NLI model should read it.
+
+    Claims name the condition by its label ("Anidrā involves Vāta"), but the verses describe it
+    in other words ("From loss of sleep: … diseases caused by vāta"). MiniCheck cannot link
+    "Anidrā" to "loss of sleep", so it scored true claims as unsupported. For conditions with a
+    known alias in the knowledge graph, spell the alias out next to the name."""
+    if not vyadhi:
+        return text
+    from . import kg
+    aka = (kg.VYADHI.get(vyadhi) or {}).get("aka")
+    if not aka:
+        return text
+    pat = re.compile("|".join(map(re.escape, dict.fromkeys([vyadhi, _fold(vyadhi)]))), re.I)
+    m = pat.search(text)
+    if not m or f"({aka})" in text:
+        return text
+    return text[:m.end()] + f" ({aka})" + text[m.end():]
+
+
+def _score(mc, document: str, text: str, vyadhi: str | None) -> float:
+    """MiniCheck probability; with an alias, the better of the claim as written and spelled out."""
+    p = mc.prob(document, text)
+    alt = nli_claim(text, vyadhi)
+    return max(p, mc.prob(document, alt)) if alt != text else p
+
+
 def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriever=None,
            tau: float = TAU, context_ids: list[str] | None = None, gloss_index: GlossIndex | None = None,
            vyadhi: str | None = None) -> dict:
@@ -246,7 +273,7 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
                 if mq:
                     checked.append({"id": vid, "p": 0.0, "misquote": mq[:80]})
                     continue
-                pr = mc.prob(verse_doc(verses[vid], gloss.get(vid)), c["text"])
+                pr = _score(mc, verse_doc(verses[vid], gloss.get(vid)), c["text"], vyadhi)
                 checked.append({"id": vid, "p": round(pr, 3)})
                 if pr > p:
                     best, p = vid, pr
@@ -265,22 +292,22 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
         # (a) corrective re-retrieval: single verses found via the English gloss index
         if status in bad and gloss_index is not None:
             seen = {x["id"] for x in checked}
-            for vid in [i for i in gloss_index.search(c["text"], k=8) if i not in seen and chapter_gate(i, vyadhi, verses)][:5]:
-                pr = mc.prob(verse_doc(verses[vid], gloss.get(vid)), c["text"])
+            for vid in [i for i in gloss_index.search(nli_claim(c["text"], vyadhi), k=8) if i not in seen and chapter_gate(i, vyadhi, verses)][:5]:
+                pr = _score(mc, verse_doc(verses[vid], gloss.get(vid)), c["text"], vyadhi)
                 checked.append({"id": vid, "p": round(pr, 3), "re_retrieved": True})
                 if pr >= tau and pr > p:
                     best, p, status = vid, pr, tag(status, "RECITED")
         # (a2) śloka windows: a verse often completes in the next one (e.g. AH.Ni.10.2 -> 10.3)
         if status in bad and gloss_index is not None:
-            for vid in [i for i in gloss_index.search(c["text"], k=6) if chapter_gate(i, vyadhi, verses)][:3]:
+            for vid in [i for i in gloss_index.search(nli_claim(c["text"], vyadhi), k=6) if chapter_gate(i, vyadhi, verses)][:3]:
                 pre, num = vid.rsplit(".", 1)
                 if not num.isdigit():
                     continue
                 win = [w for w in (f"{pre}.{int(num) - 1}", vid, f"{pre}.{int(num) + 1}") if w in gloss and verses.get(w, {}).get("source_review_status") != "pending"]
                 if len(win) < 2:
                     continue
-                pr = mc.prob(gloss_doc(win[0], gloss).split("] ")[0] + "] " + " ".join(gloss[w] for w in win)
-                             if chapter_topic(win[0]) else " ".join(gloss[w] for w in win), c["text"])
+                pr = _score(mc, gloss_doc(win[0], gloss).split("] ")[0] + "] " + " ".join(gloss[w] for w in win)
+                            if chapter_topic(win[0]) else " ".join(gloss[w] for w in win), c["text"], vyadhi)
                 checked.append({"id": "+".join(win), "p": round(pr, 3), "window": True})
                 if pr >= tau and pr > p:
                     best, p, status = vid, pr, tag(status, "JOINT")
@@ -290,7 +317,7 @@ def verify(claims: list[dict], verses: dict, gloss: dict, mc: MiniCheck, retriev
             ctx = [i for i in context_ids if i in verses and gloss.get(i) and chapter_gate(i, vyadhi, verses) and verses[i].get("source_review_status") != "pending"]
             if ctx:
                 doc = " ".join(f"[{i}] {gloss_doc(i, gloss)}" for i in ctx)
-                pr = mc.prob(doc, c["text"])
+                pr = _score(mc, doc, c["text"], vyadhi)
                 checked.append({"id": "+".join(ctx), "p": round(pr, 3), "joint": True})
                 if pr >= tau:
                     singles = [x for x in checked if x.get("id") in ctx and x.get("p") is not None]

@@ -109,6 +109,7 @@ VYADHI: dict[str, dict] = {
                    rupa=["obesity", "excess_hunger", "excess_thirst", "excess_sweating", "breathlessness", "body_odour", "lethargy", "heaviness"],
                    dosha=["Kapha", "Vāta"], dushya=["Medas"], srotas=["Medovaha"], agni="Tīkṣṇa jāṭharāgni, Medodhātvagnimāndya"),
     "Anidrā": dict(stems=["nidrā-nāś", "a-nidr", "anidr", "a-svapn", "nidr"], en="Anidra (insomnia)",
+                   aka="insomnia, loss of sleep",  # the texts say nidrā-nāśa / "sleep is lost", not "anidrā"
                    rupa=["insomnia", "night_waking", "anxiety", "fatigue", "headache", "body_ache"],
                    dosha=["Vāta", "Pitta"], dushya=["Manas", "Rasa"], srotas=["Manovaha"], agni="—"),
 }
