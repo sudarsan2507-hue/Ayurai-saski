@@ -313,6 +313,9 @@ html,body{max-width:100%;overflow-x:clip}.workspace-intro>div:first-child{min-wi
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// Server address: ?api=https://xyz.trycloudflare.com (remembered), else same site.
+const API=(()=>{let a=new URLSearchParams(location.search).get('api');try{if(a)localStorage.setItem('saksiApi',a);else a=localStorage.getItem('saksiApi')}catch(e){}return (a||'').replace(/\/+$/,'')})();
+{const f=window.fetch.bind(window);window.fetch=(u,o)=>f(typeof u==='string'&&u.startsWith('/api/')?API+u:u,o)}
 const api=async(p,b,m)=>{const r=await fetch(p,b?{method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}throw new Error(String(t).slice(0,300))}return r.json()};
 const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let BAT=null,ANS={},PK=null,RES=null,DEC={},DX='agree',DEMOS=[],ASKED={},VY={},DCONF=new Set();
@@ -330,7 +333,7 @@ health();
   window.DCHK=await api('/api/darsana/checklist');renderDChk();
   VY=await api('/api/vyadhi');$('#sV').innerHTML=Object.keys(VY).map(k=>`<option>${k}</option>`).join('');renderSiksa();
   try{const s=await api('/api/darsana/samples');const pick=[['t10.jpg','Tongue, studio light'],['warm_light_with_card.jpg','Warm light with card'],['t00.jpg','Close-up, coated'],['t05.jpg','Close-up, dusky']].filter(x=>s.includes(x[0]));
-   $('#dSamples').innerHTML=pick.map(([n,l])=>`<button class="chip" data-smp="${n}"><img src="/api/darsana/sample/${n}" alt="">${l}</button>`).join('');
+   $('#dSamples').innerHTML=pick.map(([n,l])=>`<button class="chip" data-smp="${n}"><img src="${API}/api/darsana/sample/${n}" alt="">${l}</button>`).join('');
    $$('[data-smp]').forEach(b=>b.onclick=async()=>{const bl=await (await fetch('/api/darsana/sample/'+b.dataset.smp)).blob();$('#dType').value='tongue';analyseImage(bl,b.dataset.smp)})}catch(e){}
 })();
 $('#demo').onchange=()=>{const c=DEMOS.find(x=>x.id===$('#demo').value);if(!c)return;
@@ -427,7 +430,7 @@ function cardHTML(c){const sev={emergency:'a-emergency',block:'a-block',warn:'a-
   const cit=(c.citations||[]).map(x=>x.id?`<a href="#" data-vid="${x.id}">${x.id}</a>`:'').filter(Boolean).join(', ');
   return `<div class="alert ${sev}"><b>${esc(c.title)}</b>${esc(c.message)}${cit?`<div class="small">${cit}</div>`:''}</div>`}
 const VC={};const getVerse=id=>VC[id]||(VC[id]=api('/api/verse/'+encodeURIComponent(id)));
-const verseBody=v=>`<div class="vd">${esc(v.devanagari)}</div><div class="iast">${esc(v.iast)}</div>${v.gloss?`<div class="gl">${esc(v.gloss)}</div>`:''}<div class="src">${esc(v.text)} ${v.id}${v.source_review_status==='pending'?'. Supplied secondary reference; edition, Sanskrit and English interpretation await review.':v.gloss?'. English is a draft gloss awaiting BAMS review.':''}${v.source_page?` Page ${v.source_page}.`:''}${v.source_review_status==='pending'?` <a href="/api/reference/amlapitta-madhava-51#page=${v.source_page||1}" target="_blank" rel="noopener">Open supplied PDF</a>`:''}</div>`;
+const verseBody=v=>`<div class="vd">${esc(v.devanagari)}</div><div class="iast">${esc(v.iast)}</div>${v.gloss?`<div class="gl">${esc(v.gloss)}</div>`:''}<div class="src">${esc(v.text)} ${v.id}${v.source_review_status==='pending'?'. Supplied secondary reference; edition, Sanskrit and English interpretation await review.':v.gloss?'. English is a draft gloss awaiting BAMS review.':''}${v.source_page?` Page ${v.source_page}.`:''}${v.source_review_status==='pending'?` <a href="${API}/api/reference/amlapitta-madhava-51#page=${v.source_page||1}" target="_blank" rel="noopener">Open supplied PDF</a>`:''}</div>`;
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-vid]');if(!a)return;e.preventDefault();const box=a.closest('.claim,.alert,.sec')||a.parentNode;let el=box.querySelector(':scope > .verse');if(!el){el=document.createElement('div');el.className='verse';box.appendChild(el)}else if(el.dataset.id===a.dataset.vid){el.remove();return}
   el.dataset.id=a.dataset.vid;try{el.innerHTML=verseBody(await getVerse(a.dataset.vid))}catch(err){el.innerHTML=`${esc(a.dataset.vid)} is not in the corpus.`}});
 const dedupe=cs=>{const seen=new Set();return cs.filter(c=>{const k=c.rule_id+'|'+c.title;if(seen.has(k))return false;seen.add(k);return true})};

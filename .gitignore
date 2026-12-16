@@ -28,3 +28,6 @@ data/references/amlapitta_madhava_nidana_51.pdf
 data/references/ayudoc_180_item_battery.pdf
 data/references/ayurvedic_dictionary_reference.pdf
 data/references/voice_photo_integration_proposal.docx
+
+# local tools (cloudflared)
+tools/

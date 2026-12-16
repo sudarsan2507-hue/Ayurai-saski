@@ -12,6 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
@@ -22,6 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 RESULTS = ROOT / "bench" / "results"
 app = FastAPI(title="AyurAI-Sākṣī", version="0.1")
+# The GitHub Pages showcase (docs/app.html) calls this server through a tunnel.
+_origins = [o.strip() for o in os.environ.get(
+    "SAKSI_CORS_ORIGINS", "https://sudarsan2507-hue.github.io").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["*"])
 
 _engine = None
 _load_error = None
