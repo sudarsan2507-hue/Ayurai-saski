@@ -111,5 +111,7 @@ def next_question(answers: dict, skipped: list[str] | None = None, language: str
     item = ITEMS[iid]
     return {"done": False, "answered": result.answered, "id": iid,
             "question": chosen[1] if chosen else item[2],
-            "original_question": item[2], "domain": item[1], "scale": 2 if iid.startswith("V") else 4,
+            "original_question": item[2], "domain": item[1],
+            "domain_name": (battery.VATA_DOMAINS if iid.startswith("V") else battery.PK_DOMAINS)[item[1]],
+            "scale": 2 if iid.startswith("V") else 4,
             "source": "nvidia" if chosen else "local", "nvidia_status": NVIDIA_STATUS, "provisional": True}

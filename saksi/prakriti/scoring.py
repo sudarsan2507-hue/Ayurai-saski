@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .battery import KAPHA, PITTA, VATA, VATA_SCALE, PK_SCALE
+from .battery import KAPHA, PITTA, VATA, VATA_SCALE, PK_SCALE, VATA_DOMAINS, PK_DOMAINS
 
 # Triage: any "yes" means a temporary state may contaminate the lifelong baseline.
 TRIAGE_CONFOUNDERS = {
@@ -60,6 +60,7 @@ class PrakritiResult:
     answered: int
     flags: list[str] = field(default_factory=list)
     provisional: bool = False
+    domain_detail: dict[str, list[dict]] = field(default_factory=dict)
 
 
 def _module(items, answers, lo_hi):
@@ -72,6 +73,25 @@ def _module(items, answers, lo_hi):
             dom[d] = dom.get(d, 0) + v
             n += 1
     return dom, n
+
+
+MIN_DOMAIN_ITEMS = 3  # fewer answered items than this: the domain mean is shown but marked unreliable
+
+
+def domain_detail(items, answers, lo_hi, names) -> list[dict]:
+    """Per-domain mean intensity: mean answer / scale maximum, as a percentage.
+    Using the mean of answered items (not the sum) keeps Vata (0-2, 7 domains) and
+    Pitta/Kapha (0-4, 6 domains) on one 0-100 scale and is not inflated by how many
+    items a domain happens to have."""
+    lo, hi = lo_hi
+    out = []
+    for d, name in names.items():
+        ids = [i for i, dd, *_ in items if dd == d]
+        vals = [max(lo, min(hi, float(answers[i]))) for i in ids if answers.get(i) is not None]
+        out.append({"domain": d, "name": name, "items": len(ids), "answered": len(vals),
+                    "intensity_pct": round(100 * sum(vals) / (len(vals) * hi), 1) if vals else None,
+                    "reliable": len(vals) >= MIN_DOMAIN_ITEMS})
+    return out
 
 
 def classify(share: dict[str, float]) -> tuple[str, str]:
@@ -110,5 +130,8 @@ def score(answers: dict[str, float], triage_result: TriageResult | None = None) 
     provisional = answered < 180 or bool(triage_result and not triage_result.cleared)
     if triage_result and not triage_result.cleared:
         flags.append("Triage not cleared (" + ", ".join(triage_result.confounders) + "): Prakṛti is provisional.")
+    detail = {"V": domain_detail(VATA, answers, VATA_SCALE, VATA_DOMAINS),
+              "P": domain_detail(PITTA, answers, PK_SCALE, PK_DOMAINS),
+              "K": domain_detail(KAPHA, answers, PK_SCALE, PK_DOMAINS)}
     return PrakritiResult(raw, raw_max, intensity, share, {"V": vd, "P": pd, "K": kd},
-                          cls, label, answered, flags, provisional)
+                          cls, label, answered, flags, provisional, detail)
