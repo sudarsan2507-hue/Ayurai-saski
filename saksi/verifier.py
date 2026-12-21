@@ -59,7 +59,9 @@ class MiniCheck:
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(str(MC))
         self.device = os.environ.get("SAKSI_MINICHECK_DEVICE", "cpu")
-        dtype = torch.float16 if self.device == "cuda" else _cpu_dtype(torch)
+        if self.device.startswith("cuda") and not torch.cuda.is_available():
+            self.device = "cpu"  # asked for the GPU, but this torch build cannot see one
+        dtype = torch.float16 if self.device.startswith("cuda") else _cpu_dtype(torch)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(
             str(MC), dtype=dtype, local_files_only=True, low_cpu_mem_usage=True
         ).to(self.device).eval()
